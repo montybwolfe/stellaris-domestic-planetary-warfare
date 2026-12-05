@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/banner.png" alt="Domestic Planetary Warfare"></p>
+<p align="center"><img src="docs/images/banner.png" width="100%" alt="Domestic Planetary Warfare"></p>
 
 In vanilla Stellaris, your fleets can bombard any world except your own. This mod lets a Fanatic or Absolute Authoritarian empire turn its fleets and superweapons on its own colonies when they rebel, shelter the wrong faction, or simply defy it.
 
