@@ -1,0 +1,138 @@
+# Domestic Planetary Warfare: override of triggers that check has_orbital_bombardment
+# Copied from vanilla v4.6.1 files listed below by tools/gen_overrides.py.
+# The only changes are the marked domwar lines. Everything else is vanilla.
+
+# is_valid_refugee_pop from vanilla v4.6.1 common\scripted_triggers\01_scripted_triggers_refugees.txt
+is_valid_refugee_pop = {
+	is_non_sapient_robot = no
+	NOR = {
+		has_trait = trait_hive_mind
+		can_think = no
+		AND = {
+			has_virtual_species_trait = yes
+			exists = owner
+			owner = {
+				NOT = {
+					has_active_tradition = tr_virtuality_finish
+				}
+			}
+		}
+	}
+	owner = {
+		any_relation = {
+			is_country_type = default
+			has_communications = prev #relations include countries that have made first contact but not established comms
+			NOT = { has_policy_flag = refugees_not_allowed }
+			prevprev = { #this ensures Pop scope, as root will not always be pop scope
+				OR = {
+					has_citizenship_type = { type = citizenship_full country = prev }
+					has_citizenship_type = { type = citizenship_organic_trophy country = prev }
+					AND = {
+						has_citizenship_type = { type = citizenship_limited country = prev }
+						prev = { has_policy_flag = refugees_allowed }
+					}
+				}
+			}
+			OR = {
+				AND = {
+					has_policy_flag = robots_allowed
+					prevprev = { is_robotic_species = yes }
+				}
+				prevprev = { is_robotic_species = no }
+			}
+			any_owned_planet = {
+				is_under_colonization = no
+				is_controlled_by = owner
+				has_orbital_bombardment = no
+				domwar_run_active = no # domwar: a bombing run counts as bombardment
+			}
+		}
+	}
+}
+
+# planet_has_habitability_and_housing from vanilla v4.6.1 common\scripted_triggers\01_scripted_triggers_refugees.txt
+planet_has_habitability_and_housing = {
+	[[HABITABILITY]
+		habitability = { who = event_target:refugee_pop.species value >= $HABITABILITY$ }
+	]
+	[[HOUSING]
+		free_housing >= $HOUSING$
+	]
+	is_under_colonization = no
+	is_controlled_by = owner
+	has_orbital_bombardment = no
+	domwar_run_active = no # domwar: a bombing run counts as bombardment
+	NOT = { is_planet_class = pc_cosmogenesis_world }
+}
+
+# has_any_habitability from vanilla v4.6.1 common\scripted_triggers\01_scripted_triggers_refugees.txt
+has_any_habitability = {
+	is_country_type = default
+	has_communications = prev
+	NOT = { has_policy_flag = refugees_not_allowed }
+	event_target:refugee_pop = {
+		OR = {
+			has_citizenship_type = { type = citizenship_full country = prev }
+			has_citizenship_type = { type = citizenship_organic_trophy country = prev }
+			AND = {
+				has_citizenship_type = { type = citizenship_limited country = prev }
+				prev = { has_policy_flag = refugees_allowed }
+			}
+		}
+		OR = {
+			AND = {
+				prev = { has_policy_flag = robots_allowed }
+				is_robotic_species = yes
+			}
+			is_robotic_species = no
+		}
+	}
+	any_owned_planet = {
+		is_under_colonization = no
+		is_controlled_by = owner
+		has_orbital_bombardment = no
+		domwar_run_active = no # domwar: a bombing run counts as bombardment
+		NOT = { is_planet_class = pc_cosmogenesis_world }
+	}
+}
+
+# is_planet_eligible_for_treasure_planet from vanilla v4.6.1 common\scripted_triggers\05_scripted_triggers_grand_archive.txt
+is_planet_eligible_for_treasure_planet = {
+	is_colony = yes
+	has_upgraded_capital = yes
+	NOT = {
+		is_planet_class = pc_cosmogenesis_world
+	}
+	planet_stability >= @stabilitylevel2	# Planet doesn't have a revolt situation brewing
+	planet_crime < 20	# Planet doesn't have a rebellion situation brewing
+	if = {
+		limit = {
+			owner = { is_nomadic = yes }
+		}
+		carrier_is_type = ship
+	}
+	else = {
+		starbase? = { controller = { is_same_value = prev.owner } } # system isn't occupied
+		is_occupied_flag = no
+		has_orbital_bombardment = no
+		domwar_run_active = no # domwar: a bombing run counts as bombardment
+		has_ground_combat = no
+		is_under_colonization = no
+		any_owned_pop_group = { has_citizenship_rights = yes } # pops aren't purged
+		NOT = { has_modifier = slave_colony }
+	}
+}
+
+# has_90_happiness_golden_leader from vanilla v4.6.1 common\scripted_triggers\10_scripted_triggers_forceofwill.txt
+has_90_happiness_golden_leader = {
+	happiness_planet >= 0.9
+	has_ground_combat = no
+	has_orbital_bombardment = no
+	domwar_run_active = no # domwar: a bombing run counts as bombardment
+	leader? = {
+		has_trait = leader_trait_golden_generation
+		NOT = { has_leader_flag = gg_gov_assigned_less_than_year }
+	}
+	owner? = { has_origin = origin_golden_generation }
+}
+

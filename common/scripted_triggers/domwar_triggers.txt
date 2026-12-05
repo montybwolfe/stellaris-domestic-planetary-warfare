@@ -1,0 +1,228 @@
+# Domestic Planetary Warfare: shared triggers.
+# Every permission in this mod goes through domwar_is_eligible_country, checked again when it is used.
+
+# Country scope. A human-played regular empire with Fanatic (or Absolute) Authoritarian ethics.
+domwar_is_eligible_country = {
+	is_ai = no
+	is_country_type = default
+	is_fanatic_authoritarian = yes
+}
+
+# Country scope. Eligible, and the Domestic Warfare policy is at Limited or Unrestricted.
+domwar_bombing_permitted = {
+	domwar_is_eligible_country = yes
+	has_policy_flag = domwar_bombing_permitted
+}
+
+# Country scope. Eligible, and the Domestic Warfare policy is at Unrestricted.
+domwar_bombing_unrestricted = {
+	domwar_is_eligible_country = yes
+	has_policy_flag = domwar_bombing_unrestricted
+}
+
+# Country scope. May authorise superweapons against its own worlds. Empires that took a crisis
+# ascension perk are left out: vanilla counts destroyed worlds towards Menace with no owner check.
+domwar_superweapons_permitted = {
+	domwar_bombing_unrestricted = yes
+	is_crisis_faction = no
+	NOR = {
+		has_ascension_perk = ap_become_the_crisis
+		has_ascension_perk = ap_galactic_hyperthermia
+	}
+}
+
+# Planet scope. A colony its owner directly owns and controls, owner eligible, not the capital.
+domwar_is_domestic_colony = {
+	domwar_is_own_colony = yes
+	is_capital = no
+}
+
+# Planet scope. Same, capital included: shows the Authorise decision there, greyed out with the reason.
+domwar_is_own_colony = {
+	is_colony = yes
+	exists = owner
+	exists = controller
+	is_controlled_by = owner
+	owner = { domwar_is_eligible_country = yes }
+}
+
+# Planet scope. A colony its owner may authorise domestic strikes against: domestic, and the policy at
+# Limited or Unrestricted.
+domwar_bombing_target = {
+	domwar_is_domestic_colony = yes
+	owner = { domwar_bombing_permitted = yes }
+}
+
+# Planet scope. Authorised for domestic strikes and still valid.
+domwar_bombardment_authorised = {
+	has_planet_flag = domwar_weapons_auth
+	domwar_bombing_target = yes
+}
+
+# Planet scope. A bombing run of any tier is under way.
+domwar_run_active = {
+	OR = {
+		has_planet_flag = domwar_run_conventional
+		has_planet_flag = domwar_run_nuclear
+		has_planet_flag = domwar_run_antimatter
+	}
+}
+
+# Ship scope, ROOT = the planet. One of the planet owner's military ships whose fleet uses the
+# Domestic Bombardment stance. Used by the script values, which always run with the planet as ROOT.
+domwar_ship_on_run = {
+	exists = owner
+	is_owned_by = root.owner
+	is_ship_class = shipclass_military
+	exists = fleet
+	fleet = { uses_orbital_bombardment_stance = domwar_domestic }
+}
+
+# Fleet scope, PREV = the planet. Same test for a whole fleet.
+domwar_fleet_on_bombing_run = {
+	is_owned_by = prev.owner
+	is_civilian = no
+	uses_orbital_bombardment_stance = domwar_domestic
+	fleet_size > 0
+}
+
+# Planet scope. Some fleet of the owner is in orbit with the Domestic Bombardment stance selected.
+domwar_has_bombing_fleet = {
+	any_fleet_in_orbit = { domwar_fleet_on_bombing_run = yes }
+}
+
+# Planet scope. A run of the given tier may continue (or start, with the fleet check in the decision).
+# TIER = conventional / nuclear / antimatter.
+domwar_run_valid = {
+	domwar_bombardment_authorised = yes
+	domwar_has_bombing_fleet = yes
+	domwar_tier_allowed_$TIER$ = yes
+}
+
+# Planet scope. Tier requirements beyond the authorisation.
+domwar_tier_allowed_conventional = {
+	always = yes
+}
+domwar_tier_allowed_nuclear = {
+	owner = { domwar_bombing_unrestricted = yes }
+	habitable_planet = yes
+}
+domwar_tier_allowed_antimatter = {
+	owner = { domwar_bombing_unrestricted = yes }
+	habitable_planet = yes
+	is_artificial = no
+}
+
+# Planet scope (FROM = the firing fleet), called from the Colossus targeting triggers.
+domwar_colossus_target = {
+	has_planet_flag = domwar_weapons_auth
+	exists = from.owner
+	is_owned_by = from.owner
+	domwar_is_domestic_colony = yes
+	owner = { domwar_superweapons_permitted = yes }
+}
+
+# Country scope. Owns a Stellar Cannon that can fire.
+domwar_has_stellar_cannon = {
+	any_owned_megastructure = {
+		OR = {
+			is_megastructure_type = dyson_gun_1
+			is_megastructure_type = dyson_gun_2
+			is_megastructure_type = dyson_gun_3
+			is_megastructure_type = dyson_gun_0_restored
+		}
+	}
+}
+
+# System scope. Every colony in it belongs to and is controlled by $C$ (a country scope path such
+# as root.owner), it holds at least one colony, none is a capital, and no other empire's fleet is present.
+domwar_system_is_domestic_target = {
+	exists = space_owner
+	space_owner = { is_same_value = $C$ }
+	any_system_planet = { is_colony = yes }
+	NOT = {
+		any_system_planet = {
+			is_colony = yes
+			OR = {
+				NOT = { is_owned_by = $C$ }
+				NOT = { is_controlled_by = $C$ }
+				is_capital = yes
+			}
+		}
+	}
+	NOT = {
+		any_fleet_in_system = {
+			exists = owner
+			NOT = { is_owned_by = $C$ }
+			owner = {
+				OR = {
+					is_country_type = default
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
+			}
+		}
+	}
+}
+
+# System scope (THIS = target system, FROM = firing megastructure), called from dyson_shoot.
+domwar_stellar_strike_allowed = {
+	has_star_flag = domwar_stellar_ready
+	NOT = {
+		any_system_planet = {
+			is_colony = yes
+			NOT = { has_planet_flag = domwar_weapons_auth }
+		}
+	}
+	exists = from.owner
+	from.owner = { domwar_superweapons_permitted = yes }
+	domwar_system_is_domestic_target = { C = from.owner }
+}
+
+# Country scope, $C$ = the empire that turned its weapons on its own colony. Hears of it and cares, as
+# vanilla chooses who hears of Terror Bombing (action.100), without the filters that only make sense in a war.
+domwar_opinion_recipient = {
+	has_communications = $C$
+	NOR = {
+		is_same_value = $C$
+		has_ai_personality_behaviour = purger
+		is_fanatic_xenophobe = yes
+	}
+	OR = {
+		is_country_type = default
+		has_ai_personality = awakened_fallen_empire_xenophile
+	}
+}
+
+# Country scope: one of $C$'s allies (federation member, defensive pact partner or subject), who takes the
+# heavier _ally opinion key and loses trust in $C$.
+domwar_is_ally_of = {
+	OR = {
+		AND = {
+			has_federation = yes
+			is_in_federation_with = $C$
+		}
+		has_defensive_pact = $C$
+		$C$ = { has_subject = prev }
+	}
+}
+
+# Planet scope, From = the firing fleet: a Colossus strike that the firing empire authorised on its own
+# colony. The authorising empire is recorded on the planet, because vanilla's handler for the weapon has
+# usually removed the colony (and its owner) before this mod's events run. Vanilla never lets these weapons
+# target an own colony otherwise, and the record goes whenever the planet changes hands.
+domwar_is_domestic_strike = {
+	exists = from.owner
+	from.owner = { is_ai = no }
+	has_planet_flag = domwar_colossus_by@from.owner
+	OR = {
+		AND = {
+			NOT = { exists = owner }
+			has_planet_flag = domwar_colony_just_destroyed
+		}
+		AND = {
+			exists = owner
+			owner = { is_same_value = from.owner }
+		}
+	}
+}

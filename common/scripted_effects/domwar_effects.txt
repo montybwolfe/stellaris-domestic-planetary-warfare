@@ -1,0 +1,496 @@
+# Domestic Planetary Warfare: shared effects.
+
+# Planet scope. Ends any bombing run on this planet and withdraws its authorisation. No message: the
+# player either chose this or the colony changed hands.
+domwar_clear_planet = {
+	if = {
+		limit = { domwar_run_active = yes }
+		domwar_end_run = yes
+	}
+	domwar_clear_authorisation = yes
+}
+
+# Planet scope. Withdraws the authorisation, including the record of which empire gave it (kept for the
+# Colossus strike events), and updates the system's Stellar Cannon readiness.
+domwar_clear_authorisation = {
+	remove_planet_flag = domwar_weapons_auth
+	remove_modifier = domwar_status_authorised
+	every_country = {
+		limit = { is_ai = no }
+		prev = { remove_planet_flag = domwar_colossus_by@prev }
+	}
+	if = {
+		limit = { exists = solar_system }
+		solar_system = { domwar_update_stellar_ready = yes }
+	}
+}
+
+# System scope. The Stellar Cannon may only fire on a system where every colony is authorised. The flag
+# records that, so the strike's event can still recognise the system after the shot.
+domwar_update_stellar_ready = {
+	if = {
+		limit = {
+			any_system_planet = { is_colony = yes }
+			NOT = {
+				any_system_planet = {
+					is_colony = yes
+					NOT = { has_planet_flag = domwar_weapons_auth }
+				}
+			}
+		}
+		set_star_flag = domwar_stellar_ready
+	}
+	else = {
+		remove_star_flag = domwar_stellar_ready
+	}
+}
+
+# System scope. A Stellar Cannon shot used up the authorisations of the system's colonies.
+domwar_clear_stellar = {
+	remove_star_flag = domwar_stellar_ready
+	every_system_planet = {
+		limit = { has_planet_flag = domwar_weapons_auth }
+		domwar_clear_planet = yes
+	}
+}
+
+# Planet scope. Starts a bombing run of tier $TIER$ (conventional, nuclear, antimatter).
+domwar_start_run = {
+	set_planet_flag = domwar_run_$TIER$
+	# The themed-blocker count is kept for the planet's lifetime, as vanilla keeps seismic_bombing_var, so a run
+	# that is called off and ordered again does not scar the same devastation twice.
+	if = {
+		limit = { NOT = { is_variable_set = domwar_scars_$TIER$ } }
+		set_variable = { which = domwar_scars_$TIER$ value = 0 }
+	}
+	add_modifier = { modifier = domwar_status_run_$TIER$ days = -1 }
+	owner = { set_country_flag = domwar_user }
+	if = {
+		limit = { NOT = { has_planet_flag = domwar_monitor } }
+		set_planet_flag = domwar_monitor
+		planet_event = { id = domwar.10 days = 1 }
+	}
+}
+
+# Planet scope. Ends whatever bombing run is under way. The authorisation stays. Call it with REASON (a message
+# localisation key) to tell a human owner why the run stopped, or as domwar_end_run = yes for no message.
+# Kept flat on purpose: the game only initialises scripted effects nested five deep.
+domwar_end_run = {
+	remove_planet_flag = domwar_run_conventional
+	remove_planet_flag = domwar_run_nuclear
+	remove_planet_flag = domwar_run_antimatter
+	remove_modifier = domwar_status_run_conventional
+	remove_modifier = domwar_status_run_nuclear
+	remove_modifier = domwar_status_run_antimatter
+	[[REASON]
+	if = {
+		limit = {
+			exists = owner
+			owner = { is_ai = no }
+		}
+		owner = {
+			create_message = {
+				type = DOMWAR_BOMBING_RUN_MESSAGE
+				localization = $REASON$
+				days = 30
+				target = prev
+				variable = {
+					type = name
+					localization = PLANET
+					scope = prev
+				}
+			}
+		}
+	}
+	]
+}
+
+# Country scope. The Domestic Warfare policy was set to Outlawed.
+domwar_policy_lowered_outlawed = {
+	every_owned_planet = {
+		limit = {
+			OR = {
+				has_planet_flag = domwar_weapons_auth
+				domwar_run_active = yes
+			}
+		}
+		domwar_clear_planet = yes
+	}
+}
+
+# Authorisations stay at Limited (they cover bombing runs); the superweapons check the policy when they fire.
+domwar_policy_lowered_limited = {
+	every_owned_planet = {
+		limit = {
+			OR = {
+				has_planet_flag = domwar_run_nuclear
+				has_planet_flag = domwar_run_antimatter
+			}
+		}
+		domwar_end_run = { REASON = domwar_run_ended_invalid }
+	}
+}
+
+# Planet scope (ROOT = the planet). One day of a bombing run of tier $TIER$.
+# The same step a vanilla bombardment takes each day: planet damage into devastation, damage to the
+# defending armies, and from 25% devastation a chance (with a 10-day cooldown) to kill some pops.
+domwar_run_tick = {
+	# Effective fleet size: the first 100 count in full, and each further 100 counts for 90% of the one
+	# before (ORBITAL_BOMBARDMENT_FLEET_BASE_SIZE = 100, ORBITAL_BOMBARDMENT_OVER_FLEET_FACTOR = 0.9).
+	set_variable = { which = domwar_size value = value:domwar_bombing_fleet_size }
+	set_variable = { which = domwar_eff value = 0 }
+	set_variable = { which = domwar_weight value = 1 }
+	while = {
+		limit = { check_variable = { which = domwar_size value > 0 } }
+		if = {
+			limit = { check_variable = { which = domwar_size value >= 100 } }
+			set_variable = { which = domwar_chunk value = 100 }
+		}
+		else = {
+			set_variable = { which = domwar_chunk value = domwar_size }
+		}
+		subtract_variable = { which = domwar_size value = domwar_chunk }
+		multiply_variable = { which = domwar_chunk value = domwar_weight }
+		change_variable = { which = domwar_eff value = domwar_chunk }
+		multiply_variable = { which = domwar_weight value = 0.9 }
+	}
+	clear_variable = domwar_chunk
+	clear_variable = domwar_weight
+
+	# Leader traits that change a bombardment's pop and army damage (ship_orbital_bombardment_pop_damage_mult
+	# and _army_damage_mult), as factors averaged over the ships on the run by size.
+	set_variable = { which = domwar_pop_factor value = 1 }
+	set_variable = { which = domwar_army_factor value = 1 }
+	if = {
+		limit = { check_variable = { which = domwar_eff value > 0 } }
+		set_variable = { which = domwar_pop_factor value = value:domwar_pop_damage_weighted }
+		divide_variable = { which = domwar_pop_factor value = value:domwar_run_ship_size }
+		set_variable = { which = domwar_army_factor value = value:domwar_army_damage_weighted }
+		divide_variable = { which = domwar_army_factor value = value:domwar_run_ship_size }
+	}
+
+	# Planet damage for today, in percent devastation.
+	set_variable = { which = domwar_damage value = domwar_eff }
+	multiply_variable = { which = domwar_damage value = value:domwar_damage_scale }
+	multiply_variable = { which = domwar_damage value = value:domwar_stance_planet_damage_$TIER$ }
+	multiply_variable = { which = domwar_damage value = value:domwar_planet_damage_factor }
+	divide_variable = { which = domwar_damage value = value:domwar_planet_size_divisor }
+	# Devastation is added in steps of 0.1, carrying the remainder to the next day.
+	if = {
+		limit = { planet_devastation < 100 }
+		if = {
+			limit = { NOT = { is_variable_set = domwar_dev_carry } }
+			set_variable = { which = domwar_dev_carry value = 0 }
+		}
+		set_variable = { which = domwar_steps value = domwar_damage }
+		multiply_variable = { which = domwar_steps value = 10 }
+		change_variable = { which = domwar_steps value = domwar_dev_carry }
+		# The game repairs devastation every day (PLANET_HEALTH_REGEN = 0.05, divided by the same planet size
+		# factor as damage; measured in game) unless the planet was bombarded recently (PLANET_HEALTH_REGEN_DELAY).
+		# A run is not an engine bombardment, so it puts the repair back, as vanilla would never have made it.
+		if = {
+			limit = { planet_devastation > 0 }
+			domwar_add_regen_steps = { VAR = domwar_steps }
+		}
+		set_variable = { which = domwar_dev_carry value = domwar_steps }
+		floor_variable = domwar_steps
+		subtract_variable = { which = domwar_dev_carry value = domwar_steps }
+		if = {
+			limit = { check_variable = { which = domwar_steps value > 1000 } }
+			set_variable = { which = domwar_steps value = 1000 }
+		}
+		while = {
+			count = domwar_steps
+			add_planet_devastation = 0.1
+		}
+		if = {
+			limit = { planet_devastation > 99.9 }
+			add_planet_devastation = 1
+		}
+	}
+	set_timed_planet_flag = { flag = domwar_regen_hold days = 60 }
+
+	# Defending armies (ORBITAL_BOMBARDMENT_ARMY_DMG_SCALE).
+	set_variable = { which = domwar_army_damage value = domwar_eff }
+	multiply_variable = { which = domwar_army_damage value = value:domwar_army_damage_scale }
+	multiply_variable = { which = domwar_army_damage value = value:domwar_stance_army_damage_$TIER$ }
+	multiply_variable = { which = domwar_army_damage value = domwar_army_factor }
+	# Half damage while the planet is above 75% health, double below 25% (PLANET_HEALTH_PROTECT_ARMIES,
+	# PLANET_HEALTH_INCREASE_ARMY_DAMAGE and their multipliers).
+	if = {
+		limit = { planet_devastation < 25 }
+		multiply_variable = { which = domwar_army_damage value = 0.5 }
+	}
+	else_if = {
+		limit = { planet_devastation > 75 }
+		multiply_variable = { which = domwar_army_damage value = 2 }
+	}
+	round_variable = domwar_army_damage
+	if = {
+		limit = { check_variable = { which = domwar_army_damage value > 0 } }
+		random_planet_army = {
+			limit = { is_defensive_army = yes }
+			set_variable = { which = domwar_steps value = prev.domwar_army_damage }
+			while = {
+				count = domwar_steps
+				damage_army = 1
+			}
+			clear_variable = domwar_steps
+		}
+	}
+
+	# Casualties, as with vanilla stances: none while the planet is above 75% health (devastation under 25,
+	# PLANET_HEALTH_PROTECT_POPS), then a daily chance that grows with devastation and reaches the stance's
+	# kill_pop_chance (times ORBITAL_BOMBARDMENT_KILL_POP_CHANCE) at full devastation. The 25% threshold is the
+	# same for every stance; checked in game, where an Armageddon bombardment was killing pops at 50% devastation.
+	if = {
+		limit = {
+			planet_devastation >= 25
+			NOT = { has_planet_flag = domwar_kill_cooldown }
+			count_owned_pop_amount = { count > value:domwar_stance_pop_floor_$TIER$ }
+		}
+		export_trigger_value_to_variable = { trigger = planet_devastation variable = domwar_kill_chance }
+		multiply_variable = { which = domwar_kill_chance value = value:domwar_kill_pop_chance_base }
+		multiply_variable = { which = domwar_kill_chance value = value:domwar_stance_kill_chance_$TIER$ }
+		multiply_variable = { which = domwar_kill_chance value = domwar_pop_factor }
+		set_variable_to_random_value = { which = domwar_roll min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { which = domwar_roll value < domwar_kill_chance } }
+			set_timed_planet_flag = { flag = domwar_kill_cooldown days = 10 }
+			if = {
+				limit = { count_owned_pop_amount = { count > value:domwar_last_strike_pops } }
+				random_owned_pop_group = {
+					kill_pop_group = {
+						pop_group = this
+						amount = 100
+						random = 100
+					}
+				}
+			}
+			else = {
+				# The last strike stops once 50 or fewer are left. A full-size hit could empty the colony,
+				# and an empty colony is lost at once, before the run can end it (no Tomb World survivors,
+				# no ending popup).
+				while = {
+					limit = { count_owned_pop_amount = { count > 50 } }
+					random_owned_pop_group = {
+						kill_pop_group = {
+							pop_group = this
+							amount = 10
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Planet scope. The end of a Nuclear Bombing Run: the planet becomes a Tomb World, with the same
+# planet changes as vanilla Armageddon bombardment (action.81). Vanilla's attacker rewards are not given.
+domwar_make_tomb_world = {
+	change_pc = pc_nuked
+	set_planet_flag = nuked_planet_anomalies_disabled
+	remove_all_buildings = yes
+	reroll_deposits = yes
+	tomb_world_modifier_cleanup = yes
+	set_carrier_flag = armageddon_nuked
+}
+
+# Planet scope. The end of an Antimatter Bombing Run: the planet becomes a Molten World (base game, cannot be
+# colonised) and the colony is gone, as vanilla does when an event leaves a colony's world uninhabitable.
+domwar_make_molten_world = {
+	change_pc = pc_molten
+	remove_all_buildings = yes
+	reroll_deposits = yes
+	destroy_colony = yes
+}
+
+# Any scope. $WHO$ turned its weapons on its own colony: every empire that hears of it thinks less of
+# $WHO$ ($MODIFIER$), and $WHO$'s allies take the heavier $MODIFIER$_ally and lose $TRUST$ trust instead.
+domwar_add_domestic_opinion = {
+	every_country = {
+		limit = { domwar_opinion_recipient = { C = $WHO$ } }
+		if = {
+			limit = { domwar_is_ally_of = { C = $WHO$ } }
+			add_opinion_modifier = { who = $WHO$ modifier = $MODIFIER$_ally }
+			add_trust = { who = $WHO$ amount = $TRUST$ }
+		}
+		else = {
+			add_opinion_modifier = { who = $WHO$ modifier = $MODIFIER$ }
+		}
+	}
+}
+
+# Planet scope. Adds one day of the game's devastation repair, in steps of 0.1, to variable $VAR$:
+# 0.05 / (1 + 0.08 * planet size), measured in game (0.024 a day on a size 14 planet).
+domwar_add_regen_steps = {
+	set_variable = { which = domwar_regen value = 0.5 }
+	divide_variable = { which = domwar_regen value = value:domwar_planet_size_divisor }
+	change_variable = { which = $VAR$ value = domwar_regen }
+	clear_variable = domwar_regen
+}
+
+# Planet scope. A day in the 60 days after a run's last bombing day: no repairs yet, as after a vanilla
+# bombardment (PLANET_HEALTH_REGEN_DELAY), so the game's daily repair is put back.
+domwar_regen_hold_day = {
+	if = {
+		limit = { planet_devastation > 0 }
+		domwar_add_regen_steps = { VAR = domwar_dev_carry }
+		if = {
+			limit = { check_variable = { which = domwar_dev_carry value >= 1 } }
+			add_planet_devastation = 0.1
+			subtract_variable = { which = domwar_dev_carry value = 1 }
+		}
+	}
+}
+
+# Planet scope (ROOT = the planet). One day of a run of tier $TIER$: continue it, finish it, or stop it.
+domwar_run_day = {
+	if = {
+		limit = { domwar_run_valid = { TIER = $TIER$ } }
+		domwar_run_tick = { TIER = $TIER$ }
+		domwar_run_scars = { TIER = $TIER$ }
+		domwar_run_finish_$TIER$ = yes
+	}
+	else_if = {
+		limit = {
+			domwar_bombardment_authorised = yes
+			domwar_tier_allowed_$TIER$ = yes
+		}
+		domwar_end_run = { REASON = domwar_run_ended_no_fleet }
+	}
+	else = {
+		domwar_end_run = { REASON = domwar_run_ended_invalid }
+	}
+}
+
+# Planet scope. Blockers a run of tier $TIER$ leaves today. They stay when the run ends.
+# Ruined Districts as vanilla bombardment collateral makes them: each built district has a small daily chance
+# (domwar_ruin_chance_$TIER$) to be destroyed, leaving a Ruined District. One roll for the planet, at the sum of
+# the districts' chances, stands in for one roll each. A planet always keeps two built districts.
+domwar_run_scars = {
+	if = {
+		limit = { num_districts = { type = any value > 2 } }
+		set_variable = { which = domwar_ruin_chance value = value:count_any_districts }
+		multiply_variable = { which = domwar_ruin_chance value = value:domwar_ruin_chance_$TIER$ }
+		set_variable_to_random_value = { which = domwar_roll min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { which = domwar_roll value < domwar_ruin_chance } }
+			remove_random_district = yes
+			add_blocker = { type = d_ruined_district }
+		}
+		clear_variable = domwar_ruin_chance
+	}
+	# Buildings as vanilla bombardment collateral leaves them (COLLATERAL_DAMAGE_DESTROY_BUILDING_CHANCE = 0.002 a
+	# day): ruined, to be repaired. Same daily chance per building as districts, one roll for the planet. Never the
+	# capital building.
+	if = {
+		limit = { num_buildings = { type = any value > 0 } }
+		set_variable = { which = domwar_ruin_chance value = value:domwar_count_buildings }
+		multiply_variable = { which = domwar_ruin_chance value = value:domwar_ruin_chance_$TIER$ }
+		set_variable_to_random_value = { which = domwar_roll min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { which = domwar_roll value < domwar_ruin_chance } }
+			ruin_building = random_no_capital
+		}
+		clear_variable = domwar_ruin_chance
+	}
+	domwar_run_themed_scars_$TIER$ = yes
+}
+
+# Planet scope. A conventional run leaves only vanilla's Ruined Districts.
+domwar_run_themed_scars_conventional = {
+}
+
+# Planet scope. A Nuclear Bombing Run leaves one nuked-world blocker for every 20% devastation, five in all over the planet's life, at
+# fixed steps as vanilla's Seismic Bombing places its craters (infernals.25). Skipped while fewer than two
+# districts are free, vanilla's own rule for these blockers; the step is tried again the next day.
+domwar_run_themed_scars_nuclear = {
+	if = {
+		limit = {
+			planet_devastation >= 20
+			check_variable = { which = domwar_scars_nuclear value < 5 }
+			check_variable_arithmetic = {
+				which = domwar_scars_nuclear
+				add = 1
+				divide = trigger:planet_devastation
+				value <= 0.05
+			}
+			num_free_districts = { type = any value > 1 }
+		}
+		change_variable = { which = domwar_scars_nuclear value = 1 }
+		random_list = {
+			2 = { add_blocker = { type = d_radioactive_wasteland } }
+			2 = { add_blocker = { type = d_city_ruins } }
+			1 = { add_blocker = { type = d_bomb_crater } }
+		}
+	}
+}
+
+# Planet scope. An Antimatter Bombing Run scars more densely: one blocker for every 12.5% devastation, eight in all over the planet's life.
+# The Volcanic Crater is vanilla's Seismic Bombing crater, kept in step with vanilla's count of them.
+domwar_run_themed_scars_antimatter = {
+	if = {
+		limit = {
+			planet_devastation >= 12.5
+			check_variable = { which = domwar_scars_antimatter value < 8 }
+			check_variable_arithmetic = {
+				which = domwar_scars_antimatter
+				add = 1
+				divide = trigger:planet_devastation
+				value <= 0.08
+			}
+			num_free_districts = { type = any value > 1 }
+		}
+		change_variable = { which = domwar_scars_antimatter value = 1 }
+		random_list = {
+			1 = {
+				add_blocker = { type = d_seismic_bombing_crater blocked_deposit = random }
+				if = {
+					limit = { NOT = { is_variable_set = seismic_bombing_var } }
+					set_variable = { which = seismic_bombing_var value = 1 }
+				}
+				else = {
+					change_variable = { which = seismic_bombing_var value = 1 }
+				}
+			}
+			1 = { add_blocker = { type = d_city_ruins } }
+		}
+	}
+}
+
+# Planet scope. A conventional Bombing Run has no end state: it goes on until it is called off.
+domwar_run_finish_conventional = {
+}
+
+# Planet scope. A Nuclear Bombing Run ends as vanilla Armageddon does (action.81): at 50 pop or fewer.
+domwar_run_finish_nuclear = {
+	if = {
+		limit = {
+			habitable_planet = yes
+			count_owned_pop_amount = { count <= 50 }
+		}
+		domwar_end_run = yes
+		if = {
+			limit = { exists = owner }
+			owner = { country_event = { id = domwar.11 } }
+		}
+		domwar_make_tomb_world = yes
+	}
+}
+
+# Planet scope. An Antimatter Bombing Run ends at the same point, as a Molten World.
+domwar_run_finish_antimatter = {
+	if = {
+		limit = {
+			habitable_planet = yes
+			count_owned_pop_amount = { count <= 50 }
+		}
+		domwar_end_run = yes
+		if = {
+			limit = { exists = owner }
+			owner = { country_event = { id = domwar.12 } }
+		}
+		domwar_make_molten_world = yes
+	}
+}

@@ -1,0 +1,4 @@
+﻿l_english:
+ # Domestic Planetary Warfare: vanilla v4.6.1 text with one added line. Other languages are untouched.
+ ethic_fanatic_authoritarian_desc:1 "§LA single voice, a single throne, a single state. It is the solemn duty of the masses to obey those enlightened few who have been charged with the great responsibility of leadership.§!\n\n§HPlayer empires may adopt the Domestic Warfare policy.§!\n"
+ ethic_absolute_authoritarian_desc:0 "§LThe will of leadership is law, and freedom flows from obedience. History has shown that only a firm grip can steer society toward greatness. To question rule is to invite ruin; order demands that dissent be silenced.§!\n\n§HPlayer empires may adopt the Domestic Warfare policy.§!"

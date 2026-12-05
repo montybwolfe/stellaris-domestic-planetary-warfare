@@ -1,0 +1,21 @@
+# Domestic Planetary Warfare: status markers on a planet. They carry no effects.
+
+domwar_status_run_conventional = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_run_conventional.dds"
+	icon_frame = 3
+}
+
+domwar_status_run_nuclear = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_run_nuclear.dds"
+	icon_frame = 3
+}
+
+domwar_status_run_antimatter = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_run_antimatter.dds"
+	icon_frame = 3
+}
+
+domwar_status_authorised = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_authorised.dds"
+	icon_frame = 2
+}

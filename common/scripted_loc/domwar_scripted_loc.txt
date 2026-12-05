@@ -1,0 +1,47 @@
+# Domestic Planetary Warfare: closing lines for the vanilla Colossus popups (planet scope, the struck planet).
+# domwar.41-43 flag a planet struck as our own colony; any other target gets an empty line, so vanilla reads as before.
+
+defined_text = {
+	name = domwar_coda_cracker
+	text = {
+		trigger = { has_planet_flag = domwar_domestic_strike }
+		localization_key = domwar_coda_cracker_line
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_coda_pacifier
+	text = {
+		trigger = { has_planet_flag = domwar_domestic_strike }
+		localization_key = domwar_coda_pacifier_line
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_coda_neutron
+	text = {
+		trigger = { has_planet_flag = domwar_domestic_strike }
+		localization_key = domwar_coda_neutron_line
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_coda_toxifier
+	text = {
+		trigger = { has_planet_flag = domwar_domestic_strike }
+		localization_key = domwar_coda_toxifier_line
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_coda_devolution
+	text = {
+		trigger = { has_planet_flag = domwar_domestic_strike }
+		localization_key = domwar_coda_devolution_line
+	}
+	default = domwar_empty
+}

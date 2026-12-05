@@ -1,0 +1,35 @@
+# Domestic Planetary Warfare: the Domestic Bombardment stance.
+# It does nothing by itself, anywhere: no planet damage, no army damage, no casualties. It marks a fleet
+# as ready for a bombing run, which the planet's bombing-run decisions look for in orbit.
+# Icons: GFX_fleet_order_button_ground_support_domwar_domestic(_selected) and
+# GFX_planet_modifier_ground_support_domwar_domestic, in interface/domwar.gfx.
+
+domwar_domestic = {
+	# root = fleet
+	trigger = {
+		exists = owner
+		owner = { domwar_bombing_permitted = yes }
+	}
+
+	default = no
+
+	stop_when_armies_dead = no
+	stop_when_ground_combat = no
+	accept_surrender = no
+	abduct_pops = no
+
+	planet_damage = 0
+	army_damage = 0
+
+	kill_pop_chance = {
+		base = 0
+	}
+	min_pops_to_kill_pop = 0
+	kill_pop_amount = { min = 0 max = 0 }
+
+	# root = fleet
+	# from = planet
+	ai_weight = {
+		weight = 0
+	}
+}

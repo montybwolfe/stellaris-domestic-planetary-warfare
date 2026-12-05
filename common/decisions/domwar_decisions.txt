@@ -1,0 +1,256 @@
+# Domestic Planetary Warfare: planetary decisions.
+# All free. One standing authorisation per colony covers every domestic weapon: bombing runs, and at Unrestricted
+# the Colossus and the Stellar Cannon. Authorising never damages a planet; the strike still has to be ordered,
+# by a bombing run decision (with a fleet in orbit using the Domestic Bombardment stance) or by the weapon's
+# own targeting order. Every trigger is checked again when a decision is taken, and runs check them every day.
+
+decision_domwar_authorise = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_authorise
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		domwar_is_own_colony = yes
+		owner = { domwar_bombing_permitted = yes }
+		NOT = { has_planet_flag = domwar_weapons_auth }
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = domwar_not_capital
+			is_capital = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = domwar_authorise_effect
+		if = {
+			limit = {
+				owner = {
+					domwar_superweapons_permitted = yes
+					OR = {
+						any_owned_ship = { is_ship_size = colossus }
+						domwar_has_stellar_cannon = yes
+					}
+				}
+			}
+			custom_tooltip = domwar_authorise_superweapons_effect
+		}
+		hidden_effect = {
+			set_planet_flag = domwar_weapons_auth
+			set_planet_flag = domwar_colossus_by@owner
+			add_modifier = { modifier = domwar_status_authorised days = -1 }
+			owner = { set_country_flag = domwar_user }
+			if = {
+				limit = { exists = solar_system }
+				solar_system = { domwar_update_stellar_ready = yes }
+			}
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
+
+decision_domwar_bombing_run = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_bombing_run
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		domwar_bombardment_authorised = yes
+		domwar_run_active = no
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = domwar_need_bombing_fleet
+			domwar_has_bombing_fleet = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = domwar_bombing_run_effect
+		hidden_effect = {
+			domwar_start_run = { TIER = conventional }
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
+
+decision_domwar_nuclear_bombing_run = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_nuclear
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		domwar_bombardment_authorised = yes
+		domwar_run_active = no
+		owner = { domwar_bombing_unrestricted = yes }
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = domwar_need_habitable_world
+			habitable_planet = yes
+		}
+		custom_tooltip = {
+			fail_text = domwar_need_bombing_fleet
+			domwar_has_bombing_fleet = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = domwar_nuclear_bombing_run_effect
+		hidden_effect = {
+			domwar_start_run = { TIER = nuclear }
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
+
+decision_domwar_antimatter_bombing_run = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_antimatter
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		domwar_bombardment_authorised = yes
+		domwar_run_active = no
+		owner = { domwar_bombing_unrestricted = yes }
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = domwar_need_natural_habitable_world
+			habitable_planet = yes
+			is_artificial = no
+		}
+		custom_tooltip = {
+			fail_text = domwar_need_bombing_fleet
+			domwar_has_bombing_fleet = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = domwar_antimatter_bombing_run_effect
+		hidden_effect = {
+			domwar_start_run = { TIER = antimatter }
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
+
+decision_domwar_call_off_bombing_run = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_stop
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		has_planet_flag = domwar_run_conventional
+		owner = { is_ai = no }
+	}
+
+	effect = {
+		custom_tooltip = domwar_call_off_bombing_run_effect
+		hidden_effect = {
+			domwar_end_run = yes
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
+
+decision_domwar_call_off_nuclear_bombing_run = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_stop_nuclear
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		has_planet_flag = domwar_run_nuclear
+		owner = { is_ai = no }
+	}
+
+	effect = {
+		custom_tooltip = domwar_call_off_nuclear_bombing_run_effect
+		hidden_effect = {
+			domwar_end_run = yes
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
+
+decision_domwar_call_off_antimatter_bombing_run = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_stop_antimatter
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		has_planet_flag = domwar_run_antimatter
+		owner = { is_ai = no }
+	}
+
+	effect = {
+		custom_tooltip = domwar_call_off_antimatter_bombing_run_effect
+		hidden_effect = {
+			domwar_end_run = yes
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
+
+decision_domwar_revoke_authorisation = {
+	owned_planets_only = yes
+	sound = event_administrative_work
+	icon = decision_domwar_revoke
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = { is_ai = no }
+		has_planet_flag = domwar_weapons_auth
+	}
+
+	effect = {
+		custom_tooltip = domwar_revoke_authorisation_effect
+		hidden_effect = {
+			domwar_clear_planet = yes
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}

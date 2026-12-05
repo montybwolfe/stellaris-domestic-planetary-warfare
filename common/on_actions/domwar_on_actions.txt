@@ -1,0 +1,22 @@
+# Domestic Planetary Warfare: hooks. Additive only; vanilla on_actions are not replaced.
+
+# Ownership or control changes: authorisations and bombing runs never pass to a new owner or
+# survive an occupation.
+on_colony_transfer = { events = { domwar.21 } }
+on_colony_destroyed = { events = { domwar.22 } }
+on_planet_occupied = { events = { domwar.20 } }
+on_planet_returned = { events = { domwar.20 } }
+
+# Monthly opinion and tidy-up, only for empires that have used the mod.
+on_monthly_pulse_country = { events = { domwar.30 } }
+
+# A Colossus strike on an own colony: threat, opinion and trust as for that weapon, then the planet's
+# Colossus authorisation is used up.
+on_destroy_planet_with_PLANET_KILLER_CRACKER = { events = { domwar.41 } }
+on_destroy_planet_with_PLANET_KILLER_SHIELDER = { events = { domwar.44 } }
+on_destroy_planet_with_PLANET_KILLER_NEUTRON = { events = { domwar.42 } }
+on_destroy_planet_with_PLANET_KILLER_TOXIFIER = { events = { domwar.43 } }
+on_destroy_planet_with_PLANET_KILLER_DEVOLUTION = { events = { domwar.45 } }
+
+# A Stellar Cannon shot at an own system: opinion and trust, then the system's authorisation is used up.
+on_dyson_shoot = { events = { domwar.50 } }

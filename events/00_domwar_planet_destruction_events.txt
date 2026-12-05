@@ -1,0 +1,385 @@
+# Domestic Planetary Warfare: override of the Colossus popups (options only)
+# Copied from vanilla v4.6.1 events by tools/gen_overrides.py.
+# The only changes are the marked domwar lines. Everything else is vanilla.
+
+# Events load first-in-only-served, so this file's name sorts before vanilla's.
+
+namespace = planet_destruction
+
+# planet_destruction.101 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.101
+	title = planet_destruction.101.name
+	desc = planet_destruction.101.desc
+	picture = GFX_evt_exploding_planet
+	show_sound = event_super_explosion
+	location = from
+
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_cracker }
+		FROM = {
+			NOR = {
+				is_planet_class = pc_habitat
+				is_planet_class = pc_ringworld_habitable
+				is_planet_class = pc_shattered_ring_habitable
+			}
+		}
+	}
+
+	immediate = {
+		set_country_flag = fired_cracker
+	}
+
+	option = {
+		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		name = domwar_button_cracker
+		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+	}
+
+	option = {
+		name = OK
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+	}
+
+	option = {
+		name = planet_destruction.101.a.purifexter
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			OR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+		add_monthly_resource_mult = {
+			resource = unity
+			value = 60
+			min = 600
+			max = 3000
+		}
+	}
+}
+
+# planet_destruction.102 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.102
+	title = planet_destruction.102.name
+	desc = planet_destruction.101.desc
+	picture = GFX_evt_exploding_planet
+	show_sound = event_super_explosion
+	location = from
+
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_cracker }
+	}
+
+	immediate = {
+		set_country_flag = fired_cracker
+	}
+
+	option = {
+		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		name = domwar_button_cracker
+		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+	}
+
+	option = {
+		name = OK
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+	}
+
+	option = {
+		name = planet_destruction.101.a.purifexter
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			OR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+		add_monthly_resource_mult = {
+			resource = unity
+			value = 60
+			min = 600
+			max = 3000
+		}
+	}
+}
+
+# planet_destruction.210 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.210
+	title = planet_destruction.210.name
+	desc = {
+		text = planet_destruction.210.desc
+		trigger = {
+			is_pacifist = no
+			is_egalitarian = no
+		}
+	}
+	desc = {
+		text = planet_destruction.210.desc.alt
+		trigger = {
+			OR = {
+				is_pacifist = yes
+				is_egalitarian = yes
+			}
+		}
+	}
+	picture = {
+		trigger = {
+			from = {
+				NOT = { is_planet_class = pc_habitat_shielded }
+			}
+		}
+		picture = GFX_evt_shielded_planet
+	}
+	picture = {
+		trigger = {
+			from = {
+				is_planet_class = pc_habitat_shielded
+			}
+		}
+		picture = GFX_evt_strategic_coordination_center
+	}
+	show_sound = event_mystic_reveal
+	location = from
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_pacifier }
+	}
+
+	immediate = {
+		set_country_flag = fired_pacifier
+	}
+
+	option = {
+		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		name = domwar_button_pacifier
+		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+	}
+
+	option = {
+		name = planet_destruction.210.a
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			is_pacifist = no
+			is_egalitarian = no
+		}
+	}
+
+	option = {
+		name = planet_destruction.210.b
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			OR = {
+				is_pacifist = yes
+				is_egalitarian = yes
+			}
+		}
+	}
+}
+
+# planet_destruction.301 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.301
+	title = planet_destruction.301.name
+	desc = {
+		text = planet_destruction.301.nobots.desc
+		trigger = {
+			from = {
+				NOT = {
+					OR = {
+						is_planet_class = pc_infested
+						is_planet_class = pc_barren
+						is_planet_class = pc_barren_cold
+					}
+				}
+				count_owned_pop_amount = {
+					count = 0
+				}
+			}
+		}
+	}
+	desc = {
+		text = planet_destruction.301.bots.desc
+		trigger = {
+			from = {
+				count_owned_pop_amount = {
+					count > 0
+				}
+			}
+		}
+	}
+	desc = {
+		text = planet_destruction.301.infested.desc
+		trigger = {
+			from = {
+				OR = {
+					is_planet_class = pc_infested
+					is_planet_class = pc_barren
+					is_planet_class = pc_barren_cold
+				}
+			}
+		}
+	}
+	picture = GFX_evt_planet_beam
+	show_sound = event_solar_fusion
+	location = from
+
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_neutron }
+	}
+
+	immediate = {
+		set_country_flag = fired_neutron
+	}
+
+	option = {
+		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		name = domwar_button_neutron
+		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+	}
+
+	option = {
+		name = OK
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+	}
+
+	option = {
+		name = planet_destruction.101.a.purifexter
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			OR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+		add_monthly_resource_mult = {
+			resource = unity
+			value = 60
+			min = 600
+			max = 3000
+		}
+	}
+}
+
+# planet_destruction.801 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.801
+	title = planet_destruction.801.name
+	desc = planet_destruction.801.desc
+	picture = GFX_evt_toxic_god
+	show_sound = event_super_explosion
+	location = from
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_toxifier }
+		FROM = {
+			NOR = {
+				is_planet_class = pc_habitat
+				is_planet_class = pc_ringworld_habitable
+			}
+		}
+	}
+
+	immediate = {
+		set_country_flag = fired_toxifier
+	}
+
+	option = {
+		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		name = domwar_button_toxifier
+		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+	}
+
+	option = {
+		name = OK
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+	}
+
+	option = {
+		name = planet_destruction.101.a.purifexter
+		trigger = {
+			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			OR = {
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
+		}
+		add_monthly_resource_mult = {
+			resource = unity
+			value = 60
+			min = 600
+			max = 3000
+		}
+	}
+}
+
+# planet_destruction.901 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.901
+	title = planet_destruction.901.name
+	desc = planet_destruction.901.desc
+	picture = GFX_evt_planet_beam
+	show_sound = event_mystic_reveal
+	location = from
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_devolving_beam }
+	}
+
+	immediate = {
+		set_country_flag = fired_devolving_beam
+	}
+
+	option = {
+		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		name = domwar_button_devolution
+		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+	}
+
+	option = {
+		name = OK
+		trigger = { NOT = { FROM = { has_planet_flag = domwar_domestic_strike } } }
+	}
+}
+

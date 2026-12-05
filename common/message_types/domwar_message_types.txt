@@ -1,0 +1,12 @@
+# Domestic Planetary Warfare: notification when a bombing run stops without being called off.
+message_type = {
+	key = "DOMWAR_BOMBING_RUN_MESSAGE"
+	icon = "GFX_message_other_alert"
+	icon_frame = 1
+
+	name = "DOMWAR_BOMBING_RUN_MESSAGE_TITLE"
+	sound = "notification"
+	ping = "ping_notification_red"
+
+	category = military
+}

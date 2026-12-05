@@ -1,0 +1,296 @@
+# Domestic Planetary Warfare: events.
+namespace = domwar
+
+# Daily step of a bombing run (This = planet). One chain per planet, guarded by domwar_monitor.
+planet_event = {
+	id = domwar.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_planet_flag = domwar_run_conventional }
+			domwar_run_day = { TIER = conventional }
+		}
+		else_if = {
+			limit = { has_planet_flag = domwar_run_nuclear }
+			domwar_run_day = { TIER = nuclear }
+		}
+		else_if = {
+			limit = { has_planet_flag = domwar_run_antimatter }
+			domwar_run_day = { TIER = antimatter }
+		}
+		else_if = {
+			limit = { has_planet_flag = domwar_regen_hold }
+			domwar_regen_hold_day = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					domwar_run_active = yes
+					has_planet_flag = domwar_regen_hold
+				}
+			}
+			planet_event = { id = domwar.10 days = 1 }
+		}
+		else = {
+			remove_planet_flag = domwar_monitor
+		}
+	}
+}
+
+# A Nuclear Bombing Run is over: the colony is a Tomb World (This = owner country, From = planet).
+country_event = {
+	id = domwar.11
+	title = action.82.name
+	desc = domwar.11.desc
+	picture = GFX_evt_nuclear_explosion
+	show_sound = event_super_explosion
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = domwar.11.a
+		custom_tooltip = bombed_to_tomb_world
+	}
+}
+
+# An Antimatter Bombing Run is over: the world is Molten and the colony is gone (This = owner country, From = planet).
+country_event = {
+	id = domwar.12
+	title = action.82.name
+	desc = domwar.12.desc
+	picture = GFX_evt_molten
+	show_sound = event_super_explosion
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = domwar.12.a
+		custom_tooltip = domwar_bombed_to_molten_world
+	}
+}
+
+# Planet changed owner or controller: nothing carries over.
+planet_event = {
+	id = domwar.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		domwar_clear_planet = yes
+	}
+}
+
+# Colony changed owner (This = colony): nothing carries over.
+carrier_event = {
+	id = domwar.21
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		domwar_clear_planet = yes
+	}
+}
+
+# Colony destroyed (This = colony): as domwar.21, except that the record of who authorised the strike
+# stays, because the strike's own events (domwar.41-43) run after vanilla has removed the colony. The system's
+# Stellar Cannon flag is left alone too: a Cannon shot destroys colonies, and domwar.50 still needs the flag.
+carrier_event = {
+	id = domwar.22
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { domwar_run_active = yes }
+			domwar_end_run = yes
+		}
+		remove_planet_flag = domwar_weapons_auth
+		remove_modifier = domwar_status_authorised
+		set_timed_planet_flag = { flag = domwar_colony_just_destroyed days = 1 }
+	}
+}
+
+# Monthly, for empires that have used the mod (This = country): opinion and allies' trust for each running bombing run,
+# then drop authorisations that are no longer valid.
+country_event = {
+	id = domwar.30
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = domwar_user
+	}
+
+	immediate = {
+		every_owned_planet = {
+			limit = { has_planet_flag = domwar_run_conventional }
+			domwar_add_domestic_opinion = { WHO = root MODIFIER = domwar_opinion_bombed_own_people TRUST = -5 }
+		}
+		every_owned_planet = {
+			limit = { has_planet_flag = domwar_run_nuclear }
+			domwar_add_domestic_opinion = { WHO = root MODIFIER = domwar_opinion_nuked_own_people TRUST = -10 }
+		}
+		every_owned_planet = {
+			limit = { has_planet_flag = domwar_run_antimatter }
+			domwar_add_domestic_opinion = { WHO = root MODIFIER = domwar_opinion_slagged_own_world TRUST = -15 }
+		}
+		if = {
+			limit = { domwar_bombing_permitted = no }
+			domwar_policy_lowered_outlawed = yes
+		}
+		else_if = {
+			limit = { domwar_bombing_unrestricted = no }
+			domwar_policy_lowered_limited = yes
+		}
+		every_owned_planet = {
+			limit = {
+				has_planet_flag = domwar_weapons_auth
+				domwar_is_domestic_colony = no
+			}
+			domwar_clear_planet = yes
+		}
+	}
+}
+
+# A Colossus strike on an own colony (This = planet, From = fleet). Vanilla gives no threat or opinion when the
+# owner is the attacker, so these are the strike's only diplomatic cost: the same threat vanilla adds for that
+# weapon against a foreign colony, and the agreed opinion and trust loss. The strike uses up the authorisation.
+# World Cracker
+planet_event = {
+	id = domwar.41
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_is_domestic_strike = yes
+	}
+
+	immediate = {
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_cracked_own_world TRUST = -100 }
+		domwar_clear_authorisation = yes
+	}
+}
+
+# Neutron Sweep
+planet_event = {
+	id = domwar.42
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_is_domestic_strike = yes
+	}
+
+	immediate = {
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_sterilised_own_world TRUST = -100 }
+		domwar_clear_authorisation = yes
+		# Vanilla shows this popup only for a foreign world, so show it here for our own.
+		from.owner = { country_event = { id = planet_destruction.301 } }
+	}
+}
+
+# Toxifier: threat only. Nobody dies, so there is no opinion penalty. Vanilla's popup shows for any target.
+planet_event = {
+	id = domwar.43
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_is_domestic_strike = yes
+	}
+
+	immediate = {
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_clear_authorisation = yes
+	}
+}
+
+# Global Pacifier: threat only, as the Toxifier. Vanilla shows its popup only for a foreign world, so show it here for our own.
+planet_event = {
+	id = domwar.44
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_is_domestic_strike = yes
+	}
+
+	immediate = {
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_clear_authorisation = yes
+		from.owner = { country_event = { id = planet_destruction.210 } }
+	}
+}
+
+# Devolution beam: threat only, as the Toxifier. Vanilla shows its popup only for a foreign world, so show it here for our own.
+planet_event = {
+	id = domwar.45
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_is_domestic_strike = yes
+	}
+
+	immediate = {
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_clear_authorisation = yes
+		from.owner = { country_event = { id = planet_destruction.901 } }
+	}
+}
+
+# The Stellar Cannon fired at a system (This = system, From = megastructure): opinion and trust if it held
+# our own colonies (vanilla adds no threat for the Cannon), then the colonies' authorisations are used up. A shot by
+# anyone else leaves it alone.
+system_event = {
+	id = domwar.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_star_flag = domwar_stellar_ready
+		exists = from.owner
+		exists = space_owner
+		space_owner = { is_same_value = from.owner }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = from.owner
+				any_system_planet = {
+					is_colony = yes
+					exists = owner
+					owner = { is_same_value = from.owner }
+				}
+			}
+			domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_incinerated_own_world TRUST = -100 }
+			from.owner = { country_event = { id = domwar.51 } }
+		}
+		domwar_clear_stellar = yes
+	}
+}
+
+# The Stellar Cannon fired on one of our own systems (This = owner country, From = system).
+country_event = {
+	id = domwar.51
+	title = domwar.51.name
+	desc = domwar.51.desc
+	picture = GFX_evt_burning_city
+	show_sound = event_super_explosion
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = domwar.51.a
+	}
+}

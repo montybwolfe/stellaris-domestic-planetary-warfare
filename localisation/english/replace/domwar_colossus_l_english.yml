@@ -1,0 +1,19 @@
+﻿l_english:
+ # Vanilla Colossus popups, restated unchanged so that a strike on our own colony can add a closing line.
+ # The line comes from common/scripted_loc/domwar_scripted_loc.txt and is empty for any other target.
+ # apocalypse_l_english.yml
+ planet_destruction.101.desc:0 "The [From.From.GetName]'s gentle rocking - buffeted by [From.GetName]'s rupturing crust and unraveling magnetosphere - subsides as the Colossus completes its cataclysmic task.\n\nThe sheer violence of a dying planet is difficult to comprehend, but the funereal beauty of [From.GetName]'s molten core cooling in gelid space is undeniable.[From.domwar_coda_cracker]"
+ # apocalypse_l_english.yml
+ planet_destruction.210.desc:0 "The glittering beam from the [From.From.GetName] fades, and [From.GetName] is silent.\n\nPerhaps history will call the shielding, this complete severing of [From.GetName] from the greater cosmos, extreme and unjustified. Or perhaps not. For now, the [From.GetStarName] system has a new planetary terrarium.[From.domwar_coda_pacifier]"
+ # apocalypse_l_english.yml
+ planet_destruction.210.desc.alt:0 "The glittering beam from the [From.From.GetName] fades, and [From.GetName] is silent.\n\nLife goes on, if contained.[From.domwar_coda_pacifier]"
+ # apocalypse_l_english.yml
+ planet_destruction.301.nobots.desc:0 "The [From.From.GetName]'s neutron plume peters out, having finished its sweep of [From.GetName]'s surface. Scans report no signs of sapient life; plant life, while damaged, may recover in time. Some would call the total annihilation of intelligent life, while preserving inanimate matter, a perverse war crime.\n\nWe would call it efficient.[From.domwar_coda_neutron]"
+ # apocalypse_l_english.yml
+ planet_destruction.301.bots.desc:0 "The [From.From.GetName]'s neutron plume peters out, having finished its sweep of [From.GetName]'s surface.\n\nSonic sensors relay nothing but the wind and the gentle clicks and whirrs of the surviving synthetic populace. All sapient organic life has been wiped out.[From.domwar_coda_neutron]"
+ # apocalypse_l_english.yml
+ planet_destruction.301.infested.desc:0 "The [From.From.GetName]'s neutron plume peters out, having finished its sweep of [From.GetName]'s surface.\n\nA quick scan confirms that the infested landscape, previously a roiling and writhing mass of organic activity, is now bereft of all life. Only barren rock remains.[From.domwar_coda_neutron]"
+ # apocalypse_l_english.yml
+ planet_destruction.801.desc:0 "As the awesome stream of venomous substances from the [FromFrom.GetName] subsides, [From.GetName] is transformed from a vibrant ecosystem to a noxious world on which few forms of life can thrive.[From.domwar_coda_toxifier]"
+ # ancient_relics_l_english.yml
+ planet_destruction.901.desc:0 "As the energies of the mind wiping beam from the [FromFrom.GetName] dissipate, [From.GetName]'s population has almost entirely regressed to the pre-sapient stage. Those who were spared can now only watch in horror as those they once knew return to animalistic behaviors.[From.domwar_coda_devolution]"

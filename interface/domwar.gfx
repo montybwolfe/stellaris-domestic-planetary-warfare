@@ -1,0 +1,50 @@
+# Domestic Planetary Warfare: sprites for the Domestic Bombardment stance.
+# The engine looks these names up from the stance key (see common/bombardment_stances).
+spriteTypes = {
+	spriteType = {
+		name = "GFX_fleet_order_button_ground_support_domwar_domestic"
+		texturefile = "gfx/interface/fleet_view/fleet_task_ground_support_domwar_domestic_action.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/fleet_task_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/action_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_fleet_order_button_ground_support_domwar_domestic_selected"
+		texturefile = "gfx/interface/fleet_view/fleet_task_ground_support_domwar_domestic_selected.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/fleet_task_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/action_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	# Planet view "under bombardment" marker: same frame vanilla uses for Indiscriminate.
+	spriteType = {
+		name = "GFX_planet_modifier_ground_support_domwar_domestic"
+		sprite_sheet_sprite_type = "GFX_planet_view_bombarded"
+		default_frame = 2
+	}
+}

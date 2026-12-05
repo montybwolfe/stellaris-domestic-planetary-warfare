@@ -1,0 +1,83 @@
+# Domestic Planetary Warfare: the Domestic Warfare policy.
+# Shown only to human-played regular empires, so the AI never sees or picks it.
+# Limited and Unrestricted need Fanatic (or Absolute) Authoritarian ethics. The policy alone grants nothing:
+# every authorisation and bombing run checks the empire again when it is used.
+
+domwar_domestic_warfare = {
+	category = military
+
+	potential = {
+		is_ai = no
+		is_country_type = default
+	}
+
+	option = {
+		name = "domwar_domestic_warfare_outlawed"
+		on_enabled = {
+			hidden_effect = { domwar_policy_lowered_outlawed = yes }
+		}
+
+		ai_weight = { weight = 1 }
+	}
+
+	option = {
+		name = "domwar_domestic_warfare_limited"
+
+		in_breach_of = {
+			{
+				key = resolution_rulesofwar_independent_tribunals
+			}
+			{
+				key = resolution_rulesofwar_last_resort_doctrine
+			}
+			{
+				key = resolution_rulesofwar_demobilization_initiative
+			}
+		}
+		policy_flags = {
+			domwar_bombing_permitted
+		}
+
+		valid = {
+			custom_tooltip = {
+				fail_text = domwar_policy_needs_fanatic_authoritarian
+				domwar_is_eligible_country = yes
+			}
+		}
+
+		on_enabled = {
+			hidden_effect = { domwar_policy_lowered_limited = yes }
+		}
+
+		ai_weight = { weight = 0 }
+	}
+
+	option = {
+		name = "domwar_domestic_warfare_allowed"
+
+		in_breach_of = {
+			{
+				key = resolution_rulesofwar_independent_tribunals
+			}
+			{
+				key = resolution_rulesofwar_last_resort_doctrine
+			}
+			{
+				key = resolution_rulesofwar_demobilization_initiative
+			}
+		}
+		policy_flags = {
+			domwar_bombing_permitted
+			domwar_bombing_unrestricted
+		}
+
+		valid = {
+			custom_tooltip = {
+				fail_text = domwar_policy_needs_fanatic_authoritarian
+				domwar_is_eligible_country = yes
+			}
+		}
+
+		ai_weight = { weight = 0 }
+	}
+}

@@ -1,0 +1,36 @@
+name: Bug report
+description: Something isn't working the way you expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Which run or weapon, and the policy level, if you know.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it?
+      placeholder: |
+        1. Set Domestic Warfare to Limited and authorise a colony
+        2. ...
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Mod version, Stellaris version and operating system.
+      placeholder: 1.0.0, Stellaris 4.6.1, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Your playset, especially anything that changes bombardment, the Colossus, the Stellar Cannon or policies.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, or lines from error.log in Documents\Paradox Interactive\Stellaris\logs that mention domwar.
