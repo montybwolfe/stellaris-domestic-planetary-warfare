@@ -94,9 +94,13 @@ Unlike a normal bombardment, a bombing run doesn't stop the colony from revoltin
 
 The bombing runs need no DLC, and the superweapons need their usual DLC. Like any mod that changes game files, it changes the game's checksum, so Ironman games won't earn achievements while it's on.
 
-The mod overrides the Colossus and Stellar Cannon targeting rules and a few bombardment checks. If another mod changes the same rules, load order decides which version the game uses. A clash can only affect superweapon strikes on your own colonies and those bombardment checks. Otherwise, load order doesn't matter. Modders can find the full list of replaced files in [how it works](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files).
+The mod overrides the Colossus and Stellar Cannon targeting rules, a few bombardment checks, and the Fanatic and Absolute Authoritarian ethics. If another mod changes the same rules or ethics, load order decides which version the game uses. A clash can only affect superweapon strikes on your own colonies, those bombardment checks, and those two ethics: you lose either the other mod's changes to them or the policy line in their list of unlocks. Otherwise, load order doesn't matter. Modders can find the full list of replaced files in [how it works](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files).
 
 Removing the mod from a save in progress hasn't been tested.
+
+### Proper 4K UI
+
+[Proper 4K UI (x1.8) for UIOD](https://steamcommunity.com/sharedfiles/filedetails/?id=3846408463) enlarges vanilla's bombardment stance buttons, but it can't know about this mod's Domestic button, which stays at vanilla size. If you use it, also subscribe to the [Proper 4K UI patch](https://steamcommunity.com/sharedfiles/filedetails/?id=3851174434) and load it after both mods. It only swaps in an enlarged Domestic button. Its files are in [patches/proper-4k-ui](patches/proper-4k-ui).
 
 ## Help and development
 

@@ -383,10 +383,12 @@ domwar_run_scars = {
 	}
 	# Buildings as vanilla bombardment collateral leaves them (COLLATERAL_DAMAGE_DESTROY_BUILDING_CHANCE = 0.002 a
 	# day): ruined, to be repaired. Same daily chance per building as districts, one roll for the planet. Never the
-	# capital building.
+	# capital building, which is left out of the count: with only the capital standing, ruin_building has nothing
+	# to pick and logs an error.
 	if = {
-		limit = { num_buildings = { type = any value > 0 } }
+		limit = { num_buildings = { type = any disabled = no value > 1 } }
 		set_variable = { which = domwar_ruin_chance value = value:domwar_count_buildings }
+		subtract_variable = { which = domwar_ruin_chance value = 1 }
 		multiply_variable = { which = domwar_ruin_chance value = value:domwar_ruin_chance_$TIER$ }
 		set_variable_to_random_value = { which = domwar_roll min = 0 max = 100 }
 		if = {

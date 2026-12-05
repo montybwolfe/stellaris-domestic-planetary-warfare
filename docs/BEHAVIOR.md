@@ -88,7 +88,7 @@ To let superweapons target your own colonies and make a bombing run count as a b
 - the five Colossus targeting triggers (`can_destroy_planet_with_PLANET_KILLER_*`),
 - the Stellar Cannon's `dyson_shoot` action (`common/scripted_actions/04_dyson_gun.txt`),
 - the Colossus result popups (`planet_destruction` events 101, 102, 210, 301, 801, and 901) and their texts,
-- the Fanatic and Absolute Authoritarian ethic descriptions (one added line),
+- the Fanatic and Absolute Authoritarian ethics (`common/ethics/zz_domwar_ethics.txt`), with one added tag so the policy shows in their list of unlocks,
 - the `can_resettle_colony` game rule, the refugee triggers and `refugee_pop_effect`, and two small triggers that check for bombardment (`is_planet_eligible_for_treasure_planet`, `has_90_happiness_golden_leader`),
 - the `can_orbital_bombard` game rule (one added line), so a fleet on the Domestic stance never bombards anything itself.
 
