@@ -32,7 +32,7 @@ A bombing run continues until you end it from the colony's decisions, no fleet o
 
 A fleet on the Domestic bombardment stance. It never bombards any other planet.
 
-<p align="center"><img src="docs/images/decision.jpg" width="327" alt="The Antimatter Bombing Run and Bombing Run decisions"></p>
+<p align="center"><img src="docs/images/decision.jpg" width="310" alt="The Antimatter Bombing Run and Bombing Run decisions"></p>
 
 The bombing run decisions on an authorised colony.
 
@@ -59,7 +59,7 @@ The end of a Nuclear Bombing Run and of an Antimatter Bombing Run.
 
 ## Superweapons
 
-With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the colony's authorisation. Authorise it again before the next one.
+With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. The other Colossus weapons, such as the Divine Enforcer and Deluge Machine, work as they do in vanilla. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the colony's authorisation. Authorise it again before the next one.
 
 <p align="center"><img src="docs/images/stellar_cannon.jpg" width="527" alt="The message after the Stellar Cannon fires on your own system"></p>
 
