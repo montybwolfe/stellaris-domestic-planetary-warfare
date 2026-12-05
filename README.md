@@ -59,7 +59,7 @@ The end of a Nuclear Bombing Run and of an Antimatter Bombing Run.
 
 ## Superweapons
 
-With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. The other Colossus weapons, such as the Divine Enforcer and Deluge Machine, work as they do in vanilla. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the colony's authorisation. Authorise it again before the next one.
+With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. The other Colossus weapons, such as the Divine Enforcer and Deluge Machine, work as they do in vanilla. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the authorisation from every colony it hits. Authorise them again before the next one.
 
 <p align="center"><img src="docs/images/stellar_cannon.jpg" width="527" alt="The message after the Stellar Cannon fires on your own system"></p>
 
