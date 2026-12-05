@@ -1,5 +1,5 @@
 name="Domestic Planetary Warfare"
-version="1.0.0"
+version="1.0.1"
 tags={
 	"Gameplay"
 	"Military"

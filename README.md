@@ -1,15 +1,13 @@
 # Domestic Planetary Warfare
 
-In vanilla Stellaris your fleets will bombard anyone's world but your own. A colony that riots, harbours the wrong faction or simply forgets its place can only be argued with. This mod gives a Fanatic Authoritarian state the other option.
+In vanilla Stellaris your fleets can bombard any world except your own. This mod lets a Fanatic Authoritarian empire turn its fleets and superweapons on any colony of its own that rebels, shelters the wrong faction, or simply defies it. Only player-controlled empires can use it. Wars against other empires work exactly as before.
 
-Adopt the new **Domestic Warfare** policy, authorise strikes on a colony, park a fleet over it with the **Domestic** bombardment stance, and order a bombing run from the colony's decisions. At the top level the same authorisation also lets your Colossus and Stellar Cannon fire on your own worlds. The galaxy notices, and your allies are appalled.
+<p>
+<img src="docs/images/policy.jpg" width="53.2%" alt="The Domestic Warfare policy under Military, with its Outlawed, Limited, and Unrestricted options">
+<img src="docs/images/authorise.jpg" width="45.8%" alt="The Authorize Domestic Strikes decision on a colony">
+</p>
 
-| | |
-|---|---|
-| ![The Domestic Warfare policy and its three levels](docs/images/policy.jpg) | ![The Bombing Run decision and what it will do](docs/images/decision.jpg) |
-| ![A colony under a Bombing Run](docs/images/run.jpg) | ![The end of a Nuclear Bombing Run](docs/images/nuclear_ending.jpg) |
-
-Built for Stellaris 4.6. No DLC is needed for the bombing runs; the superweapons need whatever DLC gives you the weapon.
+*The Domestic Warfare policy, and the decision that authorises strikes on one colony.*
 
 ## Install
 
@@ -17,48 +15,89 @@ Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedet
 
 To install it by hand instead, download a release from [Releases](https://github.com/montybwolfe/stellaris-domestic-planetary-warfare/releases) and unzip it to `Documents\Paradox Interactive\Stellaris\mod\domestic-planetary-warfare`. Copy its `descriptor.mod` up one level as `domestic-planetary-warfare.mod` and add the line `path="mod/domestic-planetary-warfare"` to that copy. The launcher then lists it.
 
-## Using it
+## Getting started
 
-1. **Be Fanatic (or Absolute) Authoritarian**, and play the empire yourself. The AI never sees any of this.
-2. **Set the Domestic Warfare policy** (Military) to Limited or Unrestricted.
-   - **Outlawed** (default): nothing.
-   - **Limited**: authorisations and the Bombing Run.
-   - **Unrestricted**: also the Nuclear and Antimatter Bombing Runs, and Colossus and Stellar Cannon strikes on authorised colonies.
-3. **Authorize Domestic Strikes** on the colony, from its planet decisions. It's free, does no damage, and can be revoked at any time. Your capital can never be authorised.
-4. **Send a military fleet** into orbit and set its bombardment stance to **Domestic**. The stance does nothing by itself.
-5. **Order the run** from the colony's decisions:
+1. Your empire must be Fanatic or Absolute Authoritarian.
+2. Change the new **Domestic Warfare** policy, under Military, from Outlawed to Limited or Unrestricted. Limited allows the Bombing Run. Unrestricted adds the Nuclear and Antimatter Bombing Runs and superweapon strikes.
+3. Enact the **Authorize Domestic Strikes** decision on the colony you want to strike. It costs nothing and only marks the colony as a target. **Revoke Strike Authorization** cancels it. Your capital can never be authorised.
+4. Move a military fleet into orbit of the colony and set its bombardment stance to **Domestic**. The stance does nothing on its own, and a fleet using it never bombards any other planet, even in a war.
+5. Enact one of the bombing run decisions on the colony.
 
-| Run | Policy | Ends |
-|---|---|---|
-| Bombing Run | Limited | Never by itself. Devastation reaches 100% and pops die down to 1,100. Districts may be wrecked. |
-| Nuclear Bombing Run | Unrestricted | The colony becomes a Tomb World when 50 pops or fewer are left. Leaves radioactive wasteland, city ruins and craters. |
-| Antimatter Bombing Run | Unrestricted | The world melts into an uninhabitable Molten World. The colony and everyone on it are gone. |
+A bombing run continues until you end it from the colony's decisions, no fleet on the Domestic stance remains in orbit, or your policy or ethics stop allowing it. Devastation, ruined districts, and blockers remain afterwards.
 
-Damage, pop deaths, army damage, wrecked districts and ruined buildings follow vanilla's own bombardment numbers, so a bigger fleet works faster, a planetary shield slows it down, and a Surgical Bombardment admiral spares more people. As in a real bombardment, nobody can resettle off the planet or flee to it as a refugee while a run lasts. A run stops when you **End** it from the colony's decisions, when no fleet with the stance is left in orbit, or when the policy no longer allows it. The planet shows a marker while a run is under way.
+## Bombing runs
 
-**Colossus and Stellar Cannon.** With the policy at Unrestricted, a Colossus can target an authorised colony with its usual order (World Cracker, Global Pacifier, Neutron Sweep, Toxifier or Devolution Beam). The Stellar Cannon can fire on a system where every colony is yours and authorised, none is the capital, and no other empire's fleet is present. A strike uses up the authorisation.
+Bombing runs follow the normal bombardment rules. Bigger fleets work faster, planetary shields slow them down, and commander traits such as Surgical Bombardment change how many Pops die. Pops start dying once Devastation passes 25%.
 
-**What it costs you.** Every empire in contact thinks less of you while a run lasts, and much less after a superweapon strike. Your allies (federation members, defensive pact partners and subjects) take it far harder and lose trust in you every month of a run. Superweapon strikes add the same threat vanilla gives for that weapon. Limited and Unrestricted breach the Galactic Community's Rules of War resolutions. Bombed colonies also get unhappy, and revolts are possible; that's intended.
+- **Bombing Run** (Limited) matches the Indiscriminate stance. It can ruin districts and buildings but never kills the last 1,100 Pops, and it continues until you end it.
+- **Nuclear Bombing Run** (Unrestricted) matches the Armageddon stance, but ruins districts faster and leaves Radioactive Wasteland, City Ruins, and Bomb Crater blockers. When 50 Pops or fewer remain, the planet becomes a Tomb World.
+- **Antimatter Bombing Run** (Unrestricted) ruins districts fastest and leaves Volcanic Crater and City Ruins blockers. When 50 Pops or fewer remain, the planet melts into a Molten World and the colony is lost.
+
+No bombing run ruins the last two districts or the capital building. Bombing runs don't show bombardment explosions. Instead, the planet gets a modifier with the bombing run's name and icon.
+
+## Superweapons
+
+With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the colony's authorisation. Authorise it again before the next one.
+
+## What the galaxy thinks
+
+Every empire you have contact with reacts, except empires that allow purging and Fanatic Xenophobes. Your allies (federation members, defensive pact partners, and subjects) take a heavier Opinion penalty and also lose Trust in you.
+
+Each month of a bombing run costs the Opinion and Trust shown below. Opinion stops falling at the cap in brackets. The figures are for an ordinary empire. Egalitarian and Xenophile empires react two to five times as strongly.
+
+| Bombing run | Other empires | Allies | Allies' Trust |
+|---|---|---|---|
+| Bombing Run | -5 (-50) | -14 (-150) | -5 |
+| Nuclear Bombing Run | -10 (-120) | -35 (-400) | -10 |
+| Antimatter Bombing Run | -16 (-200) | -85 (-1,000) | -15 |
+
+A superweapon strike costs the Opinion and Trust shown once. Repeated strikes stack up to the cap in brackets. A Colossus strike also adds the usual Threat for its weapon.
+
+| Strike | Other empires | Allies | Allies' Trust | Threat |
+|---|---|---|---|---|
+| World Cracker | -200 (-1,000) | -1,000 (-1,500) | -100 | +3 |
+| Stellar Cannon | -200 (-1,000) | -1,000 (-1,500) | -100 | none |
+| Neutron Sweep | -120 (-600) | -400 (-1,500) | -100 | +3 |
+| Global Pacifier, Toxifier, Devolution Beam | none | none | none | +3 |
+
+Opinion penalties fade at the usual rate. Limited and Unrestricted also break the Galactic Community's Rules of War resolutions: Independent Tribunals, Last Resort Doctrine, and Demobilization Initiative.
+
+Unlike a normal bombardment, a bombing run doesn't stop the colony from revolting. People bombed by their own government grow desperate.
+
+## Screenshots
+
+<p><img src="docs/images/stance.jpg" width="100%" alt="A fleet set to the Domestic bombardment stance, with its tooltip"></p>
+
+*A fleet on the Domestic bombardment stance. It never bombards any other planet.*
+
+<p><img src="docs/images/run.jpg" width="100%" alt="A colony under a Bombing Run, with Devastation rising and the End Bombing Run decision"></p>
+
+*A colony under a Bombing Run, with Devastation rising and the decision to end it.*
+
+<p>
+<img src="docs/images/decision.jpg" width="38%" alt="The Antimatter Bombing Run and Bombing Run decisions">
+<img src="docs/images/nuclear_ending.jpg" width="61%" alt="The message when a Nuclear Bombing Run leaves a Tomb World">
+</p>
+
+*The bombing run decisions, and the end of a Nuclear Bombing Run.*
+
+<p>
+<img src="docs/images/antimatter_ending.jpg" width="51.6%" alt="The message when an Antimatter Bombing Run leaves a Molten World">
+<img src="docs/images/stellar_cannon.jpg" width="47.4%" alt="The message after the Stellar Cannon fires on your own system">
+</p>
+
+*The end of an Antimatter Bombing Run, and a Stellar Cannon strike on your own system.*
 
 ## Compatibility
 
-Like any mod that changes game files, it changes the checksum, so Ironman games won't earn achievements while it's on.
+Built for Stellaris 4.6. The bombing runs need no DLC, and the superweapons need their usual DLC. The mod changes the game checksum, so Ironman games won't earn achievements.
 
-It adds its own policy, stance, decisions and events, and it replaces a few vanilla pieces so the superweapons accept your own colonies:
+The mod overrides the Colossus and Stellar Cannon targeting rules and a few bombardment checks. If another mod changes the same rules, load order decides which version the game uses. Only superweapon strikes on your own colonies and those checks can be affected. Otherwise, load order doesn't matter. The [full list](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files) is for modders.
 
-- the five Colossus targeting triggers (`can_destroy_planet_with_PLANET_KILLER_*`),
-- the Stellar Cannon's `dyson_shoot` action (`common/scripted_actions/04_dyson_gun.txt`),
-- the Colossus result popups (`planet_destruction` events 101, 102, 210, 301, 801 and 901) and their texts,
-- the Fanatic and Absolute Authoritarian ethic descriptions (one added line),
-- the `can_resettle_colony` game rule, the refugee triggers and `refugee_pop_effect`, and two small triggers that check for bombardment (`is_planet_eligible_for_treasure_planet`, `has_90_happiness_golden_leader`), so a run counts as a bombardment there too,
-- the `can_orbital_bombard` game rule (one added line), so a fleet on the Domestic stance never bombards anything itself.
+Removing the mod from a save in progress hasn't been tested.
 
-Each is a copy of vanilla 4.6.1 with one marked branch added. A mod that changes the same pieces (a big overhaul such as Gigastructural Engineering, for example) can win or lose them depending on load order; the bombing runs keep working either way, and only own-colony superweapon strikes and those bombardment checks are affected. Otherwise load order doesn't matter.
+## Help and source
 
-Removing it from a save mid-game hasn't been tested. Runs in progress would stop, and devastation and blockers already caused would stay and repair or be cleared normally.
+Found a bug? [Open an issue](https://github.com/montybwolfe/stellaris-domestic-planetary-warfare/issues). Common questions are in [Help](SUPPORT.md), and the full rules are in [how it works](docs/BEHAVIOR.md). See the [changelog](CHANGELOG.md) for what's new.
 
-## Help and development
-
-Found a bug? [Open an issue](https://github.com/montybwolfe/stellaris-domestic-planetary-warfare/issues). Common questions are in [Help](SUPPORT.md), and the exact rules are in [how it works](docs/BEHAVIOR.md). See the [changelog](CHANGELOG.md) for what's new.
-
-Domestic Planetary Warfare is free and open source ([MIT](LICENSE)).
+Released under the [MIT licence](LICENSE).
