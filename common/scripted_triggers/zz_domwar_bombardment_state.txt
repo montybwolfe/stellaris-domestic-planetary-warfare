@@ -44,7 +44,7 @@ is_valid_refugee_pop = {
 				is_under_colonization = no
 				is_controlled_by = owner
 				has_orbital_bombardment = no
-				domwar_run_active = no # domwar: a bombing run counts as bombardment
+				domwar_bombardment_active = no # domwar: a domestic bombardment counts too
 			}
 		}
 	}
@@ -61,7 +61,7 @@ planet_has_habitability_and_housing = {
 	is_under_colonization = no
 	is_controlled_by = owner
 	has_orbital_bombardment = no
-	domwar_run_active = no # domwar: a bombing run counts as bombardment
+	domwar_bombardment_active = no # domwar: a domestic bombardment counts too
 	NOT = { is_planet_class = pc_cosmogenesis_world }
 }
 
@@ -91,7 +91,7 @@ has_any_habitability = {
 		is_under_colonization = no
 		is_controlled_by = owner
 		has_orbital_bombardment = no
-		domwar_run_active = no # domwar: a bombing run counts as bombardment
+		domwar_bombardment_active = no # domwar: a domestic bombardment counts too
 		NOT = { is_planet_class = pc_cosmogenesis_world }
 	}
 }
@@ -115,7 +115,7 @@ is_planet_eligible_for_treasure_planet = {
 		starbase? = { controller = { is_same_value = prev.owner } } # system isn't occupied
 		is_occupied_flag = no
 		has_orbital_bombardment = no
-		domwar_run_active = no # domwar: a bombing run counts as bombardment
+		domwar_bombardment_active = no # domwar: a domestic bombardment counts too
 		has_ground_combat = no
 		is_under_colonization = no
 		any_owned_pop_group = { has_citizenship_rights = yes } # pops aren't purged
@@ -128,7 +128,7 @@ has_90_happiness_golden_leader = {
 	happiness_planet >= 0.9
 	has_ground_combat = no
 	has_orbital_bombardment = no
-	domwar_run_active = no # domwar: a bombing run counts as bombardment
+	domwar_bombardment_active = no # domwar: a domestic bombardment counts too
 	leader? = {
 		has_trait = leader_trait_golden_generation
 		NOT = { has_leader_flag = gg_gov_assigned_less_than_year }

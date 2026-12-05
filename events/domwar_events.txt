@@ -1,7 +1,7 @@
 # Domestic Planetary Warfare: events.
 namespace = domwar
 
-# Daily step of a bombing run (This = planet). One chain per planet, guarded by domwar_monitor.
+# Daily step of a bombardment (This = planet). One chain per planet, guarded by domwar_monitor.
 planet_event = {
 	id = domwar.10
 	hide_window = yes
@@ -9,16 +9,16 @@ planet_event = {
 
 	immediate = {
 		if = {
-			limit = { has_planet_flag = domwar_run_conventional }
-			domwar_run_day = { TIER = conventional }
+			limit = { has_planet_flag = domwar_bombardment_conventional }
+			domwar_bombardment_day = { TIER = conventional }
 		}
 		else_if = {
-			limit = { has_planet_flag = domwar_run_nuclear }
-			domwar_run_day = { TIER = nuclear }
+			limit = { has_planet_flag = domwar_bombardment_nuclear }
+			domwar_bombardment_day = { TIER = nuclear }
 		}
 		else_if = {
-			limit = { has_planet_flag = domwar_run_antimatter }
-			domwar_run_day = { TIER = antimatter }
+			limit = { has_planet_flag = domwar_bombardment_antimatter }
+			domwar_bombardment_day = { TIER = antimatter }
 		}
 		else_if = {
 			limit = { has_planet_flag = domwar_regen_hold }
@@ -27,7 +27,7 @@ planet_event = {
 		if = {
 			limit = {
 				OR = {
-					domwar_run_active = yes
+					domwar_bombardment_active = yes
 					has_planet_flag = domwar_regen_hold
 				}
 			}
@@ -39,7 +39,7 @@ planet_event = {
 	}
 }
 
-# A Nuclear Bombing Run is over: the colony is a Tomb World (This = owner country, From = planet).
+# A Nuclear Bombardment is over: the colony is a Tomb World (This = owner country, From = planet).
 country_event = {
 	id = domwar.11
 	title = action.82.name
@@ -55,7 +55,7 @@ country_event = {
 	}
 }
 
-# An Antimatter Bombing Run is over: the world is Molten and the colony is gone (This = owner country, From = planet).
+# An Antimatter Bombardment is over: the world is Molten and the colony is gone (This = owner country, From = planet).
 country_event = {
 	id = domwar.12
 	title = action.82.name
@@ -71,31 +71,51 @@ country_event = {
 	}
 }
 
-# Planet changed owner or controller: nothing carries over.
+# Planet changed owner or controller: nothing carries over, and a bombardment under way counts no toll (it is no longer our
+# world).
 planet_event = {
 	id = domwar.20
 	hide_window = yes
 	is_triggered_only = yes
 
 	immediate = {
+		set_planet_flag = domwar_toll_void
 		domwar_clear_planet = yes
+		remove_planet_flag = domwar_toll_void
+		domwar_drop_order = yes
 	}
 }
 
-# Colony changed owner (This = colony): nothing carries over.
+# Colony changed owner (This = colony): as domwar.20. The bombardment's records are on the planet, so it is reached through the
+# colony's planet link, as vanilla's own colony events do.
 carrier_event = {
 	id = domwar.21
 	hide_window = yes
 	is_triggered_only = yes
 
 	immediate = {
-		domwar_clear_planet = yes
+		if = {
+			limit = { exists = planet }
+			planet = {
+				set_planet_flag = domwar_toll_void
+				domwar_clear_planet = yes
+				remove_planet_flag = domwar_toll_void
+				domwar_drop_order = yes
+			}
+		}
+		else = {
+			set_planet_flag = domwar_toll_void
+			domwar_clear_planet = yes
+			remove_planet_flag = domwar_toll_void
+			domwar_drop_order = yes
+		}
 	}
 }
 
 # Colony destroyed (This = colony): as domwar.21, except that the record of who authorised the strike
 # stays, because the strike's own events (domwar.41-43) run after vanilla has removed the colony. The system's
 # Stellar Cannon flag is left alone too: a Cannon shot destroys colonies, and domwar.50 still needs the flag.
+# A bombardment under way ends with its toll so far (domwar_colony_destroyed).
 carrier_event = {
 	id = domwar.22
 	hide_window = yes
@@ -103,16 +123,16 @@ carrier_event = {
 
 	immediate = {
 		if = {
-			limit = { domwar_run_active = yes }
-			domwar_end_run = yes
+			limit = { exists = planet }
+			planet = { domwar_colony_destroyed = yes }
 		}
-		remove_planet_flag = domwar_weapons_auth
-		remove_modifier = domwar_status_authorised
-		set_timed_planet_flag = { flag = domwar_colony_just_destroyed days = 1 }
+		else = {
+			domwar_colony_destroyed = yes
+		}
 	}
 }
 
-# Monthly, for empires that have used the mod (This = country): opinion and allies' trust for each running bombing run,
+# Monthly, for empires that have used the mod (This = country): opinion and allies' trust for each bombardment under way,
 # then drop authorisations that are no longer valid.
 country_event = {
 	id = domwar.30
@@ -125,23 +145,23 @@ country_event = {
 
 	immediate = {
 		every_owned_planet = {
-			limit = { has_planet_flag = domwar_run_conventional }
+			limit = { has_planet_flag = domwar_bombardment_conventional }
 			domwar_add_domestic_opinion = { WHO = root MODIFIER = domwar_opinion_bombed_own_people TRUST = -5 }
 		}
 		every_owned_planet = {
-			limit = { has_planet_flag = domwar_run_nuclear }
+			limit = { has_planet_flag = domwar_bombardment_nuclear }
 			domwar_add_domestic_opinion = { WHO = root MODIFIER = domwar_opinion_nuked_own_people TRUST = -10 }
 		}
 		every_owned_planet = {
-			limit = { has_planet_flag = domwar_run_antimatter }
+			limit = { has_planet_flag = domwar_bombardment_antimatter }
 			domwar_add_domestic_opinion = { WHO = root MODIFIER = domwar_opinion_slagged_own_world TRUST = -15 }
 		}
 		if = {
-			limit = { domwar_bombing_permitted = no }
+			limit = { domwar_bombardment_permitted = no }
 			domwar_policy_lowered_outlawed = yes
 		}
 		else_if = {
-			limit = { domwar_bombing_unrestricted = no }
+			limit = { domwar_bombardment_unrestricted = no }
 			domwar_policy_lowered_limited = yes
 		}
 		every_owned_planet = {
@@ -150,6 +170,18 @@ country_event = {
 				domwar_is_domestic_colony = no
 			}
 			domwar_clear_planet = yes
+		}
+		# State of Fear: each authorised world's Pops this month, the last fallback for a superweapon's toll
+		# (domwar_strike_toll).
+		every_owned_planet = {
+			limit = { has_planet_flag = domwar_weapons_auth }
+			set_variable = { which = domwar_pops_last value = trigger:pop_amount }
+		}
+		# Seeds of Dissent: a month less to remember, then the dissent as it stands now (information control is re-read).
+		if = {
+			limit = { is_variable_set = domwar_dissent_days }
+			subtract_variable = { which = domwar_dissent_days value = 30 }
+			domwar_refresh_dissent = yes
 		}
 	}
 }
@@ -172,6 +204,7 @@ planet_event = {
 		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
 		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_cracked_own_world TRUST = -100 }
 		domwar_clear_authorisation = yes
+		domwar_strike_toll = { DAYS = @domwar_memory_tier1 FACTOR = 1 }
 	}
 }
 
@@ -192,10 +225,13 @@ planet_event = {
 		domwar_clear_authorisation = yes
 		# Vanilla shows this popup only for a foreign world, so show it here for our own.
 		from.owner = { country_event = { id = planet_destruction.301 } }
+		domwar_strike_toll = { DAYS = @domwar_memory_tier2 FACTOR = 1 }
 	}
 }
 
-# Toxifier: threat only. Nobody dies, so there is no opinion penalty. Vanilla's popup shows for any target.
+# Toxifier: on a colony vanilla destroys the colony before poisoning the world, so every Pop dies, as with the Neutron
+# Sweep, and it costs as much opinion and trust, under its own name (1.0.3 wrongly treated it as harmless). Vanilla's popup
+# shows for any target.
 planet_event = {
 	id = domwar.43
 	hide_window = yes
@@ -208,11 +244,15 @@ planet_event = {
 	immediate = {
 		add_threat = { who = from.owner amount = 3 }
 		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_poisoned_own_world TRUST = -100 }
 		domwar_clear_authorisation = yes
+		domwar_strike_toll = { DAYS = @domwar_memory_tier1 FACTOR = 1 }
 	}
 }
 
-# Global Pacifier: threat only, as the Toxifier. Vanilla shows its popup only for a foreign world, so show it here for our own.
+# Global Pacifier: threat only for the galaxy; nobody dies. At home it counts half the world's Pops, the mildest act.
+# A bombardment under way ends first with its own toll, and the Pacifier then counts the Pops left. Vanilla shows its
+# popup only for a foreign world, so show it here for our own.
 planet_event = {
 	id = domwar.44
 	hide_window = yes
@@ -225,12 +265,22 @@ planet_event = {
 	immediate = {
 		add_threat = { who = from.owner amount = 3 }
 		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		if = {
+			limit = { domwar_bombardment_active = yes }
+			domwar_end_bombardment = yes
+			set_variable = { which = domwar_queued_pops value = trigger:pop_amount }
+			domwar_record_order_dead = yes
+		}
 		domwar_clear_authorisation = yes
 		from.owner = { country_event = { id = planet_destruction.210 } }
+		domwar_strike_toll = { DAYS = @domwar_memory_tier3 FACTOR = 0.5 }
 	}
 }
 
-# Devolution beam: threat only, as the Toxifier. Vanilla shows its popup only for a foreign world, so show it here for our own.
+# Devolution beam: the people are reduced to animals, which vanilla judges as harshly as a Neutron Sweep, so it costs the
+# Neutron Sweep's opinion and trust under its own name. At home it counts the organic Pops it devolved, recorded when the order
+# was given (domwar.47). A bombardment under way ends first with its own toll. Vanilla shows its popup only for a foreign
+# world, so show it here for our own.
 planet_event = {
 	id = domwar.45
 	hide_window = yes
@@ -243,8 +293,48 @@ planet_event = {
 	immediate = {
 		add_threat = { who = from.owner amount = 3 }
 		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		if = {
+			limit = { domwar_bombardment_active = yes }
+			domwar_end_bombardment = yes
+		}
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_devolved_own_people TRUST = -100 }
 		domwar_clear_authorisation = yes
 		from.owner = { country_event = { id = planet_destruction.901 } }
+		domwar_strike_toll = { DAYS = @domwar_memory_tier2 FACTOR = 1 }
+	}
+}
+
+# A Colossus order on one of our own colonies, given (the _queued on_actions fire when the order is made, This = planet,
+# From = fleet): the Pops it is about to take, before vanilla's handler changes them. All of them for the World Cracker,
+# Neutron Sweep, Toxifier and Global Pacifier (the Pacifier's half is taken in domwar.44).
+planet_event = {
+	id = domwar.46
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_colossus_order = yes
+	}
+
+	immediate = {
+		set_variable = { which = domwar_queued_pops value = trigger:pop_amount }
+		domwar_record_order_dead = yes
+	}
+}
+
+# The same for the Devolution beam: the organic, sapient Pops it will devolve (robots and machines are spared).
+planet_event = {
+	id = domwar.47
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_colossus_order = yes
+	}
+
+	immediate = {
+		set_variable = { which = domwar_queued_pops value = value:domwar_devolvable_pops }
+		domwar_record_order_dead = yes
 	}
 }
 
@@ -275,6 +365,45 @@ system_event = {
 			}
 			domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_incinerated_own_world TRUST = -100 }
 			from.owner = { country_event = { id = domwar.51 } }
+			# State of Fear: each hit colony's Pops times the devastation the shot gave it, as vanilla's
+			# dyson_gun_devastate_colony: 10, 25 or 50% by the Cannon's tier, a tenth of that behind a planetary shield,
+			# and nothing for a shot under the full charge. One shot is one atrocity.
+			if = {
+				limit = { from.owner = { has_country_flag = dyson_gun_devastating_shot } }
+				set_variable = { which = domwar_strike_toll value = 0 }
+				every_system_planet = {
+					limit = {
+						is_colony = yes
+						exists = owner
+						owner = { is_same_value = root.from.owner }
+					}
+					set_variable = { which = domwar_cannon_pops value = trigger:pop_amount }
+					if = {
+						limit = { root.from = { is_megastructure_type = dyson_gun_3 } }
+						multiply_variable = { which = domwar_cannon_pops value = 0.5 }
+					}
+					else_if = {
+						limit = { root.from = { is_megastructure_type = dyson_gun_2 } }
+						multiply_variable = { which = domwar_cannon_pops value = 0.25 }
+					}
+					else_if = {
+						limit = { root.from = { is_megastructure_type = dyson_gun_1 } }
+						multiply_variable = { which = domwar_cannon_pops value = 0.1 }
+					}
+					else = {
+						# The restored Cannon: vanilla's dyson_gun_apply_damage devastates nothing for it.
+						set_variable = { which = domwar_cannon_pops value = 0 }
+					}
+					if = {
+						limit = { has_planetary_shield_building = yes }
+						multiply_variable = { which = domwar_cannon_pops value = 0.1 }
+					}
+					root = { change_variable = { which = domwar_strike_toll value = prev.domwar_cannon_pops } }
+					clear_variable = domwar_cannon_pops
+				}
+				set_variable = { which = domwar_strike_toll_days value = @domwar_memory_tier3 }
+				from.owner = { country_event = { id = domwar.61 scopes = { from = root } } }
+			}
 		}
 		domwar_clear_stellar = yes
 	}
@@ -292,5 +421,268 @@ country_event = {
 
 	option = {
 		name = domwar.51.a
+	}
+}
+
+# Weapons vanilla already allows on our own colonies, when they kill our own Pops: the Deluge drowns every Pop without an
+# aquatic trait, the Smelter burns all but infernal, lithoid and mechanical Pops. The Pops they will kill are recorded when the
+# order is given (This = planet, From = fleet); a different order on the planet replaces the record.
+planet_event = {
+	id = domwar.52
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { domwar_own_world_order = yes }
+			set_variable = { which = domwar_queued_pops value = value:domwar_deluge_victims }
+			domwar_record_order_dead = yes
+			set_timed_planet_flag = { flag = domwar_own_world_order days = 360 }
+		}
+		else = {
+			remove_planet_flag = domwar_own_world_order
+		}
+	}
+}
+
+planet_event = {
+	id = domwar.53
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { domwar_own_world_order = yes }
+			set_variable = { which = domwar_queued_pops value = value:domwar_smelter_victims }
+			domwar_record_order_dead = yes
+			set_timed_planet_flag = { flag = domwar_own_world_order days = 360 }
+		}
+		else = {
+			remove_planet_flag = domwar_own_world_order
+		}
+	}
+}
+
+# The Deluge or Smelter fired on our own colony (This = planet, From = fleet). Vanilla has already killed the Pops, and has
+# destroyed the colony if no one survived. A bombardment under way ends first, without counting today's dead as its own.
+# Deluge: the world survives as an ocean world (30 years). Smelter: the world survives as a Volcanic one (30 years); vanilla
+# melts only an uncolonised world down to a Molten one. Vanilla gives no threat or opinion when the owner fires, so each adds the threat vanilla gives for the
+# weapon against a foreign colony and its own opinion and trust loss, as the Colossus strikes above do. Vanilla's Deluge popup
+# shows for any target and takes a closing line here; the Smelter has none, so it gets its own (domwar.62).
+planet_event = {
+	id = domwar.54
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_own_world_strike = yes
+	}
+
+	immediate = {
+		remove_planet_flag = domwar_own_world_order
+		if = {
+			limit = { domwar_bombardment_active = yes }
+			remove_planet_flag = domwar_kill_pending
+			domwar_end_bombardment = yes
+		}
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_drowned_own_people TRUST = -100 }
+		domwar_strike_toll = { DAYS = @domwar_memory_tier2 FACTOR = 1 }
+	}
+}
+
+planet_event = {
+	id = domwar.55
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_own_world_strike = yes
+	}
+
+	immediate = {
+		remove_planet_flag = domwar_own_world_order
+		if = {
+			limit = { domwar_bombardment_active = yes }
+			remove_planet_flag = domwar_kill_pending
+			domwar_end_bombardment = yes
+		}
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_smelted_own_world TRUST = -100 }
+		from.owner = { country_event = { id = domwar.62 scopes = { from = root } } }
+		domwar_strike_toll = { DAYS = @domwar_memory_tier2 FACTOR = 1 }
+	}
+}
+
+# The Divine Enforcer, which vanilla also allows on our own colonies (as a test fire), given on one: noted when the order is
+# made (This = planet, From = fleet), so the strike can be told from a foreign one even if no Pop survives it.
+planet_event = {
+	id = domwar.56
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { domwar_own_world_order = yes }
+			set_timed_planet_flag = { flag = domwar_own_world_order days = 360 }
+		}
+		else = {
+			remove_planet_flag = domwar_own_world_order
+		}
+	}
+}
+
+# The Divine Enforcer fired on our own colony (This = planet, From = fleet). Vanilla converts the people to Spiritualism and
+# kills the Pops with no ethics, and gives no threat or opinion for an own colony: add vanilla's foreign-colony threat and
+# our own opinion and trust loss, and show vanilla's popup, which vanilla shows only for a foreign world. The people are
+# converted rather than killed (only robots and other Pops with no ethics die), so, as before, it doesn't count towards
+# State of Fear.
+planet_event = {
+	id = domwar.57
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_own_world_strike = yes
+	}
+
+	immediate = {
+		remove_planet_flag = domwar_own_world_order
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_converted_own_world TRUST = -100 }
+		from.owner = { country_event = { id = planet_destruction.401 } }
+	}
+}
+
+# The Maw (a Behemoth crisis weapon, which vanilla allows on our own colonies except the capital), given on one: the Pops it
+# is about to eat, recorded when the order is made (This = planet, From = fleet).
+planet_event = {
+	id = domwar.58
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { domwar_own_world_order = yes }
+			set_variable = { which = domwar_queued_pops value = trigger:pop_amount }
+			domwar_record_order_dead = yes
+			set_timed_planet_flag = { flag = domwar_own_world_order days = 360 }
+		}
+		else = {
+			remove_planet_flag = domwar_own_world_order
+		}
+	}
+}
+
+# The Maw fired on our own colony (This = planet, From = fleet). The world is eaten with everyone on it, as a World Cracker
+# would leave it: the Cracker's threat, opinion and trust under the Maw's own name, its 40-year memory, and a popup of our own,
+# as vanilla shows none. A bombardment under way ends first, without counting today's dead as its own.
+planet_event = {
+	id = domwar.59
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		domwar_own_world_strike = yes
+	}
+
+	immediate = {
+		remove_planet_flag = domwar_own_world_order
+		if = {
+			limit = { domwar_bombardment_active = yes }
+			remove_planet_flag = domwar_kill_pending
+			domwar_end_bombardment = yes
+		}
+		add_threat = { who = from.owner amount = 3 }
+		set_timed_planet_flag = { flag = domwar_domestic_strike days = 30 }
+		domwar_add_domestic_opinion = { WHO = from.owner MODIFIER = domwar_opinion_devoured_own_world TRUST = -100 }
+		from.owner = { country_event = { id = domwar.63 scopes = { from = root } } }
+		domwar_strike_toll = { DAYS = @domwar_memory_tier1 FACTOR = 1 }
+	}
+}
+
+# The Planet Smelter fired on our own colony (This = owner country, From = planet).
+country_event = {
+	id = domwar.62
+	title = domwar.62.name
+	desc = domwar.62.desc
+	picture = GFX_evt_molten
+	show_sound = event_super_explosion
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = domwar.62.a
+	}
+}
+
+# The Maw fired on our own colony (This = owner country, From = planet).
+country_event = {
+	id = domwar.63
+	title = domwar.63.name
+	desc = domwar.63.desc
+	picture = GFX_evt_behemoth_fight
+	show_sound = event_super_explosion
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = domwar.63.a
+	}
+}
+
+# State of Fear: a bombardment's toll (This = the empire that started it, From = the planet). domwar_end_bombardment left the toll
+# and its memory on the planet.
+country_event = {
+	id = domwar.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		is_gestalt = no
+	}
+
+	immediate = {
+		if = {
+			limit = { from = { is_variable_set = domwar_bombardment_toll } }
+			set_variable = { which = domwar_toll value = from.domwar_bombardment_toll }
+			set_variable = { which = domwar_toll_days value = from.domwar_bombardment_toll_days }
+			from = {
+				clear_variable = domwar_bombardment_toll
+				clear_variable = domwar_bombardment_toll_days
+			}
+			domwar_apply_atrocity = yes
+			domwar_atrocity_message = yes
+		}
+	}
+}
+
+# State of Fear: a superweapon's toll (This = the empire that fired, From = the planet or, for the Stellar Cannon, the system).
+country_event = {
+	id = domwar.61
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		is_gestalt = no
+	}
+
+	immediate = {
+		if = {
+			limit = { from = { is_variable_set = domwar_strike_toll } }
+			set_variable = { which = domwar_toll value = from.domwar_strike_toll }
+			set_variable = { which = domwar_toll_days value = from.domwar_strike_toll_days }
+			from = {
+				clear_variable = domwar_strike_toll
+				clear_variable = domwar_strike_toll_days
+			}
+			domwar_apply_atrocity = yes
+			domwar_atrocity_message = yes
+		}
 	}
 }

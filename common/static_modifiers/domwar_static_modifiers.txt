@@ -1,21 +1,194 @@
 # Domestic Planetary Warfare: status markers on a planet. They carry no effects.
 
-domwar_status_run_conventional = {
-	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_run_conventional.dds"
+domwar_status_bombardment_conventional = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_bombardment_conventional.dds"
 	icon_frame = 3
 }
 
-domwar_status_run_nuclear = {
-	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_run_nuclear.dds"
+domwar_status_bombardment_nuclear = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_bombardment_nuclear.dds"
 	icon_frame = 3
 }
 
-domwar_status_run_antimatter = {
-	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_run_antimatter.dds"
+domwar_status_bombardment_antimatter = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_bombardment_antimatter.dds"
 	icon_frame = 3
 }
 
 domwar_status_authorised = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_authorised.dds"
 	icon_frame = 2
+}
+
+# State of Fear and Seeds of Dissent (1.1). Each is applied with a multiplier (domwar_apply_atrocity, domwar_refresh_dissent):
+# the values below are for one unit. See docs/PLAN_1.1.md in the development repository.
+
+# Empire. +1 stability on every world for each 1,000 Pops taken (G, at most 10), for 720 days.
+domwar_state_of_fear = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_state_of_fear.dds"
+	icon_frame = 1
+	planet_stability_add = 1
+}
+
+# Empire. Each dissent unit, up to 40: stability, and Egalitarian and Pacifist attraction.
+domwar_seeds_of_dissent = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+	icon_frame = 3
+	planet_stability_add = -0.25
+	pop_ethic_egalitarian_attraction_mult = 0.025
+	pop_ethic_pacifist_attraction_mult = 0.025
+}
+
+# The same in an empire that is Pacifist itself: Egalitarian attraction only.
+domwar_seeds_of_dissent_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+	icon_frame = 3
+	planet_stability_add = -0.25
+	pop_ethic_egalitarian_attraction_mult = 0.025
+}
+
+# Empire. Each dissent unit from 41 to 80: stability only.
+domwar_open_dissent = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+	icon_frame = 3
+	planet_stability_add = -0.25
+}
+
+# Appalled by Atrocities (Progressive and Prosperity factions) and the information-control faction lines are stepped:
+# see domwar_faction_steps.txt, made by tools/gen_faction_steps.py.
+
+# Information control (applied by domwar_apply_control): one set for each source, named after it, so every breakdown lists
+# what dulls the dissent and by how much. Values are for one dissent unit at a cut of 1.
+
+domwar_control_iq = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	planet_stability_add = 0.25
+}
+
+domwar_control_iq_ethics = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+	pop_ethic_pacifist_attraction_mult = -0.025
+}
+
+domwar_control_iq_ethics_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+}
+
+domwar_control_te = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	planet_stability_add = 0.25
+}
+
+domwar_control_te_ethics = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+	pop_ethic_pacifist_attraction_mult = -0.025
+}
+
+domwar_control_te_ethics_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+}
+
+domwar_control_es = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	planet_stability_add = 0.25
+}
+
+domwar_control_es_ethics = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+	pop_ethic_pacifist_attraction_mult = -0.025
+}
+
+domwar_control_es_ethics_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+}
+
+domwar_control_ps = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	planet_stability_add = 0.25
+}
+
+domwar_control_ps_ethics = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+	pop_ethic_pacifist_attraction_mult = -0.025
+}
+
+domwar_control_ps_ethics_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+}
+
+domwar_control_st = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	planet_stability_add = 0.25
+}
+
+domwar_control_st_ethics = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+	pop_ethic_pacifist_attraction_mult = -0.025
+}
+
+domwar_control_st_ethics_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+}
+
+domwar_control_sc = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	planet_stability_add = 0.25
+}
+
+domwar_control_sc_ethics = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+	pop_ethic_pacifist_attraction_mult = -0.025
+}
+
+domwar_control_sc_ethics_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+}
+
+domwar_control_cc = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	planet_stability_add = 0.25
+}
+
+domwar_control_cc_ethics = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
+	pop_ethic_pacifist_attraction_mult = -0.025
+}
+
+domwar_control_cc_ethics_pacifist_state = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_thought_police.dds"
+	icon_frame = 1
+	pop_ethic_egalitarian_attraction_mult = -0.025
 }

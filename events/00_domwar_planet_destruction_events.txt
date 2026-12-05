@@ -34,15 +34,15 @@ country_event = {
 	}
 
 	option = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_cracker
-		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 	}
 
 	option = {
 		name = OK
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			NOR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -53,7 +53,7 @@ country_event = {
 	option = {
 		name = planet_destruction.101.a.purifexter
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			OR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -89,15 +89,15 @@ country_event = {
 	}
 
 	option = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_cracker
-		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 	}
 
 	option = {
 		name = OK
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			NOR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -108,7 +108,7 @@ country_event = {
 	option = {
 		name = planet_destruction.101.a.purifexter
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			OR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -173,15 +173,15 @@ country_event = {
 	}
 
 	option = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_pacifier
-		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 	}
 
 	option = {
 		name = planet_destruction.210.a
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			is_pacifist = no
 			is_egalitarian = no
 		}
@@ -190,7 +190,7 @@ country_event = {
 	option = {
 		name = planet_destruction.210.b
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			OR = {
 				is_pacifist = yes
 				is_egalitarian = yes
@@ -258,15 +258,15 @@ country_event = {
 	}
 
 	option = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_neutron
-		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 	}
 
 	option = {
 		name = OK
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			NOR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -277,7 +277,7 @@ country_event = {
 	option = {
 		name = planet_destruction.101.a.purifexter
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			OR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -318,15 +318,15 @@ country_event = {
 	}
 
 	option = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_toxifier
-		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 	}
 
 	option = {
 		name = OK
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			NOR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -337,7 +337,7 @@ country_event = {
 	option = {
 		name = planet_destruction.101.a.purifexter
 		trigger = {
-			NOT = { FROM = { has_planet_flag = domwar_domestic_strike } }
+			NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 			OR = {
 				has_valid_civic = civic_fanatic_purifiers
 				has_valid_civic = civic_machine_terminator
@@ -372,14 +372,82 @@ country_event = {
 	}
 
 	option = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_devolution
-		trigger = { FROM = { has_planet_flag = domwar_domestic_strike } }
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
 	}
 
 	option = {
 		name = OK
-		trigger = { NOT = { FROM = { has_planet_flag = domwar_domestic_strike } } }
+		trigger = { NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } } }
+	}
+}
+
+# planet_destruction.401 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.401
+	title = planet_destruction.401.name
+	desc = planet_destruction.401.desc
+	picture = GFX_evt_planet_beam
+	show_sound = event_mystic_reveal
+	location = from
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_godray }
+	}
+
+	immediate = {
+		set_country_flag = fired_godray
+	}
+
+	option = {
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
+		name = domwar_button_enforcer
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
+	}
+
+	option = {
+		name = OK
+		trigger = { NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } } }
+		from = {
+			custom_tooltip = planet_destruction.401.tooltip
+		}
+	}
+}
+
+# planet_destruction.701 from vanilla v4.6.1 events\planet_destruction_events.txt
+country_event = {
+	id = planet_destruction.701
+	title = planet_destruction.701.name
+	desc = planet_destruction.701.desc
+	picture = GFX_evt_death_from_above
+	show_sound = event_mystic_reveal
+	location = from
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = fired_deluge }
+	}
+
+	immediate = {
+		set_country_flag = fired_deluge
+	}
+
+	option = {
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
+		name = domwar_button_deluge
+		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
+	}
+
+	option = {
+		name = EXCELLENT
+		trigger = { NOT = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } } }
+		from = {
+			custom_tooltip = planet_destruction.701.tooltip
+		}
 	}
 }
 

@@ -2,7 +2,7 @@
 
 In vanilla Stellaris, your fleets can bombard any world except your own. This mod lets a Fanatic or Absolute Authoritarian empire turn its fleets and superweapons on its own colonies when they rebel, shelter the wrong faction, or simply defy it.
 
-Only player-controlled empires can use it, and the AI never does. Wars against other empires work exactly as before.
+Only player-controlled empires can use it, and the AI never does. I thought about letting the AI use it too, but I couldn't trust it to use the decisions reliably or sensibly. Wars against other empires work exactly as before.
 
 <p align="center"><img src="docs/images/policy.jpg" width="680" alt="The Domestic Warfare policy under Military, with its Outlawed, Limited, and Unrestricted options"></p>
 
@@ -20,81 +20,125 @@ To install it by hand instead, download a release from [Releases](https://github
 
 ## Using it
 
-1. Your empire must be Fanatic or Absolute Authoritarian.
-2. Change the new **Domestic Warfare** policy, under Military, from Outlawed to Limited or Unrestricted. Limited allows the Bombing Run. Unrestricted adds the Nuclear and Antimatter Bombing Runs and superweapon strikes.
-3. Enact the **Authorize Domestic Strikes** decision on the colony you want to strike. It costs nothing and only marks the colony as a target. **Revoke Strike Authorization** cancels it. Your capital can never be authorised.
+1. Your empire must be Fanatic or Absolute Authoritarian, and not Pacifist. Hive minds and machine intelligences have no ethics, so they can't use it.
+2. Change the new **Domestic Warfare** policy, under Military, from Outlawed to Limited or Unrestricted. Limited allows Conventional Bombardment. Unrestricted adds Nuclear and Antimatter Bombardment and superweapon strikes.
+3. Enact the **Authorize Domestic Strikes** decision on the colony you want to strike. It costs 50 Influence and marks the colony as a target. **Revoke Strike Authorization** cancels it. Your capital can never be authorised.
 4. Move a military fleet into orbit of the colony and set its bombardment stance to **Domestic**. The stance does nothing on its own, and a fleet using it never bombards any other planet, even in a war.
-5. Enact one of the bombing run decisions on the colony.
+5. Enact one of the bombardment decisions on the colony.
 
-A bombing run continues until you end it from the colony's decisions, no fleet on the Domestic stance remains in orbit, or your policy or ethics stop allowing it. Devastation, ruined districts, and blockers remain afterwards.
+A bombardment continues until you end it from the colony's decisions, no fleet on the Domestic stance remains in orbit, or your policy or ethics stop allowing it. Devastation, ruined districts and buildings, and blockers remain afterwards. A Tomb World or Molten World ending rolls the planet's features afresh, as vanilla does when a bombardment makes a Tomb World.
 
 <p align="center"><img src="docs/images/stance.jpg" alt="A fleet set to the Domestic bombardment stance, with its tooltip"></p>
 
 A fleet on the Domestic bombardment stance. It never bombards any other planet.
 
-<p align="center"><img src="docs/images/decision.jpg" width="310" alt="The Antimatter Bombing Run and Bombing Run decisions"></p>
+<p align="center"><img src="docs/images/decision.jpg" width="680" alt="The Antimatter Bombardment decision on an authorised colony, with its tooltip"></p>
 
-The bombing run decisions on an authorised colony.
+The bombardment decisions on an authorised colony.
 
-## Bombing runs
+## Bombardments
 
-Bombing runs follow the normal bombardment rules. Bigger fleets work faster, planetary shields slow them down, and commander traits such as Surgical Bombardment change how many Pops die. Pops start dying once Devastation passes 25%.
+Every tier follows vanilla's bombardment rules. Bigger fleets work faster, planetary shields slow them down, and commander traits such as Surgical Bombardment change how many Pops die. Pops start dying once Devastation passes 25%. Every tier does the usual bombardment damage: districts are wrecked into Ruined District blockers and buildings are ruined at random, though never the last two districts or the capital building. Nuclear and Antimatter Bombardments wreck faster and add blockers of their own on top.
 
-- **Bombing Run** (Limited) matches the Indiscriminate stance. It can ruin districts and buildings but never kills the last 1,100 Pops, and it continues until you end it.
-- **Nuclear Bombing Run** (Unrestricted) matches the Armageddon stance, but ruins districts faster and leaves Radioactive Wasteland, City Ruins, and Bomb Crater blockers. When 50 Pops or fewer remain, the planet becomes a Tomb World.
-- **Antimatter Bombing Run** (Unrestricted) ruins districts fastest and leaves Volcanic Crater and City Ruins blockers. When 50 Pops or fewer remain, the planet melts into a Molten World and the colony is lost.
+- **Conventional Bombardment** (Limited) never kills the last 1,100 Pops and continues until you end it.
+- **Nuclear Bombardment** (Unrestricted, needs the Nuclear Missiles technology) devastates the planet faster and kills Pops twice as often. It leaves Radioactive Wasteland, City Ruins and Bomb Crater blockers. When 50 Pops or fewer remain, the planet becomes a Tomb World.
+- **Antimatter Bombardment** (Unrestricted, needs the Antimatter Missiles technology) kills Pops as often as Nuclear, wrecks fastest of all, and leaves Volcanic Crater and City Ruins blockers. When 50 Pops or fewer remain, the planet melts into a Molten World and the colony is lost.
 
-No bombing run ruins the last two districts or the capital building. Bombing runs don't show bombardment explosions. Instead, the planet gets a modifier with the bombing run's name and icon.
+Empires that grow bio-ships can't research missiles, so they can use Conventional Bombardment only. Domestic bombardments don't show bombardment explosions. Instead, the planet gets a modifier with the bombardment's name and icon.
 
-<p align="center"><img src="docs/images/run.jpg" alt="A colony under a Bombing Run, with Devastation rising and the End Bombing Run decision"></p>
+<p align="center"><img src="docs/images/flavour_antimatter.jpg" width="680" alt="The Antimatter Bombardment modifier on a colony, with its tooltip"></p>
 
-A colony under a Bombing Run, with Devastation rising and the decision to end it.
+The modifier on a colony under Antimatter Bombardment.
+
+<p align="center"><img src="docs/images/bombardment.jpg" alt="A colony under Conventional Bombardment, with Devastation rising and the End Conventional Bombardment decision"></p>
+
+A colony under Conventional Bombardment, with Devastation rising and the decision to end it.
 
 <p align="center">
-<img src="docs/images/nuclear_ending.jpg" width="49%" alt="The message when a Nuclear Bombing Run leaves a Tomb World">
-<img src="docs/images/antimatter_ending.jpg" width="49%" alt="The message when an Antimatter Bombing Run leaves a Molten World">
+<img src="docs/images/nuclear_ending.jpg" width="49%" alt="The message when a Nuclear Bombardment leaves a Tomb World">
+<img src="docs/images/antimatter_ending.jpg" width="49%" alt="The message when an Antimatter Bombardment leaves a Molten World">
 </p>
 
-The end of a Nuclear Bombing Run and of an Antimatter Bombing Run.
+The end of a Nuclear Bombardment and of an Antimatter Bombardment.
 
 ## Superweapons
 
-With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. The other Colossus weapons, such as the Divine Enforcer and Deluge Machine, work as they do in vanilla. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the authorisation from every colony it hits. Authorise them again before the next one.
+With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. An empire that has taken Become the Crisis or Galactic Hyperthermia can't, because vanilla would count the worlds towards its Menace. The Divine Enforcer, Deluge Machine and Planet Smelter, which vanilla already lets you fire on your own colonies, and a Behemoth's Maw work as they do in vanilla, at any policy setting, but now cost Opinion, Trust and Threat like the others. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the authorisation from every colony it hits. Authorise them again before the next one.
 
 <p align="center"><img src="docs/images/stellar_cannon.jpg" width="527" alt="The message after the Stellar Cannon fires on your own system"></p>
 
 A Stellar Cannon strike on your own system.
 
+## State of Fear
+
+Turning your guns on your own people works, for a while. When a bombardment or strike kills at least 1,000 of your Pops, every world you own gains **State of Fear**: +1 stability for each 1,000 dead, up to +10, for 2 years. A smaller atrocity can't extend a bigger State of Fear, and a message tells you which one you got.
+
+<p align="center"><img src="docs/images/flavour_state_of_fear.jpg" width="680" alt="State of Fear in the empire's modifiers, with its tooltip"></p>
+
+State of Fear among the empire's modifiers.
+
+The memory lasts far longer than the fear. Each atrocity also adds to **Seeds of Dissent**, empire-wide, for every 1,000 dead (counting at most 10,000 per atrocity):
+
+- -0.25 stability on every world, growing into **Open Dissent** past 40,000 dead, up to -20 in all.
+- +2.5% Egalitarian and Pacifist attraction, up to +100%.
+- -1.25% approval for the Progressive and Prosperity factions (**Appalled by Atrocities**), up to -50%.
+
+The worse the act, the longer it is remembered:
+
+| Remembered for | Atrocity |
+|---|---|
+| 40 years | World Cracker, Toxifier, Maw, Antimatter Bombardment |
+| 30 years | Neutron Sweep, Devolution Beam, Deluge Machine, Planet Smelter, Nuclear Bombardment |
+| 20 years | Conventional Bombardment, Global Pacifier, Stellar Cannon |
+
+The Progressive and Prosperity factions also dislike the policy itself, which shows in their list of demands: -10 approval at Limited, -20 at Unrestricted.
+
+Information control dulls the dissent: Information Quarantine and Thought Enforcement by 25% each, Enhanced Surveillance and a Police State by 15%, and the Surveillance tenet and State Censorship by 10%, to half at most. Each shows as its own line under the dissent, and in its own tooltip.
+
+Whatever you do, the dissent costs more stability over its lifetime than the fear ever gives, even at the full halving. Fear can pull a world back from revolt today. The bill comes later.
+
+Deluge Machine and Planet Smelter strikes on your own colonies, which vanilla allows for empires that allow purging, count too, and so does a Behemoth's Maw. The Divine Enforcer converts your people rather than killing them, so it doesn't. The exact counts are in [how it works](docs/BEHAVIOR.md#state-of-fear-and-dissent).
+
 ## What the galaxy thinks
 
 Every empire you have contact with reacts, except Fanatic Xenophobes and empires that allow purging. Your allies (federation members, defensive pact partners, and subjects) take a heavier Opinion penalty and also lose Trust in you.
 
-Each month of a bombing run costs the Opinion and Trust shown below. Opinion stops falling at the cap in brackets. The figures are for an ordinary empire. Egalitarian and Xenophile empires react two to five times as strongly, depending on how firmly they hold the ethic.
+Each month of a bombardment costs the Opinion and Trust shown below. Opinion stops falling at the cap in brackets. The figures are for an ordinary empire. Egalitarian and Xenophile empires react two to five times as strongly, depending on how firmly they hold the ethic.
 
-| Bombing run | Other empires | Allies | Allies' Trust |
+| Bombardment | Other empires | Allies | Allies' Trust |
 |---|---|---|---|
-| Bombing Run | -5 (-50) | -14 (-150) | -5 |
-| Nuclear Bombing Run | -10 (-120) | -35 (-400) | -10 |
-| Antimatter Bombing Run | -16 (-200) | -85 (-1,000) | -15 |
+| Conventional Bombardment | -5 (-50) | -14 (-150) | -5 |
+| Nuclear Bombardment | -10 (-120) | -35 (-400) | -10 |
+| Antimatter Bombardment | -16 (-200) | -85 (-1,000) | -15 |
 
-A superweapon strike costs the Opinion and Trust shown once. Repeated strikes stack up to the cap in brackets. A Colossus strike also adds the usual Threat for its weapon.
+A superweapon strike costs the Opinion and Trust shown once, under its own name in each empire's Opinion breakdown. Repeated strikes stack up to the cap in brackets. A strike also adds the usual Threat for its weapon.
 
 | Strike | Other empires | Allies | Allies' Trust | Threat |
 |---|---|---|---|---|
-| World Cracker | -200 (-1,000) | -1,000 (-1,500) | -100 | +3 |
+| World Cracker, Maw | -200 (-1,000) | -1,000 (-1,500) | -100 | +3 |
 | Stellar Cannon | -200 (-1,000) | -1,000 (-1,500) | -100 | none |
-| Neutron Sweep | -120 (-600) | -400 (-1,500) | -100 | +3 |
-| Global Pacifier, Toxifier, Devolution Beam | none | none | none | +3 |
+| Neutron Sweep, Toxifier, Devolution Beam | -120 (-600) | -400 (-1,500) | -100 | +3 |
+| Deluge Machine, Planet Smelter | -90 (-450) | -300 (-1,500) | -100 | +3 |
+| Divine Enforcer | -60 (-300) | -200 (-1,500) | -100 | +3 |
+| Global Pacifier | none | none | none | +3 |
+
+<p align="center"><img src="docs/images/opinion.jpg" width="680" alt="Another empire's Opinion breakdown, with a line for each atrocity against your own worlds"></p>
+
+How the rest of the galaxy remembers you.
 
 Opinion penalties fade at the usual rate. Setting Domestic Warfare to Limited or Unrestricted also breaks the Galactic Community's Rules of War resolutions: Independent Tribunals, Last Resort Doctrine, and Demobilization Initiative.
 
-Unlike a normal bombardment, a bombing run doesn't stop the colony from revolting. People bombed by their own government grow desperate.
+Unlike a vanilla bombardment, a domestic bombardment doesn't stop the colony from revolting. People bombed by their own government grow desperate.
 
 ## Compatibility
 
-The bombing runs need no DLC, and the superweapons need their usual DLC. Like any mod that changes game files, it changes the game's checksum, so Ironman games won't earn achievements while it's on.
+Domestic bombardments need no DLC, and the superweapons need their usual DLC. Like any mod that changes game files, it changes the game's checksum, so Ironman games won't earn achievements while it's on.
 
 The mod overrides the Colossus and Stellar Cannon targeting rules, a few bombardment checks, and the Fanatic and Absolute Authoritarian ethics. If another mod changes the same rules or ethics, load order decides which version the game uses. A clash can only affect superweapon strikes on your own colonies, those bombardment checks, and those two ethics: you lose either the other mod's changes to them or the policy line in their list of unlocks. Otherwise, load order doesn't matter. Modders can find the full list of replaced files in [how it works](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files).
+
+To show the factions' dislike of the policy and how much information control dulls the dissent, the mod also replaces the Progressive and Prosperity factions' demand lists, the Information Quarantine and Enhanced Surveillance edicts, the Police State civic, the Surveillance tenet, the three Rules of War resolutions, and three vanilla texts. If another mod wins them, only those lines go missing: State of Fear and the dissent still work. Faction overhaul mods that replace the Progressive or Prosperity demand lists conflict with this mod: whichever loads last wins.
+
+Nuclear and Antimatter Bombardment check for vanilla's Nuclear Missiles and Antimatter Missiles technologies. A tech overhaul mod that removes or renames those technologies leaves the decisions greyed out.
 
 Removing the mod from a save in progress hasn't been tested.
 

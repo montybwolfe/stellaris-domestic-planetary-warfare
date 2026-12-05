@@ -232,7 +232,7 @@ refugee_pop_effect = { #Must save event_target:refugee_pop before this effect is
 								is_under_colonization = no
 								is_controlled_by = owner
 								has_orbital_bombardment = no
-								domwar_run_active = no # domwar: a bombing run counts as bombardment
+								domwar_bombardment_active = no # domwar: a domestic bombardment counts too
 							}
 							resettle_pop_group = {
 								POP_GROUP = event_target:refugee_pop

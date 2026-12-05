@@ -1,8 +1,9 @@
 # Domestic Planetary Warfare: planetary decisions.
-# All free. One standing authorisation per colony covers every domestic weapon: bombing runs, and at Unrestricted
+# Authorising costs 50 Influence, as vanilla's planetary decisions on a world's politics do; the rest are free, as vanilla's
+# cancel decisions are. One standing authorisation per colony covers every domestic weapon: bombardments, and at Unrestricted
 # the Colossus and the Stellar Cannon. Authorising never damages a planet; the strike still has to be ordered,
-# by a bombing run decision (with a fleet in orbit using the Domestic Bombardment stance) or by the weapon's
-# own targeting order. Every trigger is checked again when a decision is taken, and runs check them every day.
+# by a bombardment decision (with a fleet in orbit using the Domestic Bombardment stance) or by the weapon's
+# own targeting order. Every trigger is checked again when a decision is taken, and bombardments check them every day.
 
 decision_domwar_authorise = {
 	owned_planets_only = yes
@@ -11,11 +12,14 @@ decision_domwar_authorise = {
 
 	resources = {
 		category = decisions
+		cost = {
+			influence = 50
+		}
 	}
 
 	potential = {
 		domwar_is_own_colony = yes
-		owner = { domwar_bombing_permitted = yes }
+		owner = { domwar_bombardment_permitted = yes }
 		NOT = { has_planet_flag = domwar_weapons_auth }
 	}
 
@@ -43,6 +47,7 @@ decision_domwar_authorise = {
 		hidden_effect = {
 			set_planet_flag = domwar_weapons_auth
 			set_planet_flag = domwar_colossus_by@owner
+			set_variable = { which = domwar_pops_last value = trigger:pop_amount }
 			add_modifier = { modifier = domwar_status_authorised days = -1 }
 			owner = { set_country_flag = domwar_user }
 			if = {
@@ -55,10 +60,10 @@ decision_domwar_authorise = {
 	ai_weight = { weight = 0 }
 }
 
-decision_domwar_bombing_run = {
+decision_domwar_conventional_bombardment = {
 	owned_planets_only = yes
 	sound = event_administrative_work
-	icon = decision_domwar_bombing_run
+	icon = decision_domwar_conventional_bombardment
 
 	resources = {
 		category = decisions
@@ -66,27 +71,27 @@ decision_domwar_bombing_run = {
 
 	potential = {
 		domwar_bombardment_authorised = yes
-		domwar_run_active = no
+		domwar_bombardment_active = no
 	}
 
 	allow = {
 		custom_tooltip = {
-			fail_text = domwar_need_bombing_fleet
-			domwar_has_bombing_fleet = yes
+			fail_text = domwar_need_bombardment_fleet
+			domwar_has_bombardment_fleet = yes
 		}
 	}
 
 	effect = {
-		custom_tooltip = domwar_bombing_run_effect
+		custom_tooltip = domwar_conventional_bombardment_effect
 		hidden_effect = {
-			domwar_start_run = { TIER = conventional }
+			domwar_start_bombardment = { TIER = conventional }
 		}
 	}
 
 	ai_weight = { weight = 0 }
 }
 
-decision_domwar_nuclear_bombing_run = {
+decision_domwar_nuclear_bombardment = {
 	owned_planets_only = yes
 	sound = event_administrative_work
 	icon = decision_domwar_nuclear
@@ -97,32 +102,47 @@ decision_domwar_nuclear_bombing_run = {
 
 	potential = {
 		domwar_bombardment_authorised = yes
-		domwar_run_active = no
-		owner = { domwar_bombing_unrestricted = yes }
+		domwar_bombardment_active = no
+		owner = { domwar_bombardment_unrestricted = yes }
 	}
 
 	allow = {
+		# Tech gate: the tier's missile tech. Empires that grow bio-ships can't research missiles and are left
+		# out of this tier.
+		if = {
+			limit = { owner = { country_uses_bio_ships = no } }
+			custom_tooltip = {
+				fail_text = domwar_need_tech_nuclear
+				owner = { has_technology = tech_missiles_1 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = domwar_need_no_bio_ships
+				owner = { country_uses_bio_ships = no }
+			}
+		}
 		custom_tooltip = {
 			fail_text = domwar_need_habitable_world
 			habitable_planet = yes
 		}
 		custom_tooltip = {
-			fail_text = domwar_need_bombing_fleet
-			domwar_has_bombing_fleet = yes
+			fail_text = domwar_need_bombardment_fleet
+			domwar_has_bombardment_fleet = yes
 		}
 	}
 
 	effect = {
-		custom_tooltip = domwar_nuclear_bombing_run_effect
+		custom_tooltip = domwar_nuclear_bombardment_effect
 		hidden_effect = {
-			domwar_start_run = { TIER = nuclear }
+			domwar_start_bombardment = { TIER = nuclear }
 		}
 	}
 
 	ai_weight = { weight = 0 }
 }
 
-decision_domwar_antimatter_bombing_run = {
+decision_domwar_antimatter_bombardment = {
 	owned_planets_only = yes
 	sound = event_administrative_work
 	icon = decision_domwar_antimatter
@@ -133,33 +153,48 @@ decision_domwar_antimatter_bombing_run = {
 
 	potential = {
 		domwar_bombardment_authorised = yes
-		domwar_run_active = no
-		owner = { domwar_bombing_unrestricted = yes }
+		domwar_bombardment_active = no
+		owner = { domwar_bombardment_unrestricted = yes }
 	}
 
 	allow = {
+		# Tech gate: the tier's missile tech. Empires that grow bio-ships can't research missiles and are left
+		# out of this tier.
+		if = {
+			limit = { owner = { country_uses_bio_ships = no } }
+			custom_tooltip = {
+				fail_text = domwar_need_tech_antimatter
+				owner = { has_technology = tech_missiles_3 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = domwar_need_no_bio_ships
+				owner = { country_uses_bio_ships = no }
+			}
+		}
 		custom_tooltip = {
 			fail_text = domwar_need_natural_habitable_world
 			habitable_planet = yes
 			is_artificial = no
 		}
 		custom_tooltip = {
-			fail_text = domwar_need_bombing_fleet
-			domwar_has_bombing_fleet = yes
+			fail_text = domwar_need_bombardment_fleet
+			domwar_has_bombardment_fleet = yes
 		}
 	}
 
 	effect = {
-		custom_tooltip = domwar_antimatter_bombing_run_effect
+		custom_tooltip = domwar_antimatter_bombardment_effect
 		hidden_effect = {
-			domwar_start_run = { TIER = antimatter }
+			domwar_start_bombardment = { TIER = antimatter }
 		}
 	}
 
 	ai_weight = { weight = 0 }
 }
 
-decision_domwar_call_off_bombing_run = {
+decision_domwar_end_conventional_bombardment = {
 	owned_planets_only = yes
 	sound = event_administrative_work
 	icon = decision_domwar_stop
@@ -169,21 +204,21 @@ decision_domwar_call_off_bombing_run = {
 	}
 
 	potential = {
-		has_planet_flag = domwar_run_conventional
+		has_planet_flag = domwar_bombardment_conventional
 		owner = { is_ai = no }
 	}
 
 	effect = {
-		custom_tooltip = domwar_call_off_bombing_run_effect
+		custom_tooltip = domwar_end_conventional_bombardment_effect
 		hidden_effect = {
-			domwar_end_run = yes
+			domwar_end_bombardment = yes
 		}
 	}
 
 	ai_weight = { weight = 0 }
 }
 
-decision_domwar_call_off_nuclear_bombing_run = {
+decision_domwar_end_nuclear_bombardment = {
 	owned_planets_only = yes
 	sound = event_administrative_work
 	icon = decision_domwar_stop_nuclear
@@ -193,21 +228,21 @@ decision_domwar_call_off_nuclear_bombing_run = {
 	}
 
 	potential = {
-		has_planet_flag = domwar_run_nuclear
+		has_planet_flag = domwar_bombardment_nuclear
 		owner = { is_ai = no }
 	}
 
 	effect = {
-		custom_tooltip = domwar_call_off_nuclear_bombing_run_effect
+		custom_tooltip = domwar_end_nuclear_bombardment_effect
 		hidden_effect = {
-			domwar_end_run = yes
+			domwar_end_bombardment = yes
 		}
 	}
 
 	ai_weight = { weight = 0 }
 }
 
-decision_domwar_call_off_antimatter_bombing_run = {
+decision_domwar_end_antimatter_bombardment = {
 	owned_planets_only = yes
 	sound = event_administrative_work
 	icon = decision_domwar_stop_antimatter
@@ -217,14 +252,14 @@ decision_domwar_call_off_antimatter_bombing_run = {
 	}
 
 	potential = {
-		has_planet_flag = domwar_run_antimatter
+		has_planet_flag = domwar_bombardment_antimatter
 		owner = { is_ai = no }
 	}
 
 	effect = {
-		custom_tooltip = domwar_call_off_antimatter_bombing_run_effect
+		custom_tooltip = domwar_end_antimatter_bombardment_effect
 		hidden_effect = {
-			domwar_end_run = yes
+			domwar_end_bombardment = yes
 		}
 	}
 

@@ -6,36 +6,48 @@ If you've found a bug, please [open an issue on GitHub](https://github.com/monty
 
 ### I can't pick Limited or Unrestricted
 
-Your empire must be Fanatic or Absolute Authoritarian and player-controlled. The greyed-out option's tooltip gives the reason.
+Your empire must be Fanatic or Absolute Authoritarian, not Pacifist, and player-controlled. The greyed-out option's tooltip gives the reason.
 
-### I can't see the Bombing Run decision
+### I can't see the bombardment decisions
 
-Bombing run decisions only appear on authorised colonies. Enact **Authorize Domestic Strikes** on the colony first. The Nuclear and Antimatter Bombing Runs also need the policy at Unrestricted.
+Bombardment decisions only appear on authorised colonies. Enact **Authorize Domestic Strikes** on the colony first. It costs 50 Influence, and is greyed out until you have it. Nuclear and Antimatter Bombardment also need the policy at Unrestricted.
 
-### The Bombing Run decision is greyed out
+### A bombardment decision is greyed out
 
-One of your military fleets must be in orbit on the **Domestic** bombardment stance. The Nuclear Bombing Run also needs a habitable planet, and the Antimatter Bombing Run a habitable planet that isn't a habitat or ring world. The tooltip shows what's missing.
+One of your military fleets must be in orbit on the **Domestic** bombardment stance. Nuclear Bombardment also needs a habitable planet, and Antimatter Bombardment a habitable planet that isn't a habitat or ring world. The tooltip shows what's missing.
 
-### The bombing run started but the planet barely changes
+### The bombardment started but the planet barely changes
 
 Bombardment is slow, as it is against enemy planets. Bigger fleets work faster, and larger planets and planetary shields slow it down. A fleet of 100 command points takes about three years to bring a size 16 planet to 100% Devastation.
 
 ### No Pops are dying
 
-Pops only start dying once Devastation passes 25%, and even then not every day. The Bombing Run never kills the last 1,100 Pops.
+Pops only start dying once Devastation passes 25%, and even then not every day. Conventional Bombardment never kills the last 1,100 Pops.
 
-### The bombing run stopped on its own
+### The bombardment stopped on its own
 
-The **Bombing Run Halted** message gives the reason. Either no fleet on the Domestic stance is left in orbit, or your policy or ethics no longer allow it.
+The **Bombardment Halted** message gives the reason. Either no fleet on the Domestic stance is left in orbit, or your policy or ethics no longer allow it.
 
 ### I don't see bombardment explosions
 
-Bombing runs don't show bombardment explosions. Instead, the planet gets a modifier with the bombing run's name and icon.
+Domestic bombardments don't show bombardment explosions. Instead, the planet gets a modifier with the bombardment's name and icon.
 
 ### My Colossus won't target my own colony
 
 The policy must be at Unrestricted and the colony authorised. Each strike removes the authorisation. Authorise the colony again before the next one. The capital can never be targeted, and empires with a crisis ascension perk can't fire superweapons at their own colonies.
 
+### My bombardment gave no State of Fear
+
+A bombardment or strike must kill at least 1,000 of your Pops. A bombardment counts only the Pops lost between its start and its end, so a short one may fall below that. If a bigger State of Fear is already in effect, the new atrocity adds only to the dissent, and its message says so.
+
+### Stability keeps dropping years after a strike
+
+That's **Seeds of Dissent**, which lasts 20 to 40 years depending on the weapon. Hover over it in the stability breakdown to see when it fades. Information Quarantine, Thought Enforcement, Enhanced Surveillance, a Police State, the Surveillance tenet and State Censorship each dull it, to half at most. Each one shows as its own line under the dissent.
+
+### Why are the Progressive and Prosperity factions so unhappy?
+
+They're **Appalled by Atrocities**, and they dislike the Domestic Warfare policy itself. Lowering the policy to Outlawed removes the dislike, but the memory of what you did fades only with time.
+
 ### Why are my allies so angry?
 
-Allies take a much heavier Opinion penalty than other empires and lose Trust every month a bombing run lasts. Ending the bombing run stops the penalty growing. Opinion recovers over the following years, and lost Trust has to be rebuilt the usual way.
+Allies take a much heavier Opinion penalty than other empires and lose Trust every month a bombardment lasts. Ending the bombardment stops the penalty growing. Opinion recovers over the following years, and lost Trust has to be rebuilt the usual way.

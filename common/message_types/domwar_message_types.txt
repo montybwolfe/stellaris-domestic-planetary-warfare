@@ -1,12 +1,25 @@
-# Domestic Planetary Warfare: notification when a bombing run stops without being called off.
+# Domestic Planetary Warfare: notification when a bombardment stops without being called off.
 message_type = {
-	key = "DOMWAR_BOMBING_RUN_MESSAGE"
+	key = "DOMWAR_BOMBARDMENT_MESSAGE"
 	icon = "GFX_message_other_alert"
 	icon_frame = 1
 
-	name = "DOMWAR_BOMBING_RUN_MESSAGE_TITLE"
+	name = "DOMWAR_BOMBARDMENT_MESSAGE_TITLE"
 	sound = "notification"
 	ping = "ping_notification_red"
 
 	category = military
+}
+
+# Notification when an atrocity on our own worlds sets or deepens the State of Fear.
+message_type = {
+	key = "DOMWAR_STATE_OF_FEAR_MESSAGE"
+	icon = "GFX_message_other_alert"
+	icon_frame = 1
+
+	name = "DOMWAR_STATE_OF_FEAR_MESSAGE_TITLE"
+	sound = "notification"
+	ping = "ping_notification_red"
+
+	category = government
 }

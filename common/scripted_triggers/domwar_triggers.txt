@@ -1,29 +1,33 @@
 # Domestic Planetary Warfare: shared triggers.
 # Every permission in this mod goes through domwar_is_eligible_country, checked again when it is used.
 
-# Country scope. A human-played regular empire with Fanatic (or Absolute) Authoritarian ethics.
+# Country scope. A human-played regular empire with Fanatic (or Absolute) Authoritarian ethics, and not Pacifist
+# (as vanilla's Indiscriminate and Armageddon bombardment).
 domwar_is_eligible_country = {
 	is_ai = no
 	is_country_type = default
 	is_fanatic_authoritarian = yes
+	is_pacifist = no
+	# Gestalts can never hold these ethics; stated anyway, so no future ethic change can let one in.
+	is_gestalt = no
 }
 
 # Country scope. Eligible, and the Domestic Warfare policy is at Limited or Unrestricted.
-domwar_bombing_permitted = {
+domwar_bombardment_permitted = {
 	domwar_is_eligible_country = yes
-	has_policy_flag = domwar_bombing_permitted
+	has_policy_flag = domwar_bombardment_permitted
 }
 
 # Country scope. Eligible, and the Domestic Warfare policy is at Unrestricted.
-domwar_bombing_unrestricted = {
+domwar_bombardment_unrestricted = {
 	domwar_is_eligible_country = yes
-	has_policy_flag = domwar_bombing_unrestricted
+	has_policy_flag = domwar_bombardment_unrestricted
 }
 
 # Country scope. May authorise superweapons against its own worlds. Empires that took a crisis
 # ascension perk are left out: vanilla counts destroyed worlds towards Menace with no owner check.
 domwar_superweapons_permitted = {
-	domwar_bombing_unrestricted = yes
+	domwar_bombardment_unrestricted = yes
 	is_crisis_faction = no
 	NOR = {
 		has_ascension_perk = ap_become_the_crisis
@@ -48,29 +52,29 @@ domwar_is_own_colony = {
 
 # Planet scope. A colony its owner may authorise domestic strikes against: domestic, and the policy at
 # Limited or Unrestricted.
-domwar_bombing_target = {
+domwar_bombardment_target = {
 	domwar_is_domestic_colony = yes
-	owner = { domwar_bombing_permitted = yes }
+	owner = { domwar_bombardment_permitted = yes }
 }
 
 # Planet scope. Authorised for domestic strikes and still valid.
 domwar_bombardment_authorised = {
 	has_planet_flag = domwar_weapons_auth
-	domwar_bombing_target = yes
+	domwar_bombardment_target = yes
 }
 
-# Planet scope. A bombing run of any tier is under way.
-domwar_run_active = {
+# Planet scope. A bombardment of any tier is under way.
+domwar_bombardment_active = {
 	OR = {
-		has_planet_flag = domwar_run_conventional
-		has_planet_flag = domwar_run_nuclear
-		has_planet_flag = domwar_run_antimatter
+		has_planet_flag = domwar_bombardment_conventional
+		has_planet_flag = domwar_bombardment_nuclear
+		has_planet_flag = domwar_bombardment_antimatter
 	}
 }
 
 # Ship scope, ROOT = the planet. One of the planet owner's military ships whose fleet uses the
 # Domestic Bombardment stance. Used by the script values, which always run with the planet as ROOT.
-domwar_ship_on_run = {
+domwar_ship_on_bombardment = {
 	exists = owner
 	is_owned_by = root.owner
 	is_ship_class = shipclass_military
@@ -79,7 +83,7 @@ domwar_ship_on_run = {
 }
 
 # Fleet scope, PREV = the planet. Same test for a whole fleet.
-domwar_fleet_on_bombing_run = {
+domwar_fleet_on_bombardment = {
 	is_owned_by = prev.owner
 	is_civilian = no
 	uses_orbital_bombardment_stance = domwar_domestic
@@ -87,15 +91,15 @@ domwar_fleet_on_bombing_run = {
 }
 
 # Planet scope. Some fleet of the owner is in orbit with the Domestic Bombardment stance selected.
-domwar_has_bombing_fleet = {
-	any_fleet_in_orbit = { domwar_fleet_on_bombing_run = yes }
+domwar_has_bombardment_fleet = {
+	any_fleet_in_orbit = { domwar_fleet_on_bombardment = yes }
 }
 
-# Planet scope. A run of the given tier may continue (or start, with the fleet check in the decision).
+# Planet scope. A bombardment of the given tier may continue (or start, with the fleet check in the decision).
 # TIER = conventional / nuclear / antimatter.
-domwar_run_valid = {
+domwar_bombardment_valid = {
 	domwar_bombardment_authorised = yes
-	domwar_has_bombing_fleet = yes
+	domwar_has_bombardment_fleet = yes
 	domwar_tier_allowed_$TIER$ = yes
 }
 
@@ -104,11 +108,11 @@ domwar_tier_allowed_conventional = {
 	always = yes
 }
 domwar_tier_allowed_nuclear = {
-	owner = { domwar_bombing_unrestricted = yes }
+	owner = { domwar_bombardment_unrestricted = yes }
 	habitable_planet = yes
 }
 domwar_tier_allowed_antimatter = {
-	owner = { domwar_bombing_unrestricted = yes }
+	owner = { domwar_bombardment_unrestricted = yes }
 	habitable_planet = yes
 	is_artificial = no
 }
@@ -223,6 +227,88 @@ domwar_is_domestic_strike = {
 		AND = {
 			exists = owner
 			owner = { is_same_value = from.owner }
+		}
+	}
+}
+
+# Planet scope, From = the Colossus fleet: an order to fire on our own colony that the firing empire authorised (the _queued
+# on_actions, before vanilla's handler has run).
+domwar_colossus_order = {
+	exists = from.owner
+	from.owner = { is_ai = no }
+	has_planet_flag = domwar_colossus_by@from.owner
+	exists = owner
+	owner = { is_same_value = from.owner }
+}
+
+# Pop faction scope, the owner as prev: a faction appalled by atrocities on our own worlds. The Progressive faction, and the
+# Prosperity faction unless the empire is Pacifist itself.
+domwar_appalled_faction = {
+	OR = {
+		is_pop_faction_type = progressive
+		AND = {
+			is_pop_faction_type = prosperity
+			prev = { is_pacifist = no }
+		}
+	}
+}
+
+# Country scope. The information-control sources that dull Seeds of Dissent (domwar_apply_control).
+domwar_control_active_iq = {
+	has_edict = information_quarantine
+}
+domwar_control_active_te = {
+	has_edict = thought_enforcement
+}
+domwar_control_active_es = {
+	has_edict = enhanced_surveillance
+}
+domwar_control_active_ps = {
+	has_valid_civic = civic_police_state
+}
+domwar_control_active_st = {
+	has_active_tenet = tenet_surveillance
+}
+domwar_control_active_sc = {
+	has_modifier = state_censorship
+}
+domwar_control_active_cc = {
+	has_modifier = cyber_state_censorship
+	NOT = { has_modifier = state_censorship }
+}
+
+# Country scope. An empire for which Seeds of Dissent can matter: it may use the mod, or already has. The information-control
+# sources show their line about it only to these empires.
+domwar_shows_dissent_control = {
+	OR = {
+		domwar_is_eligible_country = yes
+		has_country_flag = domwar_user
+	}
+}
+
+# Planet scope, From = the Colossus fleet: an order to fire a weapon vanilla already allows on our own colony (Deluge, Smelter)
+# on our own colony, by an empire that can use the mod. Its dead count towards State of Fear.
+domwar_own_world_order = {
+	exists = from.owner
+	from.owner = { domwar_is_eligible_country = yes }
+	exists = owner
+	owner = { is_same_value = from.owner }
+}
+
+# Planet scope, From = the fleet: a weapon ordered on our own colony (domwar_own_world_order) has fired on it, and it is
+# still ours, or the strike has just destroyed the colony. A colony that changed hands in between is not ours to count.
+domwar_own_world_strike = {
+	has_planet_flag = domwar_own_world_order
+	exists = from.owner
+	from.owner = { domwar_is_eligible_country = yes }
+	OR = {
+		AND = {
+			exists = owner
+			owner = { is_same_value = from.owner }
+		}
+		AND = {
+			NOT = { exists = owner }
+			has_planet_flag = domwar_colony_just_destroyed
 		}
 	}
 }

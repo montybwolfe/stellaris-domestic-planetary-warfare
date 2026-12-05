@@ -6,7 +6,7 @@ body:
     id: what
     attributes:
       label: What happened?
-      description: What did you expect, and what happened instead? Which run or weapon, and the policy level, if you know.
+      description: What did you expect, and what happened instead? Which bombardment or weapon, and the policy level, if you know.
     validations:
       required: true
   - type: textarea

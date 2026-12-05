@@ -45,3 +45,26 @@ defined_text = {
 	}
 	default = domwar_empty
 }
+
+defined_text = {
+	name = domwar_coda_enforcer
+	text = {
+		trigger = { has_planet_flag = domwar_domestic_strike }
+		localization_key = domwar_coda_enforcer_line
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_coda_deluge
+	text = {
+		trigger = {
+			OR = {
+				has_planet_flag = domwar_domestic_strike
+				has_planet_flag = domwar_own_world_order # vanilla fires this popup before domwar.54 runs
+			}
+		}
+		localization_key = domwar_coda_deluge_line
+	}
+	default = domwar_empty
+}

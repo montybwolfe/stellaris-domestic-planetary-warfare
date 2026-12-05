@@ -1,11 +1,25 @@
 # Changelog
 
+## 1.1.0 State of Fear (2026-12-06)
+
+- New **State of Fear**: an atrocity on your own worlds that kills at least 1,000 Pops gives +1 stability on every world for each 1,000 dead, up to +10, for 2 years. A message tells you when it starts.
+- New **Seeds of Dissent**, **Open Dissent** and **Appalled by Atrocities**: lasting stability loss, Egalitarian and Pacifist attraction, and lower Progressive and Prosperity approval, remembered for 20 to 40 years by how terrible the act was. Over its lifetime the dissent always costs more stability than the fear gives.
+- Information Quarantine, Thought Enforcement, Enhanced Surveillance, the Police State civic, the Surveillance tenet and State Censorship dull the dissent, to half at most. Each shows as its own line in the breakdowns and in its own tooltip.
+- The Progressive and Prosperity factions dislike the Domestic Warfare policy: -10 approval at Limited, -20 at Unrestricted, shown in their demands.
+- Deluge Machine, Planet Smelter and Maw strikes on your own colonies count towards State of Fear.
+- **Authorize Domestic Strikes** now costs 50 Influence.
+- **Nuclear Bombardment** needs the Nuclear Missiles technology and **Antimatter Bombardment** needs Antimatter Missiles. Empires that grow bio-ships can't research missiles, so they can use Conventional Bombardment only.
+- Pacifist empires can no longer set the policy above Outlawed.
+- Every superweapon fired on your own colony now has its own line in other empires' Opinion: the Toxifier (which kills every Pop, so it now costs as much as the Neutron Sweep instead of Threat only), Devolution Beam, Deluge Machine, Planet Smelter, Divine Enforcer and a Behemoth's Maw join the World Cracker, Neutron Sweep and Stellar Cannon. Each also adds its weapon's usual Threat and shows a message, though vanilla shows some of them only the first time.
+- Bombing runs are now called bombardments: **Conventional Bombardment** (was Bombing Run), **Nuclear Bombardment** and **Antimatter Bombardment**, everywhere in the game and the descriptions. Saves from 1.0 keep their strike authorisations and the policy setting; a bombardment under way stops.
+- The mod now also replaces the Progressive and Prosperity demand lists, the Rules of War resolutions, two edicts, a civic, a tenet and three texts (see Compatibility in the README). Faction overhaul mods that replace the same demand lists conflict.
+
 ## 1.0.3 (2026-12-06)
 
 - New **Proper 4K UI patch**, a separate Workshop item for players of Proper 4K UI (x1.8) for UIOD. It enlarges the Domestic stance button to match the other stance buttons. Load it after both mods.
 - The Domestic Warfare policy now shows in the Fanatic and Absolute Authoritarian ethics' list of unlocks, like vanilla's own unlocks, instead of as a line in their descriptions. The mod now overrides those two ethics, so a mod that also changes them depends on load order (see Compatibility in the README). Manual installs: delete the old folder before unzipping this version.
 - The Limited Domestic Warfare policy now says it allows the 'Domestic' orbital bombardment stance, as vanilla's bombardment policies do.
-- Bombing runs no longer log an error on colonies whose only building is the capital.
+- Bombardments no longer log an error on colonies whose only building is the capital.
 
 ## 1.0.2 (2026-12-05)
 
@@ -22,12 +36,12 @@ First release. Changes the game checksum, so Ironman games won't earn achievemen
 
 - **Domestic Warfare** policy (Military) for player-controlled empires with Fanatic or Absolute Authoritarian ethics: Outlawed, Limited, or Unrestricted.
 - **Authorize Domestic Strikes** and **Revoke Strike Authorization** planet decisions. The capital can never be targeted.
-- **Domestic** bombardment stance and three bombing runs on authorised colonies, using vanilla's bombardment numbers:
-  - Bombing Run: up to 100% Devastation and ruined districts, never below 1,100 Pops.
-  - Nuclear Bombing Run: Radioactive Wasteland, City Ruins, and Bomb Crater blockers, ending in a Tomb World.
-  - Antimatter Bombing Run: Volcanic Crater and City Ruins blockers, ending in a Molten World.
+- **Domestic** bombardment stance and three bombardments on authorised colonies, using vanilla's bombardment numbers:
+  - Conventional Bombardment: up to 100% Devastation and ruined districts, never below 1,100 Pops.
+  - Nuclear Bombardment: Radioactive Wasteland, City Ruins, and Bomb Crater blockers, ending in a Tomb World.
+  - Antimatter Bombardment: Volcanic Crater and City Ruins blockers, ending in a Molten World.
 - Colossus (World Cracker, Global Pacifier, Neutron Sweep, Toxifier, and Devolution Beam) and Stellar Cannon strikes on your own authorised colonies.
 - Opinion penalties from every empire in contact, heavier penalties and lost Trust from allies, and the usual Threat for Colossus strikes. Limited and Unrestricted breach the Galactic Community's Rules of War resolutions.
 - As in a normal bombardment, buildings can be ruined as well as districts, commander traits apply, and Pops can't be resettled from the planet or sent to it as refugees.
-- A colony under a bombing run can still revolt. People bombed by their own government grow desperate.
+- A colony under domestic bombardment can still revolt. People bombed by their own government grow desperate.
 - The AI never uses any of it.

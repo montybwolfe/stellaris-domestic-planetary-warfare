@@ -30,7 +30,7 @@ can_destroy_planet_with_PLANET_KILLER_CRACKER = {
 		}
 	}
 	OR = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		custom_tooltip = {
 			text = domwar_colossus_authorised_tt
 			domwar_colossus_target = yes
@@ -162,7 +162,7 @@ can_destroy_planet_with_PLANET_KILLER_TOXIFIER = {
 		}
 	}
 	OR = {
-		# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		custom_tooltip = {
 			text = domwar_colossus_authorised_tt
 			domwar_colossus_target = yes
@@ -248,7 +248,7 @@ can_destroy_planet_with_PLANET_KILLER_SHIELDER = {
 	custom_tooltip = {
 		fail_text = is_not_hostile_or_primitive
 		OR = {
-			# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+			# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 			domwar_colossus_target = yes
 			AND = {
 				OR = {
@@ -331,7 +331,7 @@ can_destroy_planet_with_PLANET_KILLER_NEUTRON = {
 	custom_tooltip = {
 		fail_text = is_not_hostile
 		OR = {
-			# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+			# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 			domwar_colossus_target = yes
 			AND = {
 				OR = {
@@ -428,7 +428,7 @@ can_destroy_planet_with_PLANET_KILLER_DEVOLUTION = {
 		#success_text = "is at war with player"
 		fail_text = is_not_hostile_or_primitive
 		OR = {
-			# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+			# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 			domwar_colossus_target = yes
 			AND = {
 				OR = {

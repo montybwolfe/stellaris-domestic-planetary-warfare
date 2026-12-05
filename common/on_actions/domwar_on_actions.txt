@@ -1,6 +1,6 @@
 # Domestic Planetary Warfare: hooks. Additive only; vanilla on_actions are not replaced.
 
-# Ownership or control changes: authorisations and bombing runs never pass to a new owner or
+# Ownership or control changes: authorisations and bombardments never pass to a new owner or
 # survive an occupation.
 on_colony_transfer = { events = { domwar.21 } }
 on_colony_destroyed = { events = { domwar.22 } }
@@ -17,6 +17,26 @@ on_destroy_planet_with_PLANET_KILLER_SHIELDER = { events = { domwar.44 } }
 on_destroy_planet_with_PLANET_KILLER_NEUTRON = { events = { domwar.42 } }
 on_destroy_planet_with_PLANET_KILLER_TOXIFIER = { events = { domwar.43 } }
 on_destroy_planet_with_PLANET_KILLER_DEVOLUTION = { events = { domwar.45 } }
+
+# A Colossus order on an own colony: the Pops it is about to take, for the State of Fear toll. The _queued on_actions fire
+# when the order is given, before vanilla's handler changes the Pops.
+on_destroy_planet_with_PLANET_KILLER_CRACKER_queued = { events = { domwar.46 } }
+on_destroy_planet_with_PLANET_KILLER_SHIELDER_queued = { events = { domwar.46 } }
+on_destroy_planet_with_PLANET_KILLER_NEUTRON_queued = { events = { domwar.46 } }
+on_destroy_planet_with_PLANET_KILLER_TOXIFIER_queued = { events = { domwar.46 } }
+on_destroy_planet_with_PLANET_KILLER_DEVOLUTION_queued = { events = { domwar.47 } }
+
+# Weapons vanilla already allows on our own colonies (Deluge, Smelter, Divine Enforcer, Maw): threat, opinion and trust as
+# for that weapon; the dead of the Deluge, Smelter and Maw count towards State of Fear. The Nanobots can't target an own
+# colony, and the Star-Eater destroys a whole system, not a colony.
+on_destroy_planet_with_PLANET_KILLER_DELUGE_queued = { events = { domwar.52 } }
+on_destroy_planet_with_PLANET_KILLER_SMELTER_queued = { events = { domwar.53 } }
+on_destroy_planet_with_PLANET_KILLER_GODRAY_queued = { events = { domwar.56 } }
+on_destroy_planet_with_PLANET_KILLER_MAW_queued = { events = { domwar.58 } }
+on_destroy_planet_with_PLANET_KILLER_DELUGE = { events = { domwar.54 } }
+on_destroy_planet_with_PLANET_KILLER_SMELTER = { events = { domwar.55 } }
+on_destroy_planet_with_PLANET_KILLER_GODRAY = { events = { domwar.57 } }
+on_destroy_planet_with_PLANET_KILLER_MAW = { events = { domwar.59 } }
 
 # A Stellar Cannon shot at an own system: opinion and trust, then the system's authorisation is used up.
 on_dyson_shoot = { events = { domwar.50 } }

@@ -4,7 +4,7 @@
 # Each _ally key goes to the bomber's federation members, defensive pact partners and subjects instead
 # of the bystander key.
 
-# Bombing Run, each month it runs: -5 for an ordinary empire, capped at -50.
+# Conventional Bombardment, each month it goes on: -5 for an ordinary empire, capped at -50.
 domwar_opinion_bombed_own_people = {
 	opinion = {
 		base = 0
@@ -88,7 +88,7 @@ domwar_opinion_bombed_own_people = {
 	}
 }
 
-# Bombing Run, each month it runs, as seen by an ally: -14 for an ordinary empire, capped at -150.
+# Conventional Bombardment, each month it goes on, as seen by an ally: -14 for an ordinary empire, capped at -150.
 domwar_opinion_bombed_own_people_ally = {
 	opinion = {
 		base = 0
@@ -172,7 +172,7 @@ domwar_opinion_bombed_own_people_ally = {
 	}
 }
 
-# Nuclear Bombing Run, each month it runs: -10 for an ordinary empire, capped at -120.
+# Nuclear Bombardment, each month it goes on: -10 for an ordinary empire, capped at -120.
 domwar_opinion_nuked_own_people = {
 	opinion = {
 		base = 0
@@ -256,7 +256,7 @@ domwar_opinion_nuked_own_people = {
 	}
 }
 
-# Nuclear Bombing Run, each month it runs, as seen by an ally: -35 for an ordinary empire, capped at -400.
+# Nuclear Bombardment, each month it goes on, as seen by an ally: -35 for an ordinary empire, capped at -400.
 domwar_opinion_nuked_own_people_ally = {
 	opinion = {
 		base = 0
@@ -340,7 +340,7 @@ domwar_opinion_nuked_own_people_ally = {
 	}
 }
 
-# Antimatter Bombing Run, each month it runs: -16 for an ordinary empire, capped at -200.
+# Antimatter Bombardment, each month it goes on: -16 for an ordinary empire, capped at -200.
 domwar_opinion_slagged_own_world = {
 	opinion = {
 		base = 0
@@ -424,7 +424,7 @@ domwar_opinion_slagged_own_world = {
 	}
 }
 
-# Antimatter Bombing Run, each month it runs, as seen by an ally: -85 for an ordinary empire, capped at -1000.
+# Antimatter Bombardment, each month it goes on, as seen by an ally: -85 for an ordinary empire, capped at -1000.
 domwar_opinion_slagged_own_world_ally = {
 	opinion = {
 		base = 0
@@ -996,6 +996,1014 @@ domwar_opinion_sterilised_own_world_ally = {
 		}
 		modifier = {
 			add = -400
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -1500
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Toxifier strike on an own colony: -120 for an ordinary empire, capped at -600.
+domwar_opinion_poisoned_own_world = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -120
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -120
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -240
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -360
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -120
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -240
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -360
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -120
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -600
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Toxifier strike on an own colony, as seen by an ally: -400 for an ordinary empire, capped at -1500.
+domwar_opinion_poisoned_own_world_ally = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -400
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -400
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -800
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -1200
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -800
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -1200
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -1500
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Devolution Beam strike on an own colony: -120 for an ordinary empire, capped at -600.
+domwar_opinion_devolved_own_people = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -120
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -120
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -240
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -360
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -120
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -240
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -360
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -120
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -600
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Devolution Beam strike on an own colony, as seen by an ally: -400 for an ordinary empire, capped at -1500.
+domwar_opinion_devolved_own_people_ally = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -400
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -400
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -800
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -1200
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -800
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -1200
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -1500
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Deluge Machine strike on an own colony: -90 for an ordinary empire, capped at -450.
+domwar_opinion_drowned_own_people = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -90
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -90
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -180
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -270
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -90
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -180
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -270
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -90
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -450
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Deluge Machine strike on an own colony, as seen by an ally: -300 for an ordinary empire, capped at -1500.
+domwar_opinion_drowned_own_people_ally = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -300
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -300
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -900
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -300
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -900
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -300
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -1500
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Planet Smelter strike on an own colony: -90 for an ordinary empire, capped at -450.
+domwar_opinion_smelted_own_world = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -90
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -90
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -180
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -270
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -90
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -180
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -270
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -90
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -450
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Planet Smelter strike on an own colony, as seen by an ally: -300 for an ordinary empire, capped at -1500.
+domwar_opinion_smelted_own_world_ally = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -300
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -300
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -900
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -300
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -900
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -300
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -1500
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Divine Enforcer strike on an own colony: -60 for an ordinary empire, capped at -300.
+domwar_opinion_converted_own_world = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -60
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -60
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -120
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -180
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -60
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -120
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -180
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -60
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -300
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Divine Enforcer strike on an own colony, as seen by an ally: -200 for an ordinary empire, capped at -1500.
+domwar_opinion_converted_own_world_ally = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -200
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -200
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -200
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -200
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -1500
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Maw strike on an own colony: -200 for an ordinary empire, capped at -1000.
+domwar_opinion_devoured_own_world = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -200
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -200
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -200
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -400
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -600
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -200
+			has_ai_personality = awakened_fallen_empire_xenophile
+		}
+	}
+
+	accumulative = yes
+
+	min = -1000
+
+	decay = {
+		base = 1
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
+
+# Maw strike on an own colony, as seen by an ally: -1000 for an ordinary empire, capped at -1500.
+domwar_opinion_devoured_own_world_ally = {
+	opinion = {
+		base = 0
+		modifier = {
+			add = -1000
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				is_homicidal = yes
+			}
+		}
+		modifier = {
+			add = -1000
+			has_ethic = ethic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -2000
+			has_ethic = ethic_fanatic_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -3000
+			has_ethic = ethic_absolute_egalitarian
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -1000
+			values_others = yes
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -2000
+			has_ethic = ethic_fanatic_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -3000
+			has_ethic = ethic_absolute_xenophile
+			allows_purge = no
+			NOR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+		modifier = {
+			add = -1000
 			has_ai_personality = awakened_fallen_empire_xenophile
 		}
 	}

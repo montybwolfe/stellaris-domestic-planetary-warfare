@@ -1,7 +1,9 @@
 # Domestic Planetary Warfare: the Domestic Warfare policy.
 # Shown only to human-played regular empires, so the AI never sees or picks it.
-# Limited and Unrestricted need Fanatic (or Absolute) Authoritarian ethics. The policy alone grants nothing:
-# every authorisation and bombing run checks the empire again when it is used.
+# Limited and Unrestricted need Fanatic (or Absolute) Authoritarian ethics and, as vanilla's Indiscriminate and
+# Armageddon bombardment, an empire that is not Pacifist. The Progressive and Prosperity factions list them among their
+# grievances (the demands in common/inline_scripts/pop_faction_types/demands). The policy alone grants nothing:
+# every authorisation and bombardment checks the empire again when it is used.
 
 domwar_domestic_warfare = {
 	category = military
@@ -35,18 +37,25 @@ domwar_domestic_warfare = {
 			}
 		}
 		policy_flags = {
-			domwar_bombing_permitted
+			domwar_bombardment_permitted
 		}
 
 		valid = {
 			custom_tooltip = {
 				fail_text = domwar_policy_needs_fanatic_authoritarian
-				domwar_is_eligible_country = yes
+				is_ai = no
+				is_country_type = default
+				is_fanatic_authoritarian = yes
 			}
+			# As vanilla's Indiscriminate and Armageddon bombardment policies.
+			is_pacifist = no
 		}
 
 		on_enabled = {
-			hidden_effect = { domwar_policy_lowered_limited = yes }
+			hidden_effect = {
+				domwar_policy_lowered_limited = yes
+				set_country_flag = domwar_user
+			}
 		}
 
 		ai_weight = { weight = 0 }
@@ -67,14 +76,24 @@ domwar_domestic_warfare = {
 			}
 		}
 		policy_flags = {
-			domwar_bombing_permitted
-			domwar_bombing_unrestricted
+			domwar_bombardment_permitted
+			domwar_bombardment_unrestricted
 		}
 
 		valid = {
 			custom_tooltip = {
 				fail_text = domwar_policy_needs_fanatic_authoritarian
-				domwar_is_eligible_country = yes
+				is_ai = no
+				is_country_type = default
+				is_fanatic_authoritarian = yes
+			}
+			# As vanilla's Indiscriminate and Armageddon bombardment policies.
+			is_pacifist = no
+		}
+
+		on_enabled = {
+			hidden_effect = {
+				set_country_flag = domwar_user
 			}
 		}
 

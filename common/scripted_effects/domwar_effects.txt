@@ -1,13 +1,21 @@
 # Domestic Planetary Warfare: shared effects.
 
-# Planet scope. Ends any bombing run on this planet and withdraws its authorisation. No message: the
+# Planet scope. Ends any bombardment on this planet and withdraws its authorisation. No message: the
 # player either chose this or the colony changed hands.
 domwar_clear_planet = {
 	if = {
-		limit = { domwar_run_active = yes }
-		domwar_end_run = yes
+		limit = { domwar_bombardment_active = yes }
+		domwar_end_bombardment = yes
 	}
 	domwar_clear_authorisation = yes
+}
+
+# Planet scope. The colony changed owner or controller: a superweapon order given on it while it was ours no longer
+# counts (domwar.20, domwar.21).
+domwar_drop_order = {
+	remove_planet_flag = domwar_own_world_order
+	clear_variable = domwar_queued_pops
+	clear_variable = domwar_queued_dead
 }
 
 # Planet scope. Withdraws the authorisation, including the record of which empire gave it (kept for the
@@ -54,17 +62,21 @@ domwar_clear_stellar = {
 	}
 }
 
-# Planet scope. Starts a bombing run of tier $TIER$ (conventional, nuclear, antimatter).
-domwar_start_run = {
-	set_planet_flag = domwar_run_$TIER$
-	# The themed-blocker count is kept for the planet's lifetime, as vanilla keeps seismic_bombing_var, so a run
+# Planet scope. Starts a bombardment of tier $TIER$ (conventional, nuclear, antimatter).
+domwar_start_bombardment = {
+	set_planet_flag = domwar_bombardment_$TIER$
+	# The themed-blocker count is kept for the planet's lifetime, as vanilla keeps seismic_bombing_var, so a bombardment
 	# that is called off and ordered again does not scar the same devastation twice.
 	if = {
 		limit = { NOT = { is_variable_set = domwar_scars_$TIER$ } }
 		set_variable = { which = domwar_scars_$TIER$ value = 0 }
 	}
-	add_modifier = { modifier = domwar_status_run_$TIER$ days = -1 }
+	add_modifier = { modifier = domwar_status_bombardment_$TIER$ days = -1 }
 	owner = { set_country_flag = domwar_user }
+	# State of Fear: the bombardment's death toll so far, and the empire it is charged to.
+	set_variable = { which = domwar_bombardment_killed value = 0 }
+	remove_planet_flag = domwar_kill_pending
+	set_planet_flag = domwar_bombardment_by@owner
 	if = {
 		limit = { NOT = { has_planet_flag = domwar_monitor } }
 		set_planet_flag = domwar_monitor
@@ -72,16 +84,68 @@ domwar_start_run = {
 	}
 }
 
-# Planet scope. Ends whatever bombing run is under way. The authorisation stays. Call it with REASON (a message
-# localisation key) to tell a human owner why the run stopped, or as domwar_end_run = yes for no message.
+# Planet scope. Ends whatever bombardment is under way. The authorisation stays. Call it with REASON (a message
+# localisation key) to tell a human owner why the bombardment stopped, or as domwar_end_bombardment = yes for no message.
 # Kept flat on purpose: the game only initialises scripted effects nested five deep.
-domwar_end_run = {
-	remove_planet_flag = domwar_run_conventional
-	remove_planet_flag = domwar_run_nuclear
-	remove_planet_flag = domwar_run_antimatter
-	remove_modifier = domwar_status_run_conventional
-	remove_modifier = domwar_status_run_nuclear
-	remove_modifier = domwar_status_run_antimatter
+domwar_end_bombardment = {
+	# State of Fear: the bombardment's death toll goes to the empire that started it, with the memory of its tier
+	# (domwar.60 applies it). A bombardment ended because the colony changed hands or was occupied (domwar_toll_void)
+	# counts nothing.
+	# A strike's dead not yet counted. Not when the colony is being destroyed: its Pops are already gone, and the
+	# superweapon's own toll counts them from domwar_bombardment_pops_now (domwar.22).
+	if = {
+		limit = {
+			has_planet_flag = domwar_kill_pending
+			NOT = { has_planet_flag = domwar_colony_destroying }
+		}
+		set_variable = { which = domwar_pops_after value = trigger:pop_amount }
+		subtract_variable = { which = domwar_pops_before value = domwar_pops_after }
+		if = {
+			limit = { check_variable = { which = domwar_pops_before value > 0 } }
+			change_variable = { which = domwar_bombardment_killed value = domwar_pops_before }
+			change_variable = { which = domwar_bombardment_dead value = domwar_pops_before }
+		}
+	}
+	remove_planet_flag = domwar_kill_pending
+	clear_variable = domwar_pops_before
+	clear_variable = domwar_pops_after
+	clear_variable = domwar_bombardment_pops_now
+	if = {
+		limit = {
+			is_variable_set = domwar_bombardment_killed
+			NOT = { has_planet_flag = domwar_toll_void }
+		}
+		set_variable = { which = domwar_bombardment_toll value = domwar_bombardment_killed }
+		if = {
+			limit = { has_planet_flag = domwar_bombardment_antimatter }
+			set_variable = { which = domwar_bombardment_toll_days value = @domwar_memory_tier1 }
+		}
+		else_if = {
+			limit = { has_planet_flag = domwar_bombardment_nuclear }
+			set_variable = { which = domwar_bombardment_toll_days value = @domwar_memory_tier2 }
+		}
+		else = {
+			set_variable = { which = domwar_bombardment_toll_days value = @domwar_memory_tier3 }
+		}
+		every_country = {
+			limit = {
+				is_ai = no
+				prev = { has_planet_flag = domwar_bombardment_by@prev }
+			}
+			country_event = { id = domwar.60 scopes = { from = prev } }
+		}
+	}
+	clear_variable = domwar_bombardment_killed
+	every_country = {
+		limit = { is_ai = no }
+		prev = { remove_planet_flag = domwar_bombardment_by@prev }
+	}
+	remove_planet_flag = domwar_bombardment_conventional
+	remove_planet_flag = domwar_bombardment_nuclear
+	remove_planet_flag = domwar_bombardment_antimatter
+	remove_modifier = domwar_status_bombardment_conventional
+	remove_modifier = domwar_status_bombardment_nuclear
+	remove_modifier = domwar_status_bombardment_antimatter
 	[[REASON]
 	if = {
 		limit = {
@@ -90,7 +154,7 @@ domwar_end_run = {
 		}
 		owner = {
 			create_message = {
-				type = DOMWAR_BOMBING_RUN_MESSAGE
+				type = DOMWAR_BOMBARDMENT_MESSAGE
 				localization = $REASON$
 				days = 30
 				target = prev
@@ -111,33 +175,33 @@ domwar_policy_lowered_outlawed = {
 		limit = {
 			OR = {
 				has_planet_flag = domwar_weapons_auth
-				domwar_run_active = yes
+				domwar_bombardment_active = yes
 			}
 		}
 		domwar_clear_planet = yes
 	}
 }
 
-# Authorisations stay at Limited (they cover bombing runs); the superweapons check the policy when they fire.
+# Authorisations stay at Limited (they cover bombardments); the superweapons check the policy when they fire.
 domwar_policy_lowered_limited = {
 	every_owned_planet = {
 		limit = {
 			OR = {
-				has_planet_flag = domwar_run_nuclear
-				has_planet_flag = domwar_run_antimatter
+				has_planet_flag = domwar_bombardment_nuclear
+				has_planet_flag = domwar_bombardment_antimatter
 			}
 		}
-		domwar_end_run = { REASON = domwar_run_ended_invalid }
+		domwar_end_bombardment = { REASON = domwar_bombardment_ended_invalid }
 	}
 }
 
-# Planet scope (ROOT = the planet). One day of a bombing run of tier $TIER$.
+# Planet scope (ROOT = the planet). One day of a bombardment of tier $TIER$.
 # The same step a vanilla bombardment takes each day: planet damage into devastation, damage to the
 # defending armies, and from 25% devastation a chance (with a 10-day cooldown) to kill some pops.
-domwar_run_tick = {
+domwar_bombardment_tick = {
 	# Effective fleet size: the first 100 count in full, and each further 100 counts for 90% of the one
 	# before (ORBITAL_BOMBARDMENT_FLEET_BASE_SIZE = 100, ORBITAL_BOMBARDMENT_OVER_FLEET_FACTOR = 0.9).
-	set_variable = { which = domwar_size value = value:domwar_bombing_fleet_size }
+	set_variable = { which = domwar_size value = value:domwar_bombardment_fleet_size }
 	set_variable = { which = domwar_eff value = 0 }
 	set_variable = { which = domwar_weight value = 1 }
 	while = {
@@ -158,15 +222,15 @@ domwar_run_tick = {
 	clear_variable = domwar_weight
 
 	# Leader traits that change a bombardment's pop and army damage (ship_orbital_bombardment_pop_damage_mult
-	# and _army_damage_mult), as factors averaged over the ships on the run by size.
+	# and _army_damage_mult), as factors averaged over the ships on the bombardment by size.
 	set_variable = { which = domwar_pop_factor value = 1 }
 	set_variable = { which = domwar_army_factor value = 1 }
 	if = {
 		limit = { check_variable = { which = domwar_eff value > 0 } }
 		set_variable = { which = domwar_pop_factor value = value:domwar_pop_damage_weighted }
-		divide_variable = { which = domwar_pop_factor value = value:domwar_run_ship_size }
+		divide_variable = { which = domwar_pop_factor value = value:domwar_bombardment_ship_size }
 		set_variable = { which = domwar_army_factor value = value:domwar_army_damage_weighted }
-		divide_variable = { which = domwar_army_factor value = value:domwar_run_ship_size }
+		divide_variable = { which = domwar_army_factor value = value:domwar_bombardment_ship_size }
 	}
 
 	# Planet damage for today, in percent devastation.
@@ -187,7 +251,7 @@ domwar_run_tick = {
 		change_variable = { which = domwar_steps value = domwar_dev_carry }
 		# The game repairs devastation every day (PLANET_HEALTH_REGEN = 0.05, divided by the same planet size
 		# factor as damage; measured in game) unless the planet was bombarded recently (PLANET_HEALTH_REGEN_DELAY).
-		# A run is not an engine bombardment, so it puts the repair back, as vanilla would never have made it.
+		# A bombardment is not an engine bombardment, so it puts the repair back, as vanilla would never have made it.
 		if = {
 			limit = { planet_devastation > 0 }
 			domwar_add_regen_steps = { VAR = domwar_steps }
@@ -257,6 +321,10 @@ domwar_run_tick = {
 		if = {
 			limit = { check_variable = { which = domwar_roll value < domwar_kill_chance } }
 			set_timed_planet_flag = { flag = domwar_kill_cooldown days = 10 }
+			# State of Fear: note the Pops before today's strike; the next bombardment day (or the bombardment's end) counts the dead
+			# as before minus after, so the bombardment's toll leaves out Pops who moved away or were born during the bombardment.
+			set_variable = { which = domwar_pops_before value = trigger:pop_amount }
+			set_planet_flag = domwar_kill_pending
 			if = {
 				limit = { count_owned_pop_amount = { count > value:domwar_last_strike_pops } }
 				random_owned_pop_group = {
@@ -269,7 +337,7 @@ domwar_run_tick = {
 			}
 			else = {
 				# The last strike stops once 50 or fewer are left. A full-size hit could empty the colony,
-				# and an empty colony is lost at once, before the run can end it (no Tomb World survivors,
+				# and an empty colony is lost at once, before the bombardment can end it (no Tomb World survivors,
 				# no ending popup).
 				while = {
 					limit = { count_owned_pop_amount = { count > 50 } }
@@ -285,7 +353,7 @@ domwar_run_tick = {
 	}
 }
 
-# Planet scope. The end of a Nuclear Bombing Run: the planet becomes a Tomb World, with the same
+# Planet scope. The end of a Nuclear Bombardment: the planet becomes a Tomb World, with the same
 # planet changes as vanilla Armageddon bombardment (action.81). Vanilla's attacker rewards are not given.
 domwar_make_tomb_world = {
 	change_pc = pc_nuked
@@ -296,7 +364,7 @@ domwar_make_tomb_world = {
 	set_carrier_flag = armageddon_nuked
 }
 
-# Planet scope. The end of an Antimatter Bombing Run: the planet becomes a Molten World (base game, cannot be
+# Planet scope. The end of an Antimatter Bombardment: the planet becomes a Molten World (base game, cannot be
 # colonised) and the colony is gone, as vanilla does when an event leaves a colony's world uninhabitable.
 domwar_make_molten_world = {
 	change_pc = pc_molten
@@ -330,7 +398,7 @@ domwar_add_regen_steps = {
 	clear_variable = domwar_regen
 }
 
-# Planet scope. A day in the 60 days after a run's last bombing day: no repairs yet, as after a vanilla
+# Planet scope. A day in the 60 days after the last day of a bombardment: no repairs yet, as after a vanilla
 # bombardment (PLANET_HEALTH_REGEN_DELAY), so the game's daily repair is put back.
 domwar_regen_hold_day = {
 	if = {
@@ -344,31 +412,56 @@ domwar_regen_hold_day = {
 	}
 }
 
-# Planet scope (ROOT = the planet). One day of a run of tier $TIER$: continue it, finish it, or stop it.
-domwar_run_day = {
+# Planet scope (ROOT = the planet). One day of a bombardment of tier $TIER$: continue it, finish it, or stop it.
+domwar_bombardment_day = {
+	# State of Fear: count yesterday's dead. The record is set when the bombardment starts (domwar_start_bombardment);
+	# this only guards against a planet that somehow lacks it.
 	if = {
-		limit = { domwar_run_valid = { TIER = $TIER$ } }
-		domwar_run_tick = { TIER = $TIER$ }
-		domwar_run_scars = { TIER = $TIER$ }
-		domwar_run_finish_$TIER$ = yes
+		limit = { NOT = { is_variable_set = domwar_bombardment_killed } }
+		set_variable = { which = domwar_bombardment_killed value = 0 }
+		if = {
+			limit = { exists = owner }
+			set_planet_flag = domwar_bombardment_by@owner
+		}
+	}
+	if = {
+		limit = { has_planet_flag = domwar_kill_pending }
+		set_variable = { which = domwar_pops_after value = trigger:pop_amount }
+		subtract_variable = { which = domwar_pops_before value = domwar_pops_after }
+		if = {
+			limit = { check_variable = { which = domwar_pops_before value > 0 } }
+			change_variable = { which = domwar_bombardment_killed value = domwar_pops_before }
+			change_variable = { which = domwar_bombardment_dead value = domwar_pops_before }
+		}
+		remove_planet_flag = domwar_kill_pending
+		clear_variable = domwar_pops_before
+		clear_variable = domwar_pops_after
+	}
+	# The Pops left at the start of the day, for a superweapon strike on this colony during the bombardment (domwar.22).
+	set_variable = { which = domwar_bombardment_pops_now value = trigger:pop_amount }
+	if = {
+		limit = { domwar_bombardment_valid = { TIER = $TIER$ } }
+		domwar_bombardment_tick = { TIER = $TIER$ }
+		domwar_bombardment_scars = { TIER = $TIER$ }
+		domwar_bombardment_finish_$TIER$ = yes
 	}
 	else_if = {
 		limit = {
 			domwar_bombardment_authorised = yes
 			domwar_tier_allowed_$TIER$ = yes
 		}
-		domwar_end_run = { REASON = domwar_run_ended_no_fleet }
+		domwar_end_bombardment = { REASON = domwar_bombardment_ended_no_fleet }
 	}
 	else = {
-		domwar_end_run = { REASON = domwar_run_ended_invalid }
+		domwar_end_bombardment = { REASON = domwar_bombardment_ended_invalid }
 	}
 }
 
-# Planet scope. Blockers a run of tier $TIER$ leaves today. They stay when the run ends.
+# Planet scope. Blockers a bombardment of tier $TIER$ leaves today. They stay when the bombardment ends.
 # Ruined Districts as vanilla bombardment collateral makes them: each built district has a small daily chance
 # (domwar_ruin_chance_$TIER$) to be destroyed, leaving a Ruined District. One roll for the planet, at the sum of
 # the districts' chances, stands in for one roll each. A planet always keeps two built districts.
-domwar_run_scars = {
+domwar_bombardment_scars = {
 	if = {
 		limit = { num_districts = { type = any value > 2 } }
 		set_variable = { which = domwar_ruin_chance value = value:count_any_districts }
@@ -397,17 +490,19 @@ domwar_run_scars = {
 		}
 		clear_variable = domwar_ruin_chance
 	}
-	domwar_run_themed_scars_$TIER$ = yes
+	domwar_bombardment_themed_scars_$TIER$ = yes
 }
 
-# Planet scope. A conventional run leaves only vanilla's Ruined Districts.
-domwar_run_themed_scars_conventional = {
+# Planet scope. A Conventional Bombardment leaves only what vanilla's Indiscriminate stance leaves: Ruined Districts and
+# ruined buildings.
+domwar_bombardment_themed_scars_conventional = {
 }
 
-# Planet scope. A Nuclear Bombing Run leaves one nuked-world blocker for every 20% devastation, five in all over the planet's life, at
-# fixed steps as vanilla's Seismic Bombing places its craters (infernals.25). Skipped while fewer than two
-# districts are free, vanilla's own rule for these blockers; the step is tried again the next day.
-domwar_run_themed_scars_nuclear = {
+# Planet scope. A Nuclear Bombardment is built on Armageddon but is a nuclear weapon of its own, so it leaves one
+# nuked-world blocker for every 20% devastation, five in all over the planet's life, at fixed steps as vanilla's Seismic
+# Bombing places its craters (infernals.25). Skipped while fewer than two districts are free, vanilla's own rule for
+# these blockers; the step is tried again the next day.
+domwar_bombardment_themed_scars_nuclear = {
 	if = {
 		limit = {
 			planet_devastation >= 20
@@ -429,9 +524,11 @@ domwar_run_themed_scars_nuclear = {
 	}
 }
 
-# Planet scope. An Antimatter Bombing Run scars more densely: one blocker for every 12.5% devastation, eight in all over the planet's life.
+# Planet scope. An Antimatter Bombardment has no vanilla stance to match, so it scars more densely: one blocker for every
+# 12.5% devastation, eight in all over the planet's life, at the same fixed steps. Skipped while fewer than two districts
+# are free; the step is tried again the next day.
 # The Volcanic Crater is vanilla's Seismic Bombing crater, kept in step with vanilla's count of them.
-domwar_run_themed_scars_antimatter = {
+domwar_bombardment_themed_scars_antimatter = {
 	if = {
 		limit = {
 			planet_devastation >= 12.5
@@ -461,18 +558,18 @@ domwar_run_themed_scars_antimatter = {
 	}
 }
 
-# Planet scope. A conventional Bombing Run has no end state: it goes on until it is called off.
-domwar_run_finish_conventional = {
+# Planet scope. A Conventional Bombardment has no end state: it goes on until it is called off.
+domwar_bombardment_finish_conventional = {
 }
 
-# Planet scope. A Nuclear Bombing Run ends as vanilla Armageddon does (action.81): at 50 pop or fewer.
-domwar_run_finish_nuclear = {
+# Planet scope. A Nuclear Bombardment ends as vanilla Armageddon does (action.81): at 50 pop or fewer.
+domwar_bombardment_finish_nuclear = {
 	if = {
 		limit = {
 			habitable_planet = yes
 			count_owned_pop_amount = { count <= 50 }
 		}
-		domwar_end_run = yes
+		domwar_end_bombardment = yes
 		if = {
 			limit = { exists = owner }
 			owner = { country_event = { id = domwar.11 } }
@@ -481,18 +578,341 @@ domwar_run_finish_nuclear = {
 	}
 }
 
-# Planet scope. An Antimatter Bombing Run ends at the same point, as a Molten World.
-domwar_run_finish_antimatter = {
+# Planet scope. An Antimatter Bombardment ends at the same point, as a Molten World.
+domwar_bombardment_finish_antimatter = {
 	if = {
 		limit = {
 			habitable_planet = yes
 			count_owned_pop_amount = { count <= 50 }
 		}
-		domwar_end_run = yes
+		# State of Fear: the last few Pops die with the colony, so they count too.
+		if = {
+			limit = { is_variable_set = domwar_bombardment_killed }
+			set_variable = { which = domwar_pops_after value = trigger:pop_amount }
+			change_variable = { which = domwar_bombardment_killed value = domwar_pops_after }
+			change_variable = { which = domwar_bombardment_dead value = domwar_pops_after }
+			clear_variable = domwar_pops_after
+		}
+		domwar_end_bombardment = yes
 		if = {
 			limit = { exists = owner }
 			owner = { country_event = { id = domwar.12 } }
 		}
 		domwar_make_molten_world = yes
+	}
+}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# State of Fear and Seeds of Dissent (1.1). See docs/PLAN_1.1.md in the development repository for the numbers.
+
+# Colony destroyed (domwar.22), in planet scope. Ends a bombardment under way with the toll so far, keeps the Pops left at
+# the start of the day for the superweapon's own toll (domwar.41-43), and withdraws the authorisation except for the record
+# of who gave it, which the strike's own event still needs.
+domwar_colony_destroyed = {
+	if = {
+		limit = { domwar_bombardment_active = yes }
+		if = {
+			limit = { is_variable_set = domwar_bombardment_pops_now }
+			set_variable = { which = domwar_strike_pops value = domwar_bombardment_pops_now }
+			set_timed_planet_flag = { flag = domwar_strike_pops_bombardment days = 1 }
+		}
+		set_planet_flag = domwar_colony_destroying
+		domwar_end_bombardment = yes
+		remove_planet_flag = domwar_colony_destroying
+	}
+	remove_planet_flag = domwar_weapons_auth
+	remove_modifier = domwar_status_authorised
+	set_timed_planet_flag = { flag = domwar_colony_just_destroyed days = 1 }
+}
+
+# Planet scope, when a superweapon order is given on our own colony: the bombardment deaths counted so far, so the
+# strike's toll can leave out any counted after this (domwar_strike_toll).
+domwar_record_order_dead = {
+	set_variable = { which = domwar_queued_dead value = 0 }
+	if = {
+		limit = { is_variable_set = domwar_bombardment_dead }
+		set_variable = { which = domwar_queued_dead value = domwar_bombardment_dead }
+	}
+}
+
+# Planet scope (domwar.41-45, This = the struck planet, From = the Colossus fleet). The strike's toll: the Pops at the start
+# of the day if a bombardment was under way when the colony was destroyed (the bombardment's own toll holds its dead), else the Pops
+# when the order was given (domwar.46, .47, .52, .53, .58) less any a bombardment killed and counted since, else this
+# month's record (domwar.30), else the Pops now; times $FACTOR$.
+# Then domwar.61 applies it to the empire that fired. $DAYS$ is the weapon's memory.
+domwar_strike_toll = {
+	if = {
+		limit = { has_planet_flag = domwar_strike_pops_bombardment }
+		set_variable = { which = domwar_strike_toll value = domwar_strike_pops }
+	}
+	else_if = {
+		limit = { is_variable_set = domwar_queued_pops }
+		set_variable = { which = domwar_strike_toll value = domwar_queued_pops }
+		# Pops a bombardment of this planet killed, and counted in its own toll, after the order was given.
+		if = {
+			limit = { is_variable_set = domwar_bombardment_dead }
+			set_variable = { which = domwar_dead_since value = domwar_bombardment_dead }
+			if = {
+				limit = { is_variable_set = domwar_queued_dead }
+				subtract_variable = { which = domwar_dead_since value = domwar_queued_dead }
+			}
+			subtract_variable = { which = domwar_strike_toll value = domwar_dead_since }
+			if = {
+				limit = { check_variable = { which = domwar_strike_toll value < 0 } }
+				set_variable = { which = domwar_strike_toll value = 0 }
+			}
+			clear_variable = domwar_dead_since
+		}
+	}
+	else_if = {
+		limit = { is_variable_set = domwar_pops_last }
+		set_variable = { which = domwar_strike_toll value = domwar_pops_last }
+	}
+	else = {
+		set_variable = { which = domwar_strike_toll value = trigger:pop_amount }
+	}
+	multiply_variable = { which = domwar_strike_toll value = $FACTOR$ }
+	floor_variable = domwar_strike_toll
+	set_variable = { which = domwar_strike_toll_days value = $DAYS$ }
+	clear_variable = domwar_strike_pops
+	clear_variable = domwar_queued_pops
+	clear_variable = domwar_queued_dead
+	remove_planet_flag = domwar_strike_pops_bombardment
+	from.owner = { country_event = { id = domwar.61 scopes = { from = root } } }
+}
+
+# Country scope (domwar.60, domwar.61, From = the planet or system). The State of Fear toast, when the atrocity counted:
+# one text when the fear started or grew, another when a greater fear already held.
+domwar_atrocity_message = {
+	if = {
+		limit = { has_country_flag = domwar_atrocity_counted }
+		if = {
+			limit = { has_country_flag = domwar_fear_renewed }
+			create_message = {
+				type = DOMWAR_STATE_OF_FEAR_MESSAGE
+				localization = domwar_state_of_fear_message
+				days = 30
+				target = from
+				variable = {
+					type = name
+					localization = PLANET
+					scope = from
+				}
+			}
+		}
+		else = {
+			create_message = {
+				type = DOMWAR_STATE_OF_FEAR_MESSAGE
+				localization = domwar_state_of_fear_message_held
+				days = 30
+				target = from
+				variable = {
+					type = name
+					localization = PLANET
+					scope = from
+				}
+			}
+		}
+	}
+	remove_country_flag = domwar_atrocity_counted
+	remove_country_flag = domwar_fear_renewed
+}
+
+# Country scope (domwar.60, domwar.61). One atrocity: domwar_toll Pops taken from us, remembered for domwar_toll_days.
+# Under 1,000 Pops nothing happens. Sets domwar_atrocity_counted, and domwar_fear_renewed when the fear was set anew,
+# for the event's notification.
+domwar_apply_atrocity = {
+	remove_country_flag = domwar_atrocity_counted
+	remove_country_flag = domwar_fear_renewed
+	if = {
+		limit = { check_variable = { which = domwar_toll value >= 1000 } }
+		set_country_flag = domwar_user
+		set_country_flag = domwar_atrocity_counted
+		# Size G: one for every 1,000 Pops, at most 10.
+		set_variable = { which = domwar_g value = domwar_toll }
+		divide_variable = { which = domwar_g value = 1000 }
+		floor_variable = domwar_g
+		if = {
+			limit = { check_variable = { which = domwar_g value > 10 } }
+			set_variable = { which = domwar_g value = 10 }
+		}
+		# State of Fear: only an atrocity at least as large replaces the current fear and restarts its two years.
+		# A smaller one never extends it.
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_modifier = domwar_state_of_fear }
+					NOT = { is_variable_set = domwar_fear_level }
+				}
+			}
+			set_variable = { which = domwar_fear_level value = 0 }
+		}
+		if = {
+			limit = { check_variable = { which = domwar_g value >= domwar_fear_level } }
+			remove_modifier = domwar_state_of_fear
+			add_modifier = { modifier = domwar_state_of_fear days = @domwar_fear_days multiplier = domwar_g }
+			set_variable = { which = domwar_fear_level value = domwar_g }
+			set_country_flag = domwar_fear_renewed
+		}
+		# Seeds of Dissent: G more units, at most 80. The memory ends at the later of its current end and today plus this
+		# act's memory; once a memory has run out, the units start again from 0.
+		if = {
+			limit = {
+				OR = {
+					NOT = { is_variable_set = domwar_dissent_days }
+					check_variable = { which = domwar_dissent_days value <= 0 }
+					# The modifiers run out on the exact day; the variable only drops at the monthly pulse.
+					NOR = {
+						has_modifier = domwar_seeds_of_dissent
+						has_modifier = domwar_seeds_of_dissent_pacifist_state
+					}
+				}
+			}
+			set_variable = { which = domwar_dissent_units value = 0 }
+			set_variable = { which = domwar_dissent_days value = 0 }
+		}
+		change_variable = { which = domwar_dissent_units value = domwar_g }
+		if = {
+			limit = { check_variable = { which = domwar_dissent_units value > @domwar_dissent_units_cap } }
+			set_variable = { which = domwar_dissent_units value = @domwar_dissent_units_cap }
+		}
+		if = {
+			limit = { check_variable = { which = domwar_toll_days value > domwar_dissent_days } }
+			set_variable = { which = domwar_dissent_days value = domwar_toll_days }
+		}
+		domwar_refresh_dissent = yes
+	}
+	clear_variable = domwar_toll
+	clear_variable = domwar_toll_days
+	clear_variable = domwar_g
+}
+
+# Country scope. Applies Seeds of Dissent as it stands now: on an atrocity and every month (domwar.30). Each part runs
+# for the memory's remaining days, so its tooltip shows when the dissent will fade. The dissent is shown at full strength;
+# information control (3.3c in the plan) is shown as its own line for each source, as vanilla lists every source of a
+# value: together they take off at most half.
+domwar_refresh_dissent = {
+	remove_modifier = domwar_seeds_of_dissent
+	remove_modifier = domwar_seeds_of_dissent_pacifist_state
+	remove_modifier = domwar_open_dissent
+	remove_modifier = domwar_control_iq
+	remove_modifier = domwar_control_iq_ethics
+	remove_modifier = domwar_control_iq_ethics_pacifist_state
+	remove_modifier = domwar_control_te
+	remove_modifier = domwar_control_te_ethics
+	remove_modifier = domwar_control_te_ethics_pacifist_state
+	remove_modifier = domwar_control_es
+	remove_modifier = domwar_control_es_ethics
+	remove_modifier = domwar_control_es_ethics_pacifist_state
+	remove_modifier = domwar_control_ps
+	remove_modifier = domwar_control_ps_ethics
+	remove_modifier = domwar_control_ps_ethics_pacifist_state
+	remove_modifier = domwar_control_st
+	remove_modifier = domwar_control_st_ethics
+	remove_modifier = domwar_control_st_ethics_pacifist_state
+	remove_modifier = domwar_control_sc
+	remove_modifier = domwar_control_sc_ethics
+	remove_modifier = domwar_control_sc_ethics_pacifist_state
+	remove_modifier = domwar_control_cc
+	remove_modifier = domwar_control_cc_ethics
+	remove_modifier = domwar_control_cc_ethics_pacifist_state
+	every_pop_faction = {
+		domwar_remove_faction_steps = yes
+	}
+	if = {
+		limit = {
+			is_variable_set = domwar_dissent_days
+			check_variable = { which = domwar_dissent_days value > 0 }
+			check_variable = { which = domwar_dissent_units value > 0 }
+		}
+		# Seeds of Dissent: the first 40 units.
+		set_variable = { which = domwar_dissent_a value = domwar_dissent_units }
+		if = {
+			limit = { check_variable = { which = domwar_dissent_a value > 40 } }
+			set_variable = { which = domwar_dissent_a value = 40 }
+		}
+		if = {
+			limit = { is_pacifist = yes }
+			add_modifier = { modifier = domwar_seeds_of_dissent_pacifist_state days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_a }
+		}
+		else = {
+			add_modifier = { modifier = domwar_seeds_of_dissent days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_a }
+		}
+		# Open Dissent: units beyond 40, stability only.
+		if = {
+			limit = { check_variable = { which = domwar_dissent_units value > 40 } }
+			set_variable = { which = domwar_dissent_b value = domwar_dissent_units }
+			subtract_variable = { which = domwar_dissent_b value = 40 }
+			add_modifier = { modifier = domwar_open_dissent days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_b }
+		}
+		else = {
+			clear_variable = domwar_dissent_b
+		}
+		# Appalled by Atrocities: the Progressive faction, and the Prosperity faction unless we are Pacifist ourselves.
+		every_pop_faction = {
+			limit = { domwar_appalled_faction = yes }
+			set_variable = { which = domwar_dissent_a value = prev.domwar_dissent_a }
+			set_variable = { which = domwar_dissent_days value = prev.domwar_dissent_days }
+			# A faction's approval ignores add_modifier's multiplier, so the line is a stepped modifier (domwar_faction_steps.txt).
+			domwar_add_appalled_step = yes
+		}
+		# Information control, in a fixed order, until half the dissent is taken off. domwar_dissent_m is what is left.
+		set_variable = { which = domwar_control_left value = 0.5 }
+		domwar_apply_control = { S = iq CUT = 0.25 }
+		domwar_apply_control = { S = te CUT = 0.25 }
+		domwar_apply_control = { S = es CUT = 0.15 }
+		domwar_apply_control = { S = ps CUT = 0.15 }
+		domwar_apply_control = { S = st CUT = 0.1 }
+		domwar_apply_control = { S = sc CUT = 0.1 }
+		domwar_apply_control = { S = cc CUT = 0.1 }
+		set_variable = { which = domwar_dissent_m value = 0.5 }
+		change_variable = { which = domwar_dissent_m value = domwar_control_left }
+		clear_variable = domwar_control_left
+	}
+	else = {
+		clear_variable = domwar_dissent_units
+		clear_variable = domwar_dissent_days
+		clear_variable = domwar_dissent_m
+		clear_variable = domwar_dissent_a
+		clear_variable = domwar_dissent_b
+	}
+}
+
+# Country scope, from domwar_refresh_dissent. If information-control source $S$ is active and some of the half is left, it
+# takes off up to $CUT$ of the dissent: a line of its own against each part (stability for all units, attraction and
+# faction approval for the first 40), named after the source.
+domwar_apply_control = {
+	if = {
+		limit = {
+			domwar_control_active_$S$ = yes
+			check_variable = { which = domwar_control_left value > 0 }
+		}
+		set_variable = { which = domwar_control_cut value = $CUT$ }
+		if = {
+			limit = { check_variable = { which = domwar_control_cut value > domwar_control_left } }
+			set_variable = { which = domwar_control_cut value = domwar_control_left }
+		}
+		subtract_variable = { which = domwar_control_left value = domwar_control_cut }
+		set_variable = { which = domwar_control_u value = domwar_dissent_units }
+		multiply_variable = { which = domwar_control_u value = domwar_control_cut }
+		set_variable = { which = domwar_control_a value = domwar_dissent_a }
+		multiply_variable = { which = domwar_control_a value = domwar_control_cut }
+		add_modifier = { modifier = domwar_control_$S$ days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_control_u }
+		if = {
+			limit = { is_pacifist = yes }
+			add_modifier = { modifier = domwar_control_$S$_ethics_pacifist_state days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_control_a }
+		}
+		else = {
+			add_modifier = { modifier = domwar_control_$S$_ethics days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_control_a }
+		}
+		every_pop_faction = {
+			limit = { domwar_appalled_faction = yes }
+			set_variable = { which = domwar_control_a value = prev.domwar_control_a }
+			domwar_add_control_step = { S = $S$ }
+			clear_variable = domwar_control_a
+		}
+		clear_variable = domwar_control_cut
+		clear_variable = domwar_control_u
+		clear_variable = domwar_control_a
 	}
 }

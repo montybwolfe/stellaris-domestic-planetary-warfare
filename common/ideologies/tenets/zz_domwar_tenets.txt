@@ -1,0 +1,171 @@
+# Domestic Planetary Warfare: override of the Surveillance tenet
+# Copied from vanilla v4.6.1 common\ideologies\tenets\00_tenets.txt by tools/gen_overrides.py.
+# The only changes are the marked domwar lines. Everything else is vanilla.
+
+tenet_surveillance = {
+	ethics = { ethic_authoritarian }
+	first_tier = 1
+	swappable_data = {
+		swap_type = {
+			trigger = { is_hive_empire = yes }
+			name = tenet_surveillance_hive
+			desc = tenet_surveillance_hive_desc
+		}
+		swap_type = {
+			trigger = { is_machine_empire = yes }
+			name = tenet_surveillance_machine
+			desc = tenet_surveillance_machine_desc
+		}
+	}
+
+	tier = {
+		triggered_country_modifier = { # domwar: shows how much this dulls Seeds of Dissent
+			potential = { domwar_shows_dissent_control = yes }
+			custom_tooltip = domwar_dulls_dissent_10_tt
+		}
+		# Regular
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+			}
+			pop_cat_ruler_bonus_workforce_mult = 0.05
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_gestalt = no }
+			}
+			planet_pops_upkeep_mult = @tenet_surveillance_upkeep_1
+			mult = value:num_job_workforce_with_tag|TAG|enforcer|
+			fix_key = per_100_enforcer
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+			}
+			planet_enforcers_energy_upkeep_add = 0.25
+		}
+		# Gestalt
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = yes
+			}
+			pop_bonus_workforce_mult = 0.025
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = yes
+			}
+			planet_jobs_patrol_drone_energy_upkeep_add = 0.25
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_gestalt = yes }
+			}
+			planet_pops_upkeep_mult = @tenet_surveillance_upkeep_1
+			mult = value:num_job_workforce_with_tag|TAG|enforcer|
+			fix_key = per_100_patrol_drone
+			should_mult_desc = no
+		}
+	}
+	tier = {
+		triggered_country_modifier = { # domwar: shows how much this dulls Seeds of Dissent
+			potential = { domwar_shows_dissent_control = yes }
+			custom_tooltip = domwar_dulls_dissent_10_tt
+		}
+		# Regular
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+			}
+			pop_cat_ruler_bonus_workforce_mult = 0.10
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_gestalt = no }
+			}
+			planet_pops_upkeep_mult = @tenet_surveillance_upkeep_2
+			mult = value:num_job_workforce_with_tag|TAG|enforcer|
+			fix_key = per_100_enforcer
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+			}
+			planet_enforcers_energy_upkeep_add = 0.5
+		}
+		# Gestalt
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = yes
+			}
+			pop_bonus_workforce_mult = 0.05
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = yes
+			}
+			planet_jobs_patrol_drone_energy_upkeep_add = 0.5
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_gestalt = yes }
+			}
+			planet_pops_upkeep_mult = @tenet_surveillance_upkeep_2
+			mult = value:num_job_workforce_with_tag|TAG|enforcer|
+			fix_key = per_100_patrol_drone
+			should_mult_desc = no
+		}
+	}
+	tier = {
+		triggered_country_modifier = { # domwar: shows how much this dulls Seeds of Dissent
+			potential = { domwar_shows_dissent_control = yes }
+			custom_tooltip = domwar_dulls_dissent_10_tt
+		}
+		# Regular
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+			}
+			pop_cat_ruler_bonus_workforce_mult = 0.20
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_gestalt = no }
+			}
+			planet_pops_upkeep_mult = @tenet_surveillance_upkeep_3
+			mult = value:num_job_workforce_with_tag|TAG|enforcer|
+			fix_key = per_100_enforcer
+			should_mult_desc = no
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = no
+			}
+			planet_enforcers_energy_upkeep_add = 1
+		}
+		# Gestalt
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = yes
+			}
+			pop_bonus_workforce_mult = 0.10
+		}
+		triggered_country_modifier = {
+			potential = {
+				is_gestalt = yes
+			}
+			planet_jobs_patrol_drone_energy_upkeep_add = 1
+		}
+		triggered_colony_modifier = {
+			potential = {
+				from = { is_gestalt = yes }
+			}
+			planet_pops_upkeep_mult = @tenet_surveillance_upkeep_3
+			mult = value:num_job_workforce_with_tag|TAG|enforcer|
+			fix_key = per_100_patrol_drone
+			should_mult_desc = no
+		}
+	}
+}

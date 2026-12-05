@@ -1,0 +1,15 @@
+# Domestic Planetary Warfare: State of Fear and Seeds of Dissent (1.1). Stellaris years are 360 days.
+
+# How long State of Fear lasts.
+@domwar_fear_days = 720
+
+# How long an atrocity is remembered, by what it leaves behind.
+# Tier 1: a Shattered, Molten or Toxic world (World Cracker, Antimatter Bombardment, Toxifier).
+@domwar_memory_tier1 = 14400
+# Tier 2: a dead or devolved world (Neutron Sweep, Nuclear Bombardment, Devolution beam).
+@domwar_memory_tier2 = 10800
+# Tier 3: a world that goes on (Conventional Bombardment, Stellar Cannon, Global Pacifier).
+@domwar_memory_tier3 = 7200
+
+# Seeds of Dissent stops growing at 80 units (40 for Seeds of Dissent, 40 more for Open Dissent).
+@domwar_dissent_units_cap = 80

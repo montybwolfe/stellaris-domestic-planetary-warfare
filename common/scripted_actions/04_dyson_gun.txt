@@ -10,7 +10,7 @@ dyson_shoot = {
 		custom_tooltip = {
 			fail_text = "no_targeting_own_colonies"
 			OR = {
-				# domwar: domestic branch (human Fanatic Authoritarian, Domestic Warfare policy Unrestricted, authorized own target)
+				# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 				domwar_stellar_strike_allowed = yes
 				solar_system = {
 					NOT = {

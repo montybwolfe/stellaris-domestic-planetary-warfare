@@ -1,5 +1,5 @@
 name="Domestic Planetary Warfare - Proper 4K UI Patch"
-version="1.0.3"
+version="1.1.0"
 tags={
 	"Graphics"
 	"Interface"

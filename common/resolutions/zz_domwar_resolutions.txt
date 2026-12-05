@@ -1,0 +1,321 @@
+# Domestic Planetary Warfare: override of the Independent Tribunals, Last Resort Doctrine and Demobilization Initiative resolutions
+# Copied from vanilla v4.6.1 common\resolutions\00_resolutions.txt by tools/gen_overrides.py.
+# The only changes are the marked domwar lines. Everything else is vanilla.
+
+resolution_rulesofwar_independent_tribunals = {
+	icon = "GFX_resolution_rules_of_war"
+
+	resources = {
+		category = resolutions
+		cost = {
+			influence = @resolution_cost_t3
+		}
+	}
+	target = no
+	level = 3
+
+	modifier = {
+		resolution_rulesofwar_guardian_angels = 1
+		resolution_rulesofwar_reverence_for_life = 1
+		resolution_rulesofwar_independent_tribunals = 1
+	}
+
+	effect = {
+		custom_tooltip = resolution_rulesofwar_independent_tribunals_tooltip
+		hidden_effect = {
+			set_timed_country_flag = { flag = galactic_community_resolution_passed_rulesofwar days = @resolution_flag_timer }
+			add_modifier = {
+				modifier = resolution_passed_diplomatic_weight
+				days = 2200
+			}
+			every_playable_country = {
+				limit = {
+					is_galactic_community_member = yes
+					OR = {
+						has_policy_flag = orbital_bombardment_armageddon
+						has_policy_flag = orbital_bombardment_indiscriminate
+					}
+				}
+				country_event = { id = federations.10310 }
+			}
+		}
+	}
+
+	fail_effects = {
+		hidden_effect = {
+			set_timed_country_flag = { flag = galactic_community_resolution_failed_rulesofwar days = @resolution_flag_timer }
+			add_modifier = {
+				modifier = resolution_failed_diplomatic_weight
+				days = 2200
+			}
+		}
+	}
+
+	allow = {
+		is_active_resolution = "resolution_rulesofwar_reverence_for_life"
+	}
+
+	breach = {
+		NOT = { has_country_flag = constitutional_immunity }
+		OR = {
+			has_policy_flag = purge_allowed
+			has_policy_flag = arkship_raid_purge_pops
+			has_country_flag = resolution_breached_fired_cracker
+			has_policy_flag = orbital_bombardment_armageddon
+			has_policy_flag = orbital_bombardment_indiscriminate
+			has_policy_flag = domwar_bombardment_permitted # domwar: the Domestic Warfare policy at Limited or Unrestricted
+			has_country_flag = resolution_breached_fired_neutron
+			has_country_flag = resolution_breached_fired_godray
+			has_country_flag = resolution_breached_fired_assimilator
+			has_country_flag = resolution_breached_fired_deluge
+			has_country_flag = resolution_breached_fired_smelter
+			has_country_flag = resolution_breached_fired_dyson_gun
+			has_country_flag = resolution_breached_exodus_jump
+		}
+	}
+
+	ai_weight = {
+		base = @resolution_weight_normal
+
+		modifier = {
+			factor = 0
+			is_militarist = yes
+			desc = ethic_militarist
+		}
+
+		modifier = {
+			factor = 0
+			in_breach_of = resolution_rulesofwar_independent_tribunals
+			desc = gal_com_in_breach_of_proposed_resolution
+		}
+
+		modifier = {
+			factor = 2
+			is_pacifist = yes
+			desc = ethic_pacifist
+		}
+	}
+}
+
+resolution_rulesofwar_last_resort_doctrine = {
+	icon = "GFX_resolution_rules_of_war"
+
+	potential = {
+		has_federations_dlc = yes
+	}
+
+	resources = {
+		category = resolutions
+		cost = {
+			influence = @resolution_cost_t4
+		}
+	}
+	target = no
+	level = 4
+
+	modifier = {
+		resolution_rulesofwar_guardian_angels = 1
+		resolution_rulesofwar_reverence_for_life = 1
+		resolution_rulesofwar_independent_tribunals = 1
+		resolution_rulesofwar_last_resort_doctrine = 1
+	}
+
+	effect = {
+		custom_tooltip = resolution_rulesofwar_last_resort_doctrine_tooltip
+		hidden_effect = {
+			set_timed_country_flag = { flag = galactic_community_resolution_passed_rulesofwar days = @resolution_flag_timer }
+			add_modifier = {
+				modifier = resolution_passed_diplomatic_weight
+				days = 2200
+			}
+			every_playable_country = {
+				limit = {
+					is_galactic_community_member = yes
+					has_policy_flag = unrestricted_wars
+				}
+				country_event = { id = federations.10320 }
+			}
+		}
+	}
+
+	fail_effects = {
+		hidden_effect = {
+			set_timed_country_flag = { flag = galactic_community_resolution_failed_rulesofwar days = @resolution_flag_timer }
+			add_modifier = {
+				modifier = resolution_failed_diplomatic_weight
+				days = 2200
+			}
+		}
+	}
+
+	allow = {
+		is_active_resolution = "resolution_rulesofwar_independent_tribunals"
+	}
+
+	breach = {
+		NOT = { has_country_flag = constitutional_immunity }
+		OR = {
+			has_policy_flag = unrestricted_wars
+			has_policy_flag = purge_allowed
+			has_policy_flag = arkship_raid_purge_pops
+			has_country_flag = resolution_breached_fired_cracker
+			has_policy_flag = orbital_bombardment_armageddon
+			has_policy_flag = orbital_bombardment_indiscriminate
+			has_policy_flag = domwar_bombardment_permitted # domwar: the Domestic Warfare policy at Limited or Unrestricted
+			has_country_flag = resolution_breached_fired_neutron
+			has_country_flag = resolution_breached_fired_godray
+			has_country_flag = resolution_breached_fired_assimilator
+			has_country_flag = resolution_breached_fired_deluge
+			has_country_flag = resolution_breached_fired_smelter
+			has_country_flag = resolution_breached_fired_dyson_gun
+			has_country_flag = resolution_breached_exodus_jump
+		}
+	}
+
+	ai_weight = {
+		base = @resolution_weight_unpopular
+
+		modifier = {
+			factor = 0
+			is_militarist = yes
+			desc = ethic_militarist
+		}
+
+		modifier = {
+			factor = 0
+			has_policy_flag = unrestricted_wars
+			desc = gal_com_opposing_policy
+		}
+
+
+		modifier = {
+			factor = 0
+			in_breach_of = resolution_rulesofwar_last_resort_doctrine
+			desc = gal_com_in_breach_of_proposed_resolution
+		}
+
+		modifier = {
+			factor = 0.2
+			has_ai_personality_behaviour = conqueror
+			desc = personality_type_conqueror
+		}
+
+		modifier = {
+			factor = 2
+			is_pacifist = yes
+			desc = ethic_pacifist
+		}
+	}
+}
+
+resolution_rulesofwar_demobilization_initiative = {
+	icon = "GFX_resolution_rules_of_war"
+
+	potential = {
+		has_federations_dlc = yes
+	}
+
+	resources = {
+		category = resolutions
+		cost = {
+			influence = @resolution_cost_t5
+		}
+	}
+	target = no
+	level = 5
+
+	modifier = {
+		resolution_rulesofwar_guardian_angels = 1
+		resolution_rulesofwar_reverence_for_life = 1
+		resolution_rulesofwar_independent_tribunals = 1
+		resolution_rulesofwar_last_resort_doctrine = 1
+		resolution_rulesofwar_demobilization_initiative = 1
+	}
+
+	effect = {
+		custom_tooltip = resolution_rulesofwar_demobilization_initiative_tooltip
+		hidden_effect = {
+			set_timed_country_flag = { flag = galactic_community_resolution_passed_rulesofwar days = @resolution_flag_timer }
+			add_modifier = {
+				modifier = resolution_passed_diplomatic_weight
+				days = 2200
+			}
+			every_playable_country = {
+				limit = {
+					is_galactic_community_member = yes
+					has_policy_flag = economic_policy_military
+				}
+				country_event = { id = federations.10330 }
+			}
+		}
+	}
+
+	fail_effects = {
+		hidden_effect = {
+			set_timed_country_flag = { flag = galactic_community_resolution_failed_rulesofwar days = @resolution_flag_timer }
+			add_modifier = {
+				modifier = resolution_passed_diplomatic_weight
+				days = 2200
+			}
+		}
+	}
+
+	allow = {
+		is_active_resolution = "resolution_rulesofwar_last_resort_doctrine"
+	}
+
+	breach = {
+		NOT = { has_country_flag = constitutional_immunity }
+		OR = {
+			has_policy_flag = unrestricted_wars
+			has_policy_flag = purge_allowed
+			has_policy_flag = arkship_raid_purge_pops
+			has_policy_flag = economic_policy_military
+			has_policy_flag = orbital_bombardment_armageddon
+			has_policy_flag = orbital_bombardment_indiscriminate
+			has_policy_flag = domwar_bombardment_permitted # domwar: the Domestic Warfare policy at Limited or Unrestricted
+			has_country_flag = resolution_breached_fired_cracker
+			has_country_flag = resolution_breached_fired_neutron
+			has_country_flag = resolution_breached_fired_godray
+			has_country_flag = resolution_breached_fired_assimilator
+			has_country_flag = resolution_breached_fired_deluge
+			has_country_flag = resolution_breached_fired_smelter
+			has_country_flag = resolution_breached_fired_dyson_gun
+			has_country_flag = resolution_breached_exodus_jump
+		}
+	}
+
+	ai_weight = {
+		base = @resolution_weight_disliked
+
+		modifier = {
+			factor = 0
+			is_militarist = yes
+			desc = ethic_militarist
+		}
+
+		modifier = {
+			factor = 0
+			has_ai_personality_behaviour = conqueror
+			desc = personality_type_conqueror
+		}
+
+		modifier = {
+			factor = 0
+			has_policy_flag = economic_policy_military
+			desc = economic_policy_military
+		}
+
+		modifier = {
+			factor = 0
+			in_breach_of = resolution_rulesofwar_demobilization_initiative
+			desc = gal_com_in_breach_of_proposed_resolution
+		}
+
+		modifier = {
+			factor = 2
+			is_pacifist = yes
+			desc = ethic_pacifist
+		}
+	}
+}
