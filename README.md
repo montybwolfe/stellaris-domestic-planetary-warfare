@@ -1,20 +1,24 @@
-# Domestic Planetary Warfare
+<p align="center"><img src="docs/images/banner.png" alt="Domestic Planetary Warfare"></p>
 
-In vanilla Stellaris, your fleets can bombard any world except your own. This mod lets a Fanatic Authoritarian empire turn its fleets and superweapons on its own colonies when they rebel, shelter the wrong faction, or simply defy it. Only player-controlled empires can use it. Wars against other empires work exactly as before.
+In vanilla Stellaris, your fleets can bombard any world except your own. This mod lets a Fanatic or Absolute Authoritarian empire turn its fleets and superweapons on its own colonies when they rebel, shelter the wrong faction, or simply defy it.
 
-<p><img src="docs/images/policy.jpg" width="791" alt="The Domestic Warfare policy under Military, with its Outlawed, Limited, and Unrestricted options"></p>
+Only player-controlled empires can use it, and the AI never does. Wars against other empires work exactly as before.
 
-<p><img src="docs/images/authorise.jpg" width="680" alt="The Authorize Domestic Strikes decision on a colony"></p>
+<p align="center"><img src="docs/images/policy.jpg" width="680" alt="The Domestic Warfare policy under Military, with its Outlawed, Limited, and Unrestricted options"></p>
 
-*The Domestic Warfare policy, and the decision that authorises strikes on one colony.*
+<p align="center"><img src="docs/images/authorise.jpg" width="680" alt="The Authorize Domestic Strikes decision on a colony"></p>
+
+The Domestic Warfare policy, and the decision that authorises strikes on one colony.
+
+Built for Stellaris 4.6.
 
 ## Install
 
-Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851078983), then turn the mod on in your playset in the Paradox Launcher.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851078983), then turn the mod on in your playset in the Paradox Launcher. Its place in the load order only matters next to mods that change the same rules (see [Compatibility](#compatibility)).
 
 To install it by hand instead, download a release from [Releases](https://github.com/montybwolfe/stellaris-domestic-planetary-warfare/releases) and unzip it to `Documents\Paradox Interactive\Stellaris\mod\domestic-planetary-warfare`. Copy its `descriptor.mod` up one level as `domestic-planetary-warfare.mod` and add the line `path="mod/domestic-planetary-warfare"` to that copy. The launcher then lists it.
 
-## Getting started
+## Using it
 
 1. Your empire must be Fanatic or Absolute Authoritarian.
 2. Change the new **Domestic Warfare** policy, under Military, from Outlawed to Limited or Unrestricted. Limited allows the Bombing Run. Unrestricted adds the Nuclear and Antimatter Bombing Runs and superweapon strikes.
@@ -23,6 +27,14 @@ To install it by hand instead, download a release from [Releases](https://github
 5. Enact one of the bombing run decisions on the colony.
 
 A bombing run continues until you end it from the colony's decisions, no fleet on the Domestic stance remains in orbit, or your policy or ethics stop allowing it. Devastation, ruined districts, and blockers remain afterwards.
+
+<p align="center"><img src="docs/images/stance.jpg" alt="A fleet set to the Domestic bombardment stance, with its tooltip"></p>
+
+A fleet on the Domestic bombardment stance. It never bombards any other planet.
+
+<p align="center"><img src="docs/images/decision.jpg" width="327" alt="The Antimatter Bombing Run and Bombing Run decisions"></p>
+
+The bombing run decisions on an authorised colony.
 
 ## Bombing runs
 
@@ -34,9 +46,24 @@ Bombing runs follow the normal bombardment rules. Bigger fleets work faster, pla
 
 No bombing run ruins the last two districts or the capital building. Bombing runs don't show bombardment explosions. Instead, the planet gets a modifier with the bombing run's name and icon.
 
+<p align="center"><img src="docs/images/run.jpg" alt="A colony under a Bombing Run, with Devastation rising and the End Bombing Run decision"></p>
+
+A colony under a Bombing Run, with Devastation rising and the decision to end it.
+
+<p align="center">
+<img src="docs/images/nuclear_ending.jpg" width="49%" alt="The message when a Nuclear Bombing Run leaves a Tomb World">
+<img src="docs/images/antimatter_ending.jpg" width="49%" alt="The message when an Antimatter Bombing Run leaves a Molten World">
+</p>
+
+The end of a Nuclear Bombing Run and of an Antimatter Bombing Run.
+
 ## Superweapons
 
 With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the colony's authorisation. Authorise it again before the next one.
+
+<p align="center"><img src="docs/images/stellar_cannon.jpg" width="527" alt="The message after the Stellar Cannon fires on your own system"></p>
+
+A Stellar Cannon strike on your own system.
 
 ## What the galaxy thinks
 
@@ -59,44 +86,20 @@ A superweapon strike costs the Opinion and Trust shown once. Repeated strikes st
 | Neutron Sweep | -120 (-600) | -400 (-1,500) | -100 | +3 |
 | Global Pacifier, Toxifier, Devolution Beam | none | none | none | +3 |
 
-Opinion penalties fade at the usual rate. Limited and Unrestricted also break the Galactic Community's Rules of War resolutions: Independent Tribunals, Last Resort Doctrine, and Demobilization Initiative.
+Opinion penalties fade at the usual rate. Setting Domestic Warfare to Limited or Unrestricted also breaks the Galactic Community's Rules of War resolutions: Independent Tribunals, Last Resort Doctrine, and Demobilization Initiative.
 
 Unlike a normal bombardment, a bombing run doesn't stop the colony from revolting. People bombed by their own government grow desperate.
 
-## Screenshots
-
-<p><img src="docs/images/stance.jpg" width="100%" alt="A fleet set to the Domestic bombardment stance, with its tooltip"></p>
-
-*A fleet on the Domestic bombardment stance. It never bombards any other planet.*
-
-<p><img src="docs/images/run.jpg" width="100%" alt="A colony under a Bombing Run, with Devastation rising and the End Bombing Run decision"></p>
-
-*A colony under a Bombing Run, with Devastation rising and the decision to end it.*
-
-<p>
-<img src="docs/images/decision.jpg" width="38%" alt="The Antimatter Bombing Run and Bombing Run decisions">
-<img src="docs/images/nuclear_ending.jpg" width="61%" alt="The message when a Nuclear Bombing Run leaves a Tomb World">
-</p>
-
-*The bombing run decisions, and the end of a Nuclear Bombing Run.*
-
-<p>
-<img src="docs/images/antimatter_ending.jpg" width="51.6%" alt="The message when an Antimatter Bombing Run leaves a Molten World">
-<img src="docs/images/stellar_cannon.jpg" width="47.4%" alt="The message after the Stellar Cannon fires on your own system">
-</p>
-
-*The end of an Antimatter Bombing Run, and a Stellar Cannon strike on your own system.*
-
 ## Compatibility
 
-Built for Stellaris 4.6. The bombing runs need no DLC, and the superweapons need their usual DLC. The mod changes the game checksum, so Ironman games won't earn achievements.
+The bombing runs need no DLC, and the superweapons need their usual DLC. Like any mod that changes game files, it changes the game's checksum, so Ironman games won't earn achievements while it's on.
 
-The mod overrides the Colossus and Stellar Cannon targeting rules and a few bombardment checks. If another mod changes the same rules, load order decides which version the game uses. A clash can only affect superweapon strikes on your own colonies and those bombardment checks. Otherwise, load order doesn't matter. The [full list](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files) is for modders.
+The mod overrides the Colossus and Stellar Cannon targeting rules and a few bombardment checks. If another mod changes the same rules, load order decides which version the game uses. A clash can only affect superweapon strikes on your own colonies and those bombardment checks. Otherwise, load order doesn't matter. Modders can find the full list of replaced files in [how it works](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files).
 
 Removing the mod from a save in progress hasn't been tested.
 
-## Help and source
+## Help and development
 
-Found a bug? [Open an issue](https://github.com/montybwolfe/stellaris-domestic-planetary-warfare/issues). Common questions are in [Help](SUPPORT.md), and the full rules are in [how it works](docs/BEHAVIOR.md). See the [changelog](CHANGELOG.md) for what's new.
+Found a bug? [Open an issue](https://github.com/montybwolfe/stellaris-domestic-planetary-warfare/issues). Common questions are in [Help](SUPPORT.md), and the exact rules are in [how it works](docs/BEHAVIOR.md). See the [changelog](CHANGELOG.md) for what's new.
 
-Released under the [MIT licence](LICENSE).
+Domestic Planetary Warfare is free and open source ([MIT](LICENSE)).
