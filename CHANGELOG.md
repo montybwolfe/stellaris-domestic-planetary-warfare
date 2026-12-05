@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-05)
+
+- The Domestic Warfare policy's requirement tooltip now names Absolute Authoritarian as well as Fanatic Authoritarian.
+
 ## 1.0.1 (2026-12-05)
 
 - The Authoritarian ethic descriptions now say player-controlled empires.
