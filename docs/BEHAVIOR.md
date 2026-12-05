@@ -57,7 +57,7 @@ With the policy at Unrestricted:
 
 Vanilla gives no diplomatic reaction when an empire attacks its own colony, so these are the only costs.
 
-**Who reacts:** every regular empire in contact with you (and a xenophile Awakened Empire), except empires that allow purging and Fanatic Xenophobes. **Allies** are federation members, defensive pact partners, and your subjects. They take a heavier Opinion penalty instead and also lose Trust.
+**Who reacts:** every regular empire in contact with you (and a xenophile Awakened Empire), except Fanatic Xenophobes and empires that allow purging. **Allies** are federation members, defensive pact partners, and your subjects. They take a heavier Opinion penalty instead and also lose Trust.
 
 | | Other empires, a month (cap) | Allies, a month (cap) | Allies' Trust, a month |
 |---|---|---|---|

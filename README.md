@@ -1,11 +1,10 @@
 # Domestic Planetary Warfare
 
-In vanilla Stellaris your fleets can bombard any world except your own. This mod lets a Fanatic Authoritarian empire turn its fleets and superweapons on any colony of its own that rebels, shelters the wrong faction, or simply defies it. Only player-controlled empires can use it. Wars against other empires work exactly as before.
+In vanilla Stellaris, your fleets can bombard any world except your own. This mod lets a Fanatic Authoritarian empire turn its fleets and superweapons on its own colonies when they rebel, shelter the wrong faction, or simply defy it. Only player-controlled empires can use it. Wars against other empires work exactly as before.
 
-<p>
-<img src="docs/images/policy.jpg" width="53.2%" alt="The Domestic Warfare policy under Military, with its Outlawed, Limited, and Unrestricted options">
-<img src="docs/images/authorise.jpg" width="45.8%" alt="The Authorize Domestic Strikes decision on a colony">
-</p>
+<p><img src="docs/images/policy.jpg" width="791" alt="The Domestic Warfare policy under Military, with its Outlawed, Limited, and Unrestricted options"></p>
+
+<p><img src="docs/images/authorise.jpg" width="680" alt="The Authorize Domestic Strikes decision on a colony"></p>
 
 *The Domestic Warfare policy, and the decision that authorises strikes on one colony.*
 
@@ -41,9 +40,9 @@ With the policy at Unrestricted, your Colossus can use the World Cracker, Global
 
 ## What the galaxy thinks
 
-Every empire you have contact with reacts, except empires that allow purging and Fanatic Xenophobes. Your allies (federation members, defensive pact partners, and subjects) take a heavier Opinion penalty and also lose Trust in you.
+Every empire you have contact with reacts, except Fanatic Xenophobes and empires that allow purging. Your allies (federation members, defensive pact partners, and subjects) take a heavier Opinion penalty and also lose Trust in you.
 
-Each month of a bombing run costs the Opinion and Trust shown below. Opinion stops falling at the cap in brackets. The figures are for an ordinary empire. Egalitarian and Xenophile empires react two to five times as strongly.
+Each month of a bombing run costs the Opinion and Trust shown below. Opinion stops falling at the cap in brackets. The figures are for an ordinary empire. Egalitarian and Xenophile empires react two to five times as strongly, depending on how firmly they hold the ethic.
 
 | Bombing run | Other empires | Allies | Allies' Trust |
 |---|---|---|---|
@@ -92,7 +91,7 @@ Unlike a normal bombardment, a bombing run doesn't stop the colony from revoltin
 
 Built for Stellaris 4.6. The bombing runs need no DLC, and the superweapons need their usual DLC. The mod changes the game checksum, so Ironman games won't earn achievements.
 
-The mod overrides the Colossus and Stellar Cannon targeting rules and a few bombardment checks. If another mod changes the same rules, load order decides which version the game uses. Only superweapon strikes on your own colonies and those checks can be affected. Otherwise, load order doesn't matter. The [full list](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files) is for modders.
+The mod overrides the Colossus and Stellar Cannon targeting rules and a few bombardment checks. If another mod changes the same rules, load order decides which version the game uses. A clash can only affect superweapon strikes on your own colonies and those bombardment checks. Otherwise, load order doesn't matter. The [full list](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files) is for modders.
 
 Removing the mod from a save in progress hasn't been tested.
 
