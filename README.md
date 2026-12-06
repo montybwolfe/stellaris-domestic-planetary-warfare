@@ -8,7 +8,7 @@ Only player-controlled empires can use it, and the AI never does. I thought abou
 
 <p align="center"><img src="docs/images/authorise.jpg" width="680" alt="The Authorize Domestic Strikes decision on a colony"></p>
 
-*The Domestic Warfare policy, and the decision that authorises strikes on one colony.*
+<p align="center"><em>The Domestic Warfare policy, and the decision that authorises strikes on one colony.</em></p>
 
 Built for Stellaris 4.6.
 
@@ -30,11 +30,11 @@ A bombardment continues until you end it from the colony's decisions, no fleet o
 
 <p align="center"><img src="docs/images/stance.jpg" alt="A fleet set to the Domestic bombardment stance, with its tooltip"></p>
 
-*A fleet on the Domestic bombardment stance. It never bombards any other planet.*
+<p align="center"><em>A fleet on the Domestic bombardment stance. It never bombards any other planet.</em></p>
 
 <p align="center"><img src="docs/images/decision.jpg" width="680" alt="The Antimatter Bombardment decision on an authorised colony, with its tooltip"></p>
 
-*The bombardment decisions on an authorised colony.*
+<p align="center"><em>The bombardment decisions on an authorised colony.</em></p>
 
 ## Bombardments
 
@@ -48,18 +48,18 @@ Empires that grow bio-ships can't research missiles, so they can use Conventiona
 
 <p align="center"><img src="docs/images/flavour_antimatter.jpg" width="680" alt="The Antimatter Bombardment modifier on a colony, with its tooltip"></p>
 
-*The modifier on a colony under Antimatter Bombardment.*
+<p align="center"><em>The modifier on a colony under Antimatter Bombardment.</em></p>
 
 <p align="center"><img src="docs/images/bombardment.jpg" alt="A colony under Conventional Bombardment, with Devastation rising and the End Conventional Bombardment decision"></p>
 
-*A colony under Conventional Bombardment, with Devastation rising and the decision to end it.*
+<p align="center"><em>A colony under Conventional Bombardment, with Devastation rising and the decision to end it.</em></p>
 
 <p align="center">
 <img src="docs/images/nuclear_ending.jpg" width="49%" alt="The message when a Nuclear Bombardment leaves a Tomb World">
 <img src="docs/images/antimatter_ending.jpg" width="49%" alt="The message when an Antimatter Bombardment leaves a Molten World">
 </p>
 
-*The end of a Nuclear Bombardment and of an Antimatter Bombardment.*
+<p align="center"><em>The end of a Nuclear Bombardment and of an Antimatter Bombardment.</em></p>
 
 ## Superweapons
 
@@ -67,7 +67,7 @@ With the policy at Unrestricted, your Colossus can use the World Cracker, Global
 
 <p align="center"><img src="docs/images/stellar_cannon.jpg" width="509" alt="The message after the Stellar Cannon fires on your own system"></p>
 
-*A Stellar Cannon strike on your own system.*
+<p align="center"><em>A Stellar Cannon strike on your own system.</em></p>
 
 ## State of Fear
 
@@ -75,7 +75,7 @@ Turning your guns on your own people works, for a while. When a bombardment or s
 
 <p align="center"><img src="docs/images/flavour_state_of_fear.jpg" width="680" alt="State of Fear in the empire's modifiers, with its tooltip"></p>
 
-*State of Fear among the empire's modifiers.*
+<p align="center"><em>State of Fear among the empire's modifiers.</em></p>
 
 The memory lasts far longer than the fear. Each atrocity also adds to **Seeds of Dissent**, empire-wide, for every 100 dead:
 
@@ -126,7 +126,7 @@ A superweapon strike costs the Opinion and Trust shown once, under its own name 
 
 <p align="center"><img src="docs/images/opinion.jpg" width="680" alt="Another empire's Opinion breakdown, with a line for each atrocity against your own worlds"></p>
 
-*How the rest of the galaxy remembers you.*
+<p align="center"><em>How the rest of the galaxy remembers you.</em></p>
 
 Opinion penalties fade at the usual rate. Setting Domestic Warfare to Limited or Unrestricted also breaks the Galactic Community's Rules of War resolutions: Independent Tribunals, Last Resort Doctrine, and Demobilization Initiative.
 
