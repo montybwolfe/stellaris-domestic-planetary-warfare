@@ -14,7 +14,8 @@
  domwar_bombardment_permitted_name:0 "Domestic Bombardment Permitted"
  domwar_bombardment_unrestricted_name:0 "$domwar_domestic_warfare_allowed_name$"
  domwar_policy_needs_fanatic_authoritarian:1 "$TRIGGER_FAIL$Requires §YFanatic Authoritarian§! or §YAbsolute Authoritarian§! ethics"
- DOMWAR_ETHIC_ALLOWS_DOMESTIC_WARFARE:0 "§EPlayer-controlled empires can use the §H$domwar_domestic_warfare_limited_name$§! and §H$domwar_domestic_warfare_allowed_name$§! policies§!"
+ domwar_policy_not_nomadic:0 "$TRIGGER_FAIL$Not available to a §YNomadic Empire§! until it settles"
+ DOMWAR_ETHIC_ALLOWS_DOMESTIC_WARFARE:0 "§EPlayer-controlled empires, except §YNomadic Empires§!, can use the §H$domwar_domestic_warfare_limited_name$§! and §H$domwar_domestic_warfare_allowed_name$§! policies§!"
 
  # Bombardment stance
  bombardment_domwar_domestic:0 "Domestic"

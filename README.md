@@ -20,7 +20,7 @@ To install it by hand instead, download a release from [Releases](https://github
 
 ## Using it
 
-1. Your empire must be Fanatic or Absolute Authoritarian, and not Pacifist. Hive minds and machine intelligences have no ethics, so they can't use it.
+1. Your empire must be Fanatic or Absolute Authoritarian, and not Pacifist. Hive minds and machine intelligences have no ethics, so they can't use it. Nomadic Empires can't either, until they settle.
 2. Change the new **Domestic Warfare** policy, under Military, from Outlawed to Limited or Unrestricted. Limited allows Conventional Bombardment. Unrestricted adds Nuclear and Antimatter Bombardment and superweapon strikes.
 3. Enact the **Authorize Domestic Strikes** decision on the colony you want to strike. It costs 50 Influence and marks the colony as a target. **Revoke Strike Authorization** cancels it. Your capital can never be authorised.
 4. Move a military fleet into orbit of the colony and set its bombardment stance to **Domestic**. The stance does nothing on its own, and a fleet using it never bombards any other planet, even in a war.

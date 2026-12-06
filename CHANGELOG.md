@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 (2026-12-06)
+
+- **Nomadic Empires** can no longer set Domestic Warfare to Limited or Unrestricted: their Pops live on arkships, not on worlds. An empire that settles qualifies from then on. The Authoritarian ethic tooltip and the policy's tooltip say so.
+
 ## 1.1.1 Local Dissent (2026-12-06)
 
 - New **Local Dissent**: two years after each atrocity, worlds where many Pops are Egalitarian or Pacifist lose stability, -10 for each major atrocity and -2.5 for each minor one, up to -40, for as long as the memory lasts. None at 15% of a world's Pops or fewer, in full at 40%, 1.7 times over at 70%. Information control dulls it. Burning a core world can now push the dissenting half of an empire into revolt within a few years.

@@ -2,7 +2,7 @@
 
 ## Who can use it
 
-Player-controlled empires with Fanatic or Absolute Authoritarian ethics that aren't Pacifist. Hive minds and machine intelligences have no ethics, so they never qualify. AI empires never see the policy, the stance, or the decisions, and their behaviour is unchanged. Nothing changes in wars against other empires.
+Player-controlled empires with Fanatic or Absolute Authoritarian ethics that aren't Pacifist or Nomadic Empires. Hive minds and machine intelligences have no ethics, so they never qualify. AI empires never see the policy, the stance, or the decisions, and their behaviour is unchanged. Nothing changes in wars against other empires.
 
 ## The Domestic Warfare policy
 
@@ -15,6 +15,7 @@ Player-controlled empires with Fanatic or Absolute Authoritarian ethics that are
 - Lowering the policy to Outlawed, or losing the ethics, ends every domestic bombardment and clears every authorisation.
 - Lowering it to Limited ends Nuclear and Antimatter Bombardments. Authorisations stay.
 - Pacifist empires can't set Limited or Unrestricted. An empire that turns Pacifist is treated like one that loses the ethics.
+- Nomadic Empires can't set Limited or Unrestricted either: their Pops live on arkships, not on worlds. An empire that settles qualifies from then on.
 - Limited and Unrestricted are in breach of the Galactic Community's Rules of War resolutions (Independent Tribunals, Last Resort Doctrine, and Demobilization Initiative).
 - The Progressive and Prosperity factions list the policy among their demands: "No Domestic Warfare", -10 approval at Limited and -20 at Unrestricted.
 

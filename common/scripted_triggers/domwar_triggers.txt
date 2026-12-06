@@ -2,12 +2,14 @@
 # Every permission in this mod goes through domwar_is_eligible_country, checked again when it is used.
 
 # Country scope. A human-played regular empire with Fanatic (or Absolute) Authoritarian ethics, and not Pacifist
-# (as vanilla's Indiscriminate and Armageddon bombardment).
+# (as vanilla's Indiscriminate and Armageddon bombardment). Not nomadic: a nomad's Pops live on arkships, which are not
+# worlds to bombard; an empire that settles qualifies from then on.
 domwar_is_eligible_country = {
 	is_ai = no
 	is_country_type = default
 	is_fanatic_authoritarian = yes
 	is_pacifist = no
+	is_nomadic = no
 	# Gestalts can never hold these ethics; stated anyway, so no future ethic change can let one in.
 	is_gestalt = no
 }

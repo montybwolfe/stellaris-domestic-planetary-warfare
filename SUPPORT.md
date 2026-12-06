@@ -6,7 +6,7 @@ If you've found a bug, please [open an issue on GitHub](https://github.com/monty
 
 ### I can't pick Limited or Unrestricted
 
-Your empire must be Fanatic or Absolute Authoritarian, not Pacifist, and player-controlled. The greyed-out option's tooltip gives the reason.
+Your empire must be Fanatic or Absolute Authoritarian, not Pacifist, not a Nomadic Empire, and player-controlled. The greyed-out option's tooltip gives the reason.
 
 ### I can't see the bombardment decisions
 

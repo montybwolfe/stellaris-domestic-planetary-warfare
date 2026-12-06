@@ -1,7 +1,8 @@
 # Domestic Planetary Warfare: the Domestic Warfare policy.
 # Shown only to human-played regular empires, so the AI never sees or picks it.
 # Limited and Unrestricted need Fanatic (or Absolute) Authoritarian ethics and, as vanilla's Indiscriminate and
-# Armageddon bombardment, an empire that is not Pacifist. The Progressive and Prosperity factions list them among their
+# Armageddon bombardment, an empire that is not Pacifist. Nomadic empires can't set them either (their Pops live on arkships);
+# one that settles can. The Progressive and Prosperity factions list them among their
 # grievances (the demands in common/inline_scripts/pop_faction_types/demands). The policy alone grants nothing:
 # every authorisation and bombardment checks the empire again when it is used.
 
@@ -49,6 +50,10 @@ domwar_domestic_warfare = {
 			}
 			# As vanilla's Indiscriminate and Armageddon bombardment policies.
 			is_pacifist = no
+			custom_tooltip = {
+				fail_text = domwar_policy_not_nomadic
+				is_nomadic = no
+			}
 		}
 
 		on_enabled = {
@@ -89,6 +94,10 @@ domwar_domestic_warfare = {
 			}
 			# As vanilla's Indiscriminate and Armageddon bombardment policies.
 			is_pacifist = no
+			custom_tooltip = {
+				fail_text = domwar_policy_not_nomadic
+				is_nomadic = no
+			}
 		}
 
 		on_enabled = {
