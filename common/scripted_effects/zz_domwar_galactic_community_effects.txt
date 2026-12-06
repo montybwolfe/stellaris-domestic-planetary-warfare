@@ -1,0 +1,52 @@
+# Domestic Planetary Warfare: override of breach_fix_resolution_rulesofwar_independent_tribunals
+# Copied from vanilla v4.6.1 common\scripted_effects\galactic_community_effects.txt by tools/gen_overrides.py.
+# The only changes are the marked domwar lines. Everything else is vanilla.
+
+breach_fix_resolution_rulesofwar_independent_tribunals = {
+	if = {
+		limit = {
+			OR = {
+				is_active_resolution = "resolution_rulesofwar_independent_tribunals"
+				is_active_resolution = "resolution_rulesofwar_last_resort_doctrine"
+				is_active_resolution = "resolution_rulesofwar_demobilization_initiative"
+			}
+			in_breach_of = resolution_rulesofwar_independent_tribunals
+			OR = {
+				has_policy_flag = orbital_bombardment_armageddon
+				has_policy_flag = orbital_bombardment_indiscriminate
+			}
+			can_set_policy = {
+				policy = orbital_bombardment
+				option = orbital_bombardment_selective
+			}
+		}
+		hidden_effect = {
+			set_policy = {
+				policy = orbital_bombardment
+				option = orbital_bombardment_selective
+				cooldown = yes
+			}
+		}
+
+		custom_tooltip = "federations.10310.comply"
+	}
+	if = { # domwar: the Domestic Warfare policy breaches the same resolutions; complying sets it to Outlawed too
+		limit = {
+			OR = {
+				is_active_resolution = "resolution_rulesofwar_independent_tribunals"
+				is_active_resolution = "resolution_rulesofwar_last_resort_doctrine"
+				is_active_resolution = "resolution_rulesofwar_demobilization_initiative"
+			}
+			in_breach_of = resolution_rulesofwar_independent_tribunals
+			has_policy_flag = domwar_bombardment_permitted
+		}
+		hidden_effect = {
+			set_policy = {
+				policy = domwar_domestic_warfare
+				option = domwar_domestic_warfare_outlawed
+				cooldown = yes
+			}
+		}
+		custom_tooltip = domwar_comply_tt
+	}
+}

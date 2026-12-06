@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.4 (2026-12-06)
+
+- **Nuclear and Antimatter Bombardments** now leave their Radioactive Wastelands, City Ruins, Bomb Craters, and Volcanic Craters on fully built worlds too. They used to wait for two free districts, which a built-up world never has, so only Ruined Districts appeared. Now each replaces a Ruined District where there is one, and otherwise takes a free slot or wrecks a built district, as collateral damage does. A planet holds at most five Volcanic Craters, as with Seismic Bombing, and an infernal empire, whose craters would produce Unity, gets City Ruins instead.
+- Bombardments now count ships' orbital bombardment bonuses up to +300%. They used to stop at +100% (and +50% planet damage), so a fleet with bombardment computers under an Annihilator commander did about half the damage it should.
+- Information Quarantine and the Police State no longer appear twice in the empire's modifiers. Information control is now folded into Seeds of Dissent, Open Dissent, and Appalled by Atrocities, which show the dulled amount. The Seeds of Dissent and Open Dissent tooltips list how much each source takes off, and each source still says its share in its own tooltip. Appalled by Atrocities is now rounded once rather than per source, so it can be one step (1.25%) stronger than before.
+- Past 4,000 dead, **Open Dissent** now replaces Seeds of Dissent and carries all of it, rather than both showing at once. The numbers are unchanged.
+- The descriptions of State of Fear, Seeds of Dissent, Local Dissent, and Brewing Resentment are now short. The rules behind them are on the Workshop page and in the README.
+- An empire whose alliance with you began or ended partway through a bombardment used to show two Opinion lines with the same name. It now keeps adding to the line it already has.
+- A bombardment now always sends a **Bombardment Halted** message when the policy or ethics stop it. It now also stops, with its own message, when the colony becomes your capital, and the new capital loses its authorisation.
+- An empire that no longer qualifies (its ethics changed, or an AI took it over) has the policy set back to Outlawed, so it isn't left in breach of the Rules of War.
+- When Independent Tribunals passes, an empire in breach through Domestic Warfare alone now gets the usual choice to comply or stay in breach. Complying, there or in the Galactic Community's regular letter about a breach, now sets Domestic Warfare to Outlawed. It used to leave the empire in breach.
+- Your overlord now counts as an ally for Opinion and Trust, as your subjects already did.
+- **Authorize Domestic Strikes** now names only the superweapons you have.
+- The greyed-out Nuclear and Antimatter Bombardment decisions now say which worlds they can't be used on.
+- A Molten World ending no longer leaves a record of the authorisation behind, or Devastation on the empty world that kept creeping up.
+- A Tomb World ending no longer shows a blank, unnamed planetary feature until the game is next loaded.
+- Wording fixes on the Workshop page, README, and support page.
+
 ## 1.1.3 (2026-12-06)
 
 - **Nomadic Empires** no longer see the Domestic Warfare policy at all, as vanilla hides Appropriation and Border Policy from them, rather than a greyed-out one. It appears once the empire settles.

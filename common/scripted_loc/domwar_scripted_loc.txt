@@ -79,3 +79,294 @@ defined_text = {
 	}
 	default = domwar_empty
 }
+
+# Country scope. How much information control dulls the dissent now (domwar_dissent_m, from 1 down to 0.5), on the Seeds of
+# Dissent and Open Dissent tooltips, in steps of 5%; empty when nothing dulls it.
+defined_text = {
+	name = domwar_dissent_dulled
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.525 }
+		}
+		localization_key = domwar_dissent_dulled_50
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.575 }
+			check_variable = { which = domwar_dissent_m value >= 0.525 }
+		}
+		localization_key = domwar_dissent_dulled_45
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.625 }
+			check_variable = { which = domwar_dissent_m value >= 0.575 }
+		}
+		localization_key = domwar_dissent_dulled_40
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.675 }
+			check_variable = { which = domwar_dissent_m value >= 0.625 }
+		}
+		localization_key = domwar_dissent_dulled_35
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.725 }
+			check_variable = { which = domwar_dissent_m value >= 0.675 }
+		}
+		localization_key = domwar_dissent_dulled_30
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.775 }
+			check_variable = { which = domwar_dissent_m value >= 0.725 }
+		}
+		localization_key = domwar_dissent_dulled_25
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.825 }
+			check_variable = { which = domwar_dissent_m value >= 0.775 }
+		}
+		localization_key = domwar_dissent_dulled_20
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.875 }
+			check_variable = { which = domwar_dissent_m value >= 0.825 }
+		}
+		localization_key = domwar_dissent_dulled_15
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_dissent_m
+			check_variable = { which = domwar_dissent_m value < 0.925 }
+			check_variable = { which = domwar_dissent_m value >= 0.875 }
+		}
+		localization_key = domwar_dissent_dulled_10
+	}
+	default = domwar_empty
+}
+
+# Country scope. One line per information-control source under domwar_dissent_dulled: the share it takes off now
+# (domwar_cut_<source>, set by domwar_apply_control); empty when it takes off nothing.
+defined_text = {
+	name = domwar_dulled_by_iq
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_iq
+			check_variable = { which = domwar_cut_iq value >= 0.225 }
+			check_variable = { which = domwar_cut_iq value < 0.275 }
+		}
+		localization_key = domwar_dulled_by_iq_25
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_iq
+			check_variable = { which = domwar_cut_iq value >= 0.175 }
+			check_variable = { which = domwar_cut_iq value < 0.225 }
+		}
+		localization_key = domwar_dulled_by_iq_20
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_iq
+			check_variable = { which = domwar_cut_iq value >= 0.125 }
+			check_variable = { which = domwar_cut_iq value < 0.175 }
+		}
+		localization_key = domwar_dulled_by_iq_15
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_iq
+			check_variable = { which = domwar_cut_iq value >= 0.075 }
+			check_variable = { which = domwar_cut_iq value < 0.125 }
+		}
+		localization_key = domwar_dulled_by_iq_10
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_iq
+			check_variable = { which = domwar_cut_iq value >= 0.025 }
+			check_variable = { which = domwar_cut_iq value < 0.075 }
+		}
+		localization_key = domwar_dulled_by_iq_5
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_dulled_by_te
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_te
+			check_variable = { which = domwar_cut_te value >= 0.225 }
+			check_variable = { which = domwar_cut_te value < 0.275 }
+		}
+		localization_key = domwar_dulled_by_te_25
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_te
+			check_variable = { which = domwar_cut_te value >= 0.175 }
+			check_variable = { which = domwar_cut_te value < 0.225 }
+		}
+		localization_key = domwar_dulled_by_te_20
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_te
+			check_variable = { which = domwar_cut_te value >= 0.125 }
+			check_variable = { which = domwar_cut_te value < 0.175 }
+		}
+		localization_key = domwar_dulled_by_te_15
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_te
+			check_variable = { which = domwar_cut_te value >= 0.075 }
+			check_variable = { which = domwar_cut_te value < 0.125 }
+		}
+		localization_key = domwar_dulled_by_te_10
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_te
+			check_variable = { which = domwar_cut_te value >= 0.025 }
+			check_variable = { which = domwar_cut_te value < 0.075 }
+		}
+		localization_key = domwar_dulled_by_te_5
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_dulled_by_es
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_es
+			check_variable = { which = domwar_cut_es value >= 0.125 }
+			check_variable = { which = domwar_cut_es value < 0.175 }
+		}
+		localization_key = domwar_dulled_by_es_15
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_es
+			check_variable = { which = domwar_cut_es value >= 0.075 }
+			check_variable = { which = domwar_cut_es value < 0.125 }
+		}
+		localization_key = domwar_dulled_by_es_10
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_es
+			check_variable = { which = domwar_cut_es value >= 0.025 }
+			check_variable = { which = domwar_cut_es value < 0.075 }
+		}
+		localization_key = domwar_dulled_by_es_5
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_dulled_by_ps
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_ps
+			check_variable = { which = domwar_cut_ps value >= 0.125 }
+			check_variable = { which = domwar_cut_ps value < 0.175 }
+		}
+		localization_key = domwar_dulled_by_ps_15
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_ps
+			check_variable = { which = domwar_cut_ps value >= 0.075 }
+			check_variable = { which = domwar_cut_ps value < 0.125 }
+		}
+		localization_key = domwar_dulled_by_ps_10
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_ps
+			check_variable = { which = domwar_cut_ps value >= 0.025 }
+			check_variable = { which = domwar_cut_ps value < 0.075 }
+		}
+		localization_key = domwar_dulled_by_ps_5
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_dulled_by_st
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_st
+			check_variable = { which = domwar_cut_st value >= 0.075 }
+			check_variable = { which = domwar_cut_st value < 0.125 }
+		}
+		localization_key = domwar_dulled_by_st_10
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_st
+			check_variable = { which = domwar_cut_st value >= 0.025 }
+			check_variable = { which = domwar_cut_st value < 0.075 }
+		}
+		localization_key = domwar_dulled_by_st_5
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_dulled_by_sc
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_sc
+			check_variable = { which = domwar_cut_sc value >= 0.075 }
+			check_variable = { which = domwar_cut_sc value < 0.125 }
+		}
+		localization_key = domwar_dulled_by_sc_10
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_sc
+			check_variable = { which = domwar_cut_sc value >= 0.025 }
+			check_variable = { which = domwar_cut_sc value < 0.075 }
+		}
+		localization_key = domwar_dulled_by_sc_5
+	}
+	default = domwar_empty
+}
+
+defined_text = {
+	name = domwar_dulled_by_cc
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_cc
+			check_variable = { which = domwar_cut_cc value >= 0.075 }
+			check_variable = { which = domwar_cut_cc value < 0.125 }
+		}
+		localization_key = domwar_dulled_by_cc_10
+	}
+	text = {
+		trigger = {
+			is_variable_set = domwar_cut_cc
+			check_variable = { which = domwar_cut_cc value >= 0.025 }
+			check_variable = { which = domwar_cut_cc value < 0.075 }
+		}
+		localization_key = domwar_dulled_by_cc_5
+	}
+	default = domwar_empty
+}

@@ -206,7 +206,7 @@ domwar_opinion_recipient = {
 	}
 }
 
-# Country scope: one of $C$'s allies (federation member, defensive pact partner or subject), who takes the
+# Country scope: one of $C$'s allies (federation member, defensive pact partner, subject or overlord), who takes the
 # heavier _ally opinion key and loses trust in $C$.
 domwar_is_ally_of = {
 	OR = {
@@ -216,6 +216,7 @@ domwar_is_ally_of = {
 		}
 		has_defensive_pact = $C$
 		$C$ = { has_subject = prev }
+		has_subject = $C$
 	}
 }
 
@@ -317,6 +318,49 @@ domwar_own_world_strike = {
 		AND = {
 			NOT = { exists = owner }
 			has_planet_flag = domwar_colony_just_destroyed
+		}
+	}
+}
+
+# Planet scope. A Volcanic Crater may still be added: vanilla's Seismic Bombing stops at five a planet (infernals.25).
+domwar_crater_allowed = {
+	OR = {
+		NOT = { is_variable_set = seismic_bombing_var }
+		check_variable = { which = seismic_bombing_var value < 5 }
+	}
+	# An infernal empire's craters produce Unity; attacking its own colony earns it nothing.
+	owner = { is_infernal_empire = no }
+}
+
+# Planet scope. A themed blocker can have one district slot (domwar_take_scar_room): a Ruined District to replace, a
+# free slot, or a built district beyond the two a planet always keeps.
+domwar_scar_room_for_one = {
+	OR = {
+		any_deposit = { is_deposit_type = d_ruined_district }
+		num_free_districts = { type = any value > 0 }
+		num_districts = { type = any value > 2 }
+	}
+}
+
+# Planet scope. Two slots, for City Ruins.
+domwar_scar_room_for_two = {
+	OR = {
+		count_deposit = {
+			limit = { is_deposit_type = d_ruined_district }
+			count >= 2
+		}
+		num_free_districts = { type = any value > 1 }
+		num_districts = { type = any value > 3 }
+		AND = {
+			num_free_districts = { type = any value > 0 }
+			OR = {
+				any_deposit = { is_deposit_type = d_ruined_district }
+				num_districts = { type = any value > 2 }
+			}
+		}
+		AND = {
+			num_districts = { type = any value > 2 }
+			any_deposit = { is_deposit_type = d_ruined_district }
 		}
 	}
 }

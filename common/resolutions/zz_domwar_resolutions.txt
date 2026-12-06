@@ -38,6 +38,17 @@ resolution_rulesofwar_independent_tribunals = {
 				}
 				country_event = { id = federations.10310 }
 			}
+			every_playable_country = { # domwar: an empire in breach through the Domestic Warfare policy alone
+				limit = {
+					is_galactic_community_member = yes
+					has_policy_flag = domwar_bombardment_permitted
+					NOR = {
+						has_policy_flag = orbital_bombardment_armageddon
+						has_policy_flag = orbital_bombardment_indiscriminate
+					}
+				}
+				country_event = { id = domwar.70 }
+			}
 		}
 	}
 

@@ -36,13 +36,29 @@ decision_domwar_authorise = {
 			limit = {
 				owner = {
 					domwar_superweapons_permitted = yes
-					OR = {
-						any_owned_ship = { is_ship_size = colossus }
-						domwar_has_stellar_cannon = yes
-					}
+					any_owned_ship = { is_ship_size = colossus }
+					domwar_has_stellar_cannon = yes
 				}
 			}
 			custom_tooltip = domwar_authorise_superweapons_effect
+		}
+		else_if = {
+			limit = {
+				owner = {
+					domwar_superweapons_permitted = yes
+					any_owned_ship = { is_ship_size = colossus }
+				}
+			}
+			custom_tooltip = domwar_authorise_colossus_effect
+		}
+		else_if = {
+			limit = {
+				owner = {
+					domwar_superweapons_permitted = yes
+					domwar_has_stellar_cannon = yes
+				}
+			}
+			custom_tooltip = domwar_authorise_stellar_effect
 		}
 		hidden_effect = {
 			set_planet_flag = domwar_weapons_auth
@@ -174,7 +190,7 @@ decision_domwar_antimatter_bombardment = {
 			}
 		}
 		custom_tooltip = {
-			fail_text = domwar_need_natural_habitable_world
+			fail_text = domwar_need_habitable_world
 			habitable_planet = yes
 			is_artificial = no
 		}

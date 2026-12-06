@@ -406,6 +406,9 @@ country_event = {
 		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_enforcer
 		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
+		from = {
+			custom_tooltip = planet_destruction.401.tooltip
+		}
 	}
 
 	option = {
@@ -440,6 +443,9 @@ country_event = {
 		# domwar: domestic branch (a strike on its own colony by a human Fanatic or Absolute Authoritarian empire)
 		name = domwar_button_deluge
 		trigger = { FROM = { OR = { has_planet_flag = domwar_domestic_strike has_planet_flag = domwar_own_world_order } } }
+		from = {
+			custom_tooltip = planet_destruction.701.tooltip
+		}
 	}
 
 	option = {

@@ -136,6 +136,18 @@ domwar_end_bombardment = {
 		}
 	}
 	clear_variable = domwar_bombardment_killed
+	# The daily step's working values.
+	clear_variable = domwar_size
+	clear_variable = domwar_chunk
+	clear_variable = domwar_eff
+	clear_variable = domwar_damage
+	clear_variable = domwar_steps
+	clear_variable = domwar_roll
+	clear_variable = domwar_kill_chance
+	clear_variable = domwar_pop_factor
+	clear_variable = domwar_army_factor
+	clear_variable = domwar_army_damage
+	clear_variable = domwar_ruin_chance
 	every_country = {
 		limit = { is_ai = no }
 		prev = { remove_planet_flag = domwar_bombardment_by@prev }
@@ -169,8 +181,12 @@ domwar_end_bombardment = {
 	]
 }
 
-# Country scope. The Domestic Warfare policy was set to Outlawed.
+# Country scope. The Domestic Warfare policy was set to Outlawed, or the empire no longer qualifies for it.
 domwar_policy_lowered_outlawed = {
+	every_owned_planet = {
+		limit = { domwar_bombardment_active = yes }
+		domwar_end_bombardment = { REASON = domwar_bombardment_ended_invalid }
+	}
 	every_owned_planet = {
 		limit = {
 			OR = {
@@ -360,6 +376,25 @@ domwar_make_tomb_world = {
 	set_planet_flag = nuked_planet_anomalies_disabled
 	remove_all_buildings = yes
 	reroll_deposits = yes
+	# On a colony the reroll also leaves one deposit with no type (vanilla's own colony.9370 does too), shown as a
+	# blank feature until the next load drops it. It is the only one in none of vanilla's categories.
+	every_deposit = {
+		limit = {
+			is_blocker = no
+			NOR = {
+				has_deposit_category = deposit_cat_food
+				has_deposit_category = deposit_cat_energy
+				has_deposit_category = deposit_cat_minerals
+				has_deposit_category = deposit_cat_misc
+				has_deposit_category = deposit_cat_blockers
+				has_deposit_category = deposit_cat_blockers_natural
+				has_deposit_category = deposit_cat_rare
+				has_deposit_category = deposit_cat_rare_resource
+				has_deposit_category = deposit_cat_rare_blocker
+			}
+		}
+		remove_deposit = yes
+	}
 	tomb_world_modifier_cleanup = yes
 	set_carrier_flag = armageddon_nuked
 }
@@ -371,6 +406,23 @@ domwar_make_molten_world = {
 	remove_all_buildings = yes
 	reroll_deposits = yes
 	destroy_colony = yes
+	# Devastation belongs to a colony, and with none left the game no longer repairs it, so the 60-day hold would only
+	# push it up: clear both.
+	add_planet_devastation = -100
+	remove_planet_flag = domwar_regen_hold
+	clear_variable = domwar_dev_carry
+	# Nothing is left to strike: the authorisation and the record of who gave it go too (domwar_clear_authorisation,
+	# written out here to keep the effect chain shallow).
+	remove_planet_flag = domwar_weapons_auth
+	remove_modifier = domwar_status_authorised
+	every_country = {
+		limit = { is_ai = no }
+		prev = { remove_planet_flag = domwar_colossus_by@prev }
+	}
+	if = {
+		limit = { exists = solar_system }
+		solar_system = { domwar_update_stellar_ready = yes }
+	}
 }
 
 # Any scope. $WHO$ turned its weapons on its own colony: every empire that hears of it thinks less of
@@ -378,10 +430,24 @@ domwar_make_molten_world = {
 domwar_add_domestic_opinion = {
 	every_country = {
 		limit = { domwar_opinion_recipient = { C = $WHO$ } }
+		# One line per act (1.1.4): an empire keeps adding to the line it already holds, the ally's or the bystander's,
+		# until it fades; only an empire with neither starts on the line that fits it now. Both lines have the same name,
+		# so two at once would read as one act counted twice. Trust is lost only while it is an ally.
 		if = {
 			limit = { domwar_is_ally_of = { C = $WHO$ } }
-			add_opinion_modifier = { who = $WHO$ modifier = $MODIFIER$_ally }
 			add_trust = { who = $WHO$ amount = $TRUST$ }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_opinion_modifier = { who = $WHO$ modifier = $MODIFIER$_ally }
+					AND = {
+						NOT = { has_opinion_modifier = { who = $WHO$ modifier = $MODIFIER$ } }
+						domwar_is_ally_of = { C = $WHO$ }
+					}
+				}
+			}
+			add_opinion_modifier = { who = $WHO$ modifier = $MODIFIER$_ally }
 		}
 		else = {
 			add_opinion_modifier = { who = $WHO$ modifier = $MODIFIER$ }
@@ -452,6 +518,11 @@ domwar_bombardment_day = {
 		}
 		domwar_end_bombardment = { REASON = domwar_bombardment_ended_no_fleet }
 	}
+	else_if = {
+		limit = { is_capital = yes }
+		domwar_end_bombardment = { REASON = domwar_bombardment_ended_capital }
+		domwar_clear_authorisation = yes
+	}
 	else = {
 		domwar_end_bombardment = { REASON = domwar_bombardment_ended_invalid }
 	}
@@ -476,8 +547,9 @@ domwar_bombardment_scars = {
 	}
 	# Buildings as vanilla bombardment collateral leaves them (COLLATERAL_DAMAGE_DESTROY_BUILDING_CHANCE = 0.002 a
 	# day): ruined, to be repaired. Same daily chance per building as districts, one roll for the planet. Never the
-	# capital building, which is left out of the count: with only the capital standing, ruin_building has nothing
-	# to pick and logs an error.
+	# capital building, which is left out of the count. num_buildings also counts ruined buildings and the game has
+	# no way to count only working ones, so once every other building is ruined a roll logs "failed to find random
+	# building" and changes nothing, as vanilla's own unguarded random_no_capital calls do.
 	if = {
 		limit = { num_buildings = { type = any disabled = no value > 1 } }
 		set_variable = { which = domwar_ruin_chance value = value:domwar_count_buildings }
@@ -493,6 +565,70 @@ domwar_bombardment_scars = {
 	domwar_bombardment_themed_scars_$TIER$ = yes
 }
 
+# Planet scope. Finds $NEED$ district slots (1 or 2) for a themed blocker and counts them in domwar_scar_room, which the
+# caller clears. In order:
+# a Ruined District, which the themed blocker replaces, so the world loses nothing more; a free slot; and last a built
+# district, wrecked as collateral ruin does, though a planet always keeps two built districts. A removed Ruined District
+# frees its slot only on the next day, so free slots are not counted twice. Up to 1.1.3 the themed blockers waited for
+# two free districts, and in 1.1.4's first build for a free or built district; on a fully built world the collateral
+# ruin had by then turned every slot but the last two into Ruined Districts, so the steps never came.
+# add_blocker itself needs no free slot: with none, the game demolishes a built district on the next day.
+domwar_take_scar_room = {
+	set_variable = { which = domwar_scar_room value = 0 }
+	if = {
+		limit = { any_deposit = { is_deposit_type = d_ruined_district } }
+		random_deposit = {
+			limit = { is_deposit_type = d_ruined_district }
+			remove_deposit = yes
+		}
+		change_variable = { which = domwar_scar_room value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { which = domwar_scar_room value < $NEED$ }
+			any_deposit = { is_deposit_type = d_ruined_district }
+		}
+		random_deposit = {
+			limit = { is_deposit_type = d_ruined_district }
+			remove_deposit = yes
+		}
+		change_variable = { which = domwar_scar_room value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { which = domwar_scar_room value < $NEED$ }
+			num_free_districts = { type = any value > 0 }
+		}
+		change_variable = { which = domwar_scar_room value = 1 }
+		set_planet_flag = domwar_scar_free_used
+	}
+	if = {
+		limit = {
+			check_variable = { which = domwar_scar_room value < $NEED$ }
+			has_planet_flag = domwar_scar_free_used
+			num_free_districts = { type = any value > 1 }
+		}
+		change_variable = { which = domwar_scar_room value = 1 }
+	}
+	remove_planet_flag = domwar_scar_free_used
+	if = {
+		limit = {
+			check_variable = { which = domwar_scar_room value < $NEED$ }
+			num_districts = { type = any value > 2 }
+		}
+		remove_random_district = yes
+		change_variable = { which = domwar_scar_room value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { which = domwar_scar_room value < $NEED$ }
+			num_districts = { type = any value > 2 }
+		}
+		remove_random_district = yes
+		change_variable = { which = domwar_scar_room value = 1 }
+	}
+}
+
 # Planet scope. A Conventional Bombardment leaves only what vanilla's Indiscriminate stance leaves: Ruined Districts and
 # ruined buildings.
 domwar_bombardment_themed_scars_conventional = {
@@ -500,8 +636,9 @@ domwar_bombardment_themed_scars_conventional = {
 
 # Planet scope. A Nuclear Bombardment is built on Armageddon but is a nuclear weapon of its own, so it leaves one
 # nuked-world blocker for every 20% devastation, five in all over the planet's life, at fixed steps as vanilla's Seismic
-# Bombing places its craters (infernals.25). Skipped while fewer than two districts are free, vanilla's own rule for
-# these blockers; the step is tried again the next day.
+# Bombing places its craters (infernals.25): Radioactive Wasteland or Bomb Crater (one district slot each) or City Ruins
+# (two; a Radioactive Wasteland if only one can be had). Slots come from domwar_take_scar_room; with none to be had,
+# the step waits for the next day.
 domwar_bombardment_themed_scars_nuclear = {
 	if = {
 		limit = {
@@ -513,21 +650,41 @@ domwar_bombardment_themed_scars_nuclear = {
 				divide = trigger:planet_devastation
 				value <= 0.05
 			}
-			num_free_districts = { type = any value > 1 }
+			domwar_scar_room_for_one = yes
 		}
-		change_variable = { which = domwar_scars_nuclear value = 1 }
 		random_list = {
-			2 = { add_blocker = { type = d_radioactive_wasteland } }
-			2 = { add_blocker = { type = d_city_ruins } }
-			1 = { add_blocker = { type = d_bomb_crater } }
+			2 = {
+				domwar_take_scar_room = { NEED = 1 }
+				add_blocker = { type = d_radioactive_wasteland }
+			}
+			# City Ruins where two slots can be had, else a Radioactive Wasteland.
+			2 = {
+				if = {
+					limit = { domwar_scar_room_for_two = yes }
+					domwar_take_scar_room = { NEED = 2 }
+					add_blocker = { type = d_city_ruins }
+				}
+				else = {
+					domwar_take_scar_room = { NEED = 1 }
+					add_blocker = { type = d_radioactive_wasteland }
+				}
+			}
+			1 = {
+				domwar_take_scar_room = { NEED = 1 }
+				add_blocker = { type = d_bomb_crater }
+			}
 		}
+		clear_variable = domwar_scar_room
+		change_variable = { which = domwar_scars_nuclear value = 1 }
 	}
 }
 
 # Planet scope. An Antimatter Bombardment has no vanilla stance to match, so it scars more densely: one blocker for every
-# 12.5% devastation, eight in all over the planet's life, at the same fixed steps. Skipped while fewer than two districts
-# are free; the step is tried again the next day.
-# The Volcanic Crater is vanilla's Seismic Bombing crater, kept in step with vanilla's count of them.
+# 12.5% devastation, eight in all over the planet's life, at the same fixed steps. A Volcanic Crater is vanilla's
+# Seismic Bombing crater: it takes no district slot, blocks a deposit and counts towards vanilla's limit of five craters
+# a planet (seismic_bombing_var, infernals.25), shared with any vanilla Seismic Bombing. City Ruins need two slots;
+# without them, a crater. Past five craters (or for an infernal empire, whose craters would pay it Unity), City Ruins
+# only, and a step with no room waits for the next day.
 domwar_bombardment_themed_scars_antimatter = {
 	if = {
 		limit = {
@@ -539,23 +696,46 @@ domwar_bombardment_themed_scars_antimatter = {
 				divide = trigger:planet_devastation
 				value <= 0.08
 			}
-			num_free_districts = { type = any value > 1 }
 		}
-		change_variable = { which = domwar_scars_antimatter value = 1 }
-		random_list = {
-			1 = {
-				add_blocker = { type = d_seismic_bombing_crater blocked_deposit = random }
-				if = {
-					limit = { NOT = { is_variable_set = seismic_bombing_var } }
-					set_variable = { which = seismic_bombing_var value = 1 }
-				}
-				else = {
-					change_variable = { which = seismic_bombing_var value = 1 }
+		if = {
+			limit = { domwar_crater_allowed = yes }
+			random_list = {
+				1 = { domwar_scar_crater = yes }
+				1 = {
+					if = {
+						limit = { domwar_scar_room_for_two = yes }
+						domwar_take_scar_room = { NEED = 2 }
+						add_blocker = { type = d_city_ruins }
+						change_variable = { which = domwar_scars_antimatter value = 1 }
+					}
+					else = {
+						domwar_scar_crater = yes
+					}
 				}
 			}
-			1 = { add_blocker = { type = d_city_ruins } }
 		}
+		# No more craters: City Ruins, where two slots can be had.
+		else_if = {
+			limit = { domwar_scar_room_for_two = yes }
+			domwar_take_scar_room = { NEED = 2 }
+			add_blocker = { type = d_city_ruins }
+			change_variable = { which = domwar_scars_antimatter value = 1 }
+		}
+		clear_variable = domwar_scar_room
 	}
+}
+
+# Planet scope. A Volcanic Crater, kept in step with vanilla's count of them.
+domwar_scar_crater = {
+	add_blocker = { type = d_seismic_bombing_crater blocked_deposit = random }
+	if = {
+		limit = { NOT = { is_variable_set = seismic_bombing_var } }
+		set_variable = { which = seismic_bombing_var value = 1 }
+	}
+	else = {
+		change_variable = { which = seismic_bombing_var value = 1 }
+	}
+	change_variable = { which = domwar_scars_antimatter value = 1 }
 }
 
 # Planet scope. A Conventional Bombardment has no end state: it goes on until it is called off.
@@ -770,6 +950,7 @@ domwar_apply_atrocity = {
 					NOR = {
 						has_modifier = domwar_seeds_of_dissent
 						has_modifier = domwar_seeds_of_dissent_pacifist_state
+						domwar_has_open_dissent = yes
 					}
 				}
 			}
@@ -811,13 +992,16 @@ domwar_apply_atrocity = {
 }
 
 # Country scope. Applies Seeds of Dissent as it stands now: on an atrocity and every month (domwar.30). Each part runs
-# for the memory's remaining days, so its tooltip shows when the dissent will fade. The dissent is shown at full strength;
-# information control (3.3c in the plan) is shown as its own line for each source, as vanilla lists every source of a
-# value: together they take off at most half.
+# for the memory's remaining days, so its tooltip shows when the dissent will fade. Information control (3.3c in the plan)
+# is folded in: each part is applied already dulled (domwar_dissent_m, at least 0.5), Seeds of Dissent's tooltip says by
+# how much, and each source says its share in its own tooltip. 1.1.0-1.1.3 added a line per source instead (two entries of
+# the same name in the empire's modifiers); those domwar_control_* modifiers are still removed here for older saves.
 domwar_refresh_dissent = {
 	remove_modifier = domwar_seeds_of_dissent
 	remove_modifier = domwar_seeds_of_dissent_pacifist_state
-	remove_modifier = domwar_open_dissent
+	remove_modifier = domwar_open_dissent # 1.1.0-1.1.3, units past 40 alongside Seeds of Dissent
+	clear_variable = domwar_dissent_b # 1.1.0-1.1.3, its amount
+	domwar_remove_open_dissent_steps = yes
 	remove_modifier = domwar_control_iq
 	remove_modifier = domwar_control_iq_ethics
 	remove_modifier = domwar_control_iq_ethics_pacifist_state
@@ -839,6 +1023,13 @@ domwar_refresh_dissent = {
 	remove_modifier = domwar_control_cc
 	remove_modifier = domwar_control_cc_ethics
 	remove_modifier = domwar_control_cc_ethics_pacifist_state
+	clear_variable = domwar_cut_iq
+	clear_variable = domwar_cut_te
+	clear_variable = domwar_cut_es
+	clear_variable = domwar_cut_ps
+	clear_variable = domwar_cut_st
+	clear_variable = domwar_cut_sc
+	clear_variable = domwar_cut_cc
 	every_pop_faction = {
 		domwar_remove_faction_steps = yes
 	}
@@ -847,37 +1038,6 @@ domwar_refresh_dissent = {
 			is_variable_set = domwar_dissent_days
 			check_variable = { which = domwar_dissent_days value > 0 }
 			check_variable = { which = domwar_dissent_units value > 0 }
-		}
-		# Seeds of Dissent: the first 40 units.
-		set_variable = { which = domwar_dissent_a value = domwar_dissent_units }
-		if = {
-			limit = { check_variable = { which = domwar_dissent_a value > 40 } }
-			set_variable = { which = domwar_dissent_a value = 40 }
-		}
-		if = {
-			limit = { is_pacifist = yes }
-			add_modifier = { modifier = domwar_seeds_of_dissent_pacifist_state days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_a }
-		}
-		else = {
-			add_modifier = { modifier = domwar_seeds_of_dissent days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_a }
-		}
-		# Open Dissent: units beyond 40, stability only.
-		if = {
-			limit = { check_variable = { which = domwar_dissent_units value > 40 } }
-			set_variable = { which = domwar_dissent_b value = domwar_dissent_units }
-			subtract_variable = { which = domwar_dissent_b value = 40 }
-			add_modifier = { modifier = domwar_open_dissent days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_b }
-		}
-		else = {
-			clear_variable = domwar_dissent_b
-		}
-		# Appalled by Atrocities: the Progressive faction, and the Prosperity faction unless we are Pacifist ourselves.
-		every_pop_faction = {
-			limit = { domwar_appalled_faction = yes }
-			set_variable = { which = domwar_dissent_a value = prev.domwar_dissent_a }
-			set_variable = { which = domwar_dissent_days value = prev.domwar_dissent_days }
-			# A faction's approval ignores add_modifier's multiplier, so the line is a stepped modifier (domwar_faction_steps.txt).
-			domwar_add_appalled_step = yes
 		}
 		# Information control, in a fixed order, until half the dissent is taken off. domwar_dissent_m is what is left.
 		set_variable = { which = domwar_control_left value = 0.5 }
@@ -889,15 +1049,53 @@ domwar_refresh_dissent = {
 		domwar_apply_control = { S = sc CUT = 0.1 }
 		domwar_apply_control = { S = cc CUT = 0.1 }
 		set_variable = { which = domwar_dissent_m value = 0.5 }
-		change_variable = { which = domwar_dissent_m value = domwar_control_left }
+		if = { # at the full 50% cut nothing is left, and the game reads a variable at 0 as unset
+			limit = { check_variable = { which = domwar_control_left value > 0 } }
+			change_variable = { which = domwar_dissent_m value = domwar_control_left }
+		}
 		clear_variable = domwar_control_left
+		# Seeds of Dissent up to 40 units; past 40, Open Dissent replaces it and carries the whole dissent (stability for
+		# every unit, attraction at the 40-unit cap), so the empire shows one entry. Both dulled by domwar_dissent_m.
+		# domwar_dissent_a: the first 40 units, dulled, for Appalled by Atrocities below.
+		set_variable = { which = domwar_dissent_a value = domwar_dissent_units }
+		if = {
+			limit = { check_variable = { which = domwar_dissent_a value > 40 } }
+			set_variable = { which = domwar_dissent_a value = 40 }
+		}
+		multiply_variable = { which = domwar_dissent_a value = domwar_dissent_m }
+		if = {
+			limit = { check_variable = { which = domwar_dissent_units value > 40 } }
+			if = {
+				limit = { is_pacifist = yes }
+				domwar_add_open_dissent_step_pacifist_state = yes
+			}
+			else = {
+				domwar_add_open_dissent_step = yes
+			}
+		}
+		else_if = {
+			limit = { is_pacifist = yes }
+			add_modifier = { modifier = domwar_seeds_of_dissent_pacifist_state days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_a }
+		}
+		else = {
+			add_modifier = { modifier = domwar_seeds_of_dissent days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_dissent_a }
+		}
+		# Appalled by Atrocities: the Progressive faction, and the Prosperity faction unless we are Pacifist ourselves.
+		every_pop_faction = {
+			limit = { domwar_appalled_faction = yes }
+			# A faction's approval ignores add_modifier's multiplier, so the line is a stepped modifier (domwar_faction_steps.txt),
+			# one per whole unit: the dulled units are rounded to the nearest.
+			set_variable = { which = domwar_dissent_a value = prev.domwar_dissent_a }
+			change_variable = { which = domwar_dissent_a value = 0.5 }
+			set_variable = { which = domwar_dissent_days value = prev.domwar_dissent_days }
+			domwar_add_appalled_step = yes
+		}
 	}
 	else = {
 		clear_variable = domwar_dissent_units
 		clear_variable = domwar_dissent_days
 		clear_variable = domwar_dissent_m
 		clear_variable = domwar_dissent_a
-		clear_variable = domwar_dissent_b
 		clear_variable = domwar_local_points
 	}
 	domwar_refresh_local_dissent = yes
@@ -983,40 +1181,18 @@ domwar_local_dissent_arrives = {
 }
 
 # Country scope, from domwar_refresh_dissent. If information-control source $S$ is active and some of the half is left, it
-# takes off up to $CUT$ of the dissent: a line of its own against each part (stability for all units, attraction and
-# faction approval for the first 40), named after the source.
+# takes off up to $CUT$ of the dissent: domwar_cut_$S$, which the dissent tooltips show (domwar_dulled_by_$S$).
 domwar_apply_control = {
 	if = {
 		limit = {
 			domwar_control_active_$S$ = yes
 			check_variable = { which = domwar_control_left value > 0 }
 		}
-		set_variable = { which = domwar_control_cut value = $CUT$ }
+		set_variable = { which = domwar_cut_$S$ value = $CUT$ }
 		if = {
-			limit = { check_variable = { which = domwar_control_cut value > domwar_control_left } }
-			set_variable = { which = domwar_control_cut value = domwar_control_left }
+			limit = { check_variable = { which = domwar_cut_$S$ value > domwar_control_left } }
+			set_variable = { which = domwar_cut_$S$ value = domwar_control_left }
 		}
-		subtract_variable = { which = domwar_control_left value = domwar_control_cut }
-		set_variable = { which = domwar_control_u value = domwar_dissent_units }
-		multiply_variable = { which = domwar_control_u value = domwar_control_cut }
-		set_variable = { which = domwar_control_a value = domwar_dissent_a }
-		multiply_variable = { which = domwar_control_a value = domwar_control_cut }
-		add_modifier = { modifier = domwar_control_$S$ days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_control_u }
-		if = {
-			limit = { is_pacifist = yes }
-			add_modifier = { modifier = domwar_control_$S$_ethics_pacifist_state days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_control_a }
-		}
-		else = {
-			add_modifier = { modifier = domwar_control_$S$_ethics days = 1 time_multiplier = domwar_dissent_days multiplier = domwar_control_a }
-		}
-		every_pop_faction = {
-			limit = { domwar_appalled_faction = yes }
-			set_variable = { which = domwar_control_a value = prev.domwar_control_a }
-			domwar_add_control_step = { S = $S$ }
-			clear_variable = domwar_control_a
-		}
-		clear_variable = domwar_control_cut
-		clear_variable = domwar_control_u
-		clear_variable = domwar_control_a
+		subtract_variable = { which = domwar_control_left value = domwar_cut_$S$ }
 	}
 }

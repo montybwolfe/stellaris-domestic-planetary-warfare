@@ -47,7 +47,9 @@ domwar_seeds_of_dissent_pacifist_state = {
 	pop_ethic_egalitarian_attraction_mult = 0.025
 }
 
-# Empire. Each dissent unit from 41 to 80: stability only.
+# Empire, 1.1.0-1.1.3 only: each dissent unit from 41 to 80, stability only, alongside Seeds of Dissent. Since 1.1.4
+# Open Dissent replaces Seeds of Dissent past 40 units (domwar_open_dissent_steps.txt, tools/gen_dissent_steps.py);
+# this stays so older saves can remove it.
 domwar_open_dissent = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
 	icon_frame = 3
