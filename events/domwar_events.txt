@@ -186,6 +186,27 @@ country_event = {
 	}
 }
 
+# Local Dissent (1.1.1): two years after a major atrocity (domwar.32) or a minor one (domwar.33), its share arrives.
+country_event = {
+	id = domwar.32
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		domwar_local_dissent_arrives = { POINTS = 10 }
+	}
+}
+
+country_event = {
+	id = domwar.33
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		domwar_local_dissent_arrives = { POINTS = 2.5 }
+	}
+}
+
 # A Colossus strike on an own colony (This = planet, From = fleet). Vanilla gives no threat or opinion when the
 # owner is the attacker, so these are the strike's only diplomatic cost: the same threat vanilla adds for that
 # weapon against a foreign colony, and the agreed opinion and trust loss. The strike uses up the authorisation.

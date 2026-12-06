@@ -44,6 +44,10 @@ A bombardment or strike must kill at least 1,000 of your Pops. A bombardment cou
 
 That's **Seeds of Dissent**, which lasts 20 to 40 years depending on the weapon. Hover over it in the stability breakdown to see when it fades. Information Quarantine, Thought Enforcement, Enhanced Surveillance, a Police State, the Surveillance tenet and State Censorship each dull it, to half at most. Each one shows as its own line under the dissent.
 
+### Some worlds lost a lot of stability two years after a strike
+
+That's **Local Dissent**. It arrives two years after each atrocity on worlds where many Pops are Egalitarian or Pacifist, and hits them harder the more of them there are. **Brewing Resentment** among your empire's modifiers shows that more is still to come. It lasts as long as Seeds of Dissent, and information control dulls it too.
+
 ### Why are the Progressive and Prosperity factions so unhappy?
 
 They're **Appalled by Atrocities**, and they dislike the Domestic Warfare policy itself. Lowering the policy to Outlawed removes the dislike, but the memory of what you did fades only with time.

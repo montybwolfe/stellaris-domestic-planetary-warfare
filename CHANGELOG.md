@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 Local Dissent (2026-12-06)
+
+- New **Local Dissent**: two years after each atrocity, worlds where many Pops are Egalitarian or Pacifist lose stability, -10 for each major atrocity and -2.5 for each minor one, up to -40, for as long as the memory lasts. None at 15% of a world's Pops or fewer, in full at 40%, 1.7 times over at 70%. Information control dulls it. Burning a core world can now push the dissenting half of an empire into revolt within a few years.
+- New **Brewing Resentment** among the empire's modifiers, while Local Dissent is still to come.
+- State of Fear now gives +1 stability for each 400 dead (was 1,000), still up to +10 for 2 years. An atrocity still needs at least 1,000 dead to count.
+- Seeds of Dissent now grows by one unit for each 100 dead (was 1,000), with no limit for one atrocity (was 10,000 dead): it fills at 4,000 dead and Open Dissent at 8,000.
+- New screenshots, taken with the vanilla interface.
+
 ## 1.1.0 State of Fear (2026-12-06)
 
 - New **State of Fear**: an atrocity on your own worlds that kills at least 1,000 Pops gives +1 stability on every world for each 1,000 dead, up to +10, for 2 years. A message tells you when it starts.

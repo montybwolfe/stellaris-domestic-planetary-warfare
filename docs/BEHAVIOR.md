@@ -116,11 +116,11 @@ Only empires that can use the policy count, and only Pops that were theirs.
 
 A strike on a colony under domestic bombardment never counts a Pop the bombardment has already counted. A superweapon counts the Pops when the order is given, less any a bombardment kills (and counts) before it fires. A colony that changes hands before the shot counts nothing.
 
-**Size:** G = the toll ÷ 1,000, rounded down, at most 10. Below 1,000 nothing happens.
+**Size:** below a toll of 1,000 nothing happens. Otherwise the fear size G = the toll ÷ 400, rounded down, at most 10, and the dissent units U = the toll ÷ 100, rounded down.
 
 **State of Fear:** +G stability on every world you own, for 720 days. An atrocity with G at least the current one replaces it and restarts the 720 days; a smaller one adds only its dissent. A message says which.
 
-**Dissent:** each atrocity adds G dissent units, 80 at most. While the memory lasts, on every world you own:
+**Dissent:** each atrocity adds U dissent units, 80 at most in all. While the memory lasts, on every world you own:
 
 | Per unit | Value | Limit |
 |---|---|---|
@@ -130,6 +130,18 @@ A strike on a colony under domestic bombardment never counts a Pop the bombardme
 | Appalled by Atrocities: Progressive and Prosperity faction approval | -1.25% | units 1 to 40 (-50%) |
 
 A Pacifist empire skips the Pacifist attraction and the Prosperity faction's part.
+
+**Local Dissent:** two years after each atrocity, whatever fear holds then, the empire's local dissent grows by 10 points for a major atrocity (remembered for 30 years or more) or 2.5 for a minor one, 40 at most. Until the last of it arrives, the empire shows **Brewing Resentment**, which does nothing of its own. Each month, every world you own loses stability equal to the points × its weight × what information control leaves (1 to 0.5):
+
+| Egalitarian and Pacifist Pops on the world | Weight |
+|---|---|
+| 15% or fewer | 0 |
+| 15% to 40% | rising evenly from 0 to 1 |
+| 40% | 1 |
+| 70% | 1.7 |
+| 100% | 2.4 |
+
+A Pacifist empire counts Egalitarian Pops only. Local Dissent fades with the rest of the memory; once the memory runs out, the points start again from 0, and a share still to arrive is dropped.
 
 **Memory:** all units fade together. A new atrocity keeps the later of the current end and today plus its own memory, so a lesser act never shortens a greater one's memory.
 

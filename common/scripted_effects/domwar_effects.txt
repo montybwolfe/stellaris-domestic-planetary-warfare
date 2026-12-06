@@ -728,14 +728,19 @@ domwar_apply_atrocity = {
 		limit = { check_variable = { which = domwar_toll value >= 1000 } }
 		set_country_flag = domwar_user
 		set_country_flag = domwar_atrocity_counted
-		# Size G: one for every 1,000 Pops, at most 10.
+		# Fear size G: one for every 400 Pops, at most 10 (1.1.1; was one for every 1,000).
 		set_variable = { which = domwar_g value = domwar_toll }
-		divide_variable = { which = domwar_g value = 1000 }
+		divide_variable = { which = domwar_g value = 400 }
 		floor_variable = domwar_g
 		if = {
 			limit = { check_variable = { which = domwar_g value > 10 } }
 			set_variable = { which = domwar_g value = 10 }
 		}
+		# Dissent units U: one for every 100 Pops (1.1.1; was G). A 4,000-Pop world, about 40 Pops before 4.0, fills Seeds of
+		# Dissent on its own; a core world of 8,000 or more fills Open Dissent too.
+		set_variable = { which = domwar_u value = domwar_toll }
+		divide_variable = { which = domwar_u value = 100 }
+		floor_variable = domwar_u
 		# State of Fear: only an atrocity at least as large replaces the current fear and restarts its two years.
 		# A smaller one never extends it.
 		if = {
@@ -754,7 +759,7 @@ domwar_apply_atrocity = {
 			set_variable = { which = domwar_fear_level value = domwar_g }
 			set_country_flag = domwar_fear_renewed
 		}
-		# Seeds of Dissent: G more units, at most 80. The memory ends at the later of its current end and today plus this
+		# Seeds of Dissent: U more units, at most 80. The memory ends at the later of its current end and today plus this
 		# act's memory; once a memory has run out, the units start again from 0.
 		if = {
 			limit = {
@@ -770,8 +775,25 @@ domwar_apply_atrocity = {
 			}
 			set_variable = { which = domwar_dissent_units value = 0 }
 			set_variable = { which = domwar_dissent_days value = 0 }
+			set_variable = { which = domwar_local_points value = 0 }
 		}
-		change_variable = { which = domwar_dissent_units value = domwar_g }
+		change_variable = { which = domwar_dissent_units value = domwar_u }
+		# Local Dissent (1.1.1): each atrocity's share arrives two years after it (domwar.32, domwar.33), whatever fear
+		# holds then: 10 points for a major atrocity (a memory of 30 years or more: Nuclear and Antimatter Bombardments and the
+		# planet killers), 2.5 for a minor one. Brewing Resentment shows that some is still to come, until the last of it arrives.
+		if = {
+			limit = { NOT = { is_variable_set = domwar_local_points } }
+			set_variable = { which = domwar_local_points value = 0 }
+		}
+		if = {
+			limit = { check_variable = { which = domwar_toll_days value >= @domwar_memory_tier2 } }
+			country_event = { id = domwar.32 days = @domwar_fear_days }
+		}
+		else = {
+			country_event = { id = domwar.33 days = @domwar_fear_days }
+		}
+		remove_modifier = domwar_brewing_resentment
+		add_modifier = { modifier = domwar_brewing_resentment days = @domwar_fear_days }
 		if = {
 			limit = { check_variable = { which = domwar_dissent_units value > @domwar_dissent_units_cap } }
 			set_variable = { which = domwar_dissent_units value = @domwar_dissent_units_cap }
@@ -785,6 +807,7 @@ domwar_apply_atrocity = {
 	clear_variable = domwar_toll
 	clear_variable = domwar_toll_days
 	clear_variable = domwar_g
+	clear_variable = domwar_u
 }
 
 # Country scope. Applies Seeds of Dissent as it stands now: on an atrocity and every month (domwar.30). Each part runs
@@ -875,6 +898,87 @@ domwar_refresh_dissent = {
 		clear_variable = domwar_dissent_m
 		clear_variable = domwar_dissent_a
 		clear_variable = domwar_dissent_b
+		clear_variable = domwar_local_points
+	}
+	domwar_refresh_local_dissent = yes
+}
+
+# Country scope, from domwar_refresh_dissent (1.1.1). Local Dissent: each world loses stability in step with how dissenting it
+# is. domwar_local_points (10 for each major atrocity, 2.5 for each minor one, each from two years after it, at most 40; see
+# domwar_apply_atrocity and domwar_local_dissent_arrives) x the world's weight x what information control leaves
+# (domwar_dissent_m). The share is the world's Egalitarian and Pacifist Pops (Egalitarian only in a Pacifist empire) over all
+# its Pops. Weight: nothing up to 15%, rising evenly to 1 at 40%, then 7/3 more for each further 100% (1.7 at 70%, 2.4 at
+# 100%). So one major atrocity costs a 40% world 10, a 70% world 17. It runs for at most 31 days and is renewed with the
+# monthly refresh, so a world that changes hands loses it within a month.
+domwar_refresh_local_dissent = {
+	every_owned_planet = {
+		remove_modifier = domwar_local_dissent
+	}
+	if = {
+		limit = {
+			is_variable_set = domwar_dissent_m
+			is_variable_set = domwar_local_points
+			check_variable = { which = domwar_local_points value > 0 }
+		}
+		set_variable = { which = domwar_local_days value = domwar_dissent_days }
+		if = {
+			limit = { check_variable = { which = domwar_local_days value > 31 } }
+			set_variable = { which = domwar_local_days value = 31 }
+		}
+		set_variable = { which = domwar_local_scale value = domwar_local_points }
+		multiply_variable = { which = domwar_local_scale value = domwar_dissent_m }
+		every_owned_planet = {
+			limit = { count_owned_pop_amount = { count > 0 } }
+			set_variable = { which = domwar_local_share value = value:pop_ethic_amount_value|ETHIC|egalitarian| }
+			if = {
+				limit = { owner = { is_pacifist = no } }
+				change_variable = { which = domwar_local_share value = value:pop_ethic_amount_value|ETHIC|pacifist| }
+			}
+			set_variable = { which = domwar_local_pops value = trigger:pop_amount }
+			divide_variable = { which = domwar_local_share value = domwar_local_pops }
+			# Weight from share.
+			if = {
+				limit = { check_variable = { which = domwar_local_share value > 0.4 } }
+				subtract_variable = { which = domwar_local_share value = 0.4 }
+				multiply_variable = { which = domwar_local_share value = 2.3333 }
+				change_variable = { which = domwar_local_share value = 1 }
+			}
+			else = {
+				subtract_variable = { which = domwar_local_share value = 0.15 }
+				multiply_variable = { which = domwar_local_share value = 4 }
+			}
+			set_variable = { which = domwar_local_pops value = prev.domwar_local_scale }
+			multiply_variable = { which = domwar_local_share value = domwar_local_pops }
+			set_variable = { which = domwar_local_days value = prev.domwar_local_days }
+			if = {
+				limit = { check_variable = { which = domwar_local_share value >= 0.1 } }
+				add_modifier = { modifier = domwar_local_dissent days = 1 time_multiplier = domwar_local_days multiplier = domwar_local_share }
+			}
+			clear_variable = domwar_local_share
+			clear_variable = domwar_local_pops
+			clear_variable = domwar_local_days
+		}
+		clear_variable = domwar_local_days
+		clear_variable = domwar_local_scale
+	}
+}
+
+# Country scope (domwar.32, domwar.33). $POINTS$ of Local Dissent arrive, two years after their atrocity. Nothing if the
+# memory has run out since (a new memory starts from 0).
+domwar_local_dissent_arrives = {
+	if = {
+		limit = {
+			is_variable_set = domwar_dissent_days
+			check_variable = { which = domwar_dissent_days value > 0 }
+		}
+		# No is_variable_set check on domwar_local_points: a variable at 0 may not survive a save, and change_variable
+		# treats an unset one as 0.
+		change_variable = { which = domwar_local_points value = $POINTS$ }
+		if = {
+			limit = { check_variable = { which = domwar_local_points value > 40 } }
+			set_variable = { which = domwar_local_points value = 40 }
+		}
+		domwar_refresh_local_dissent = yes
 	}
 }
 

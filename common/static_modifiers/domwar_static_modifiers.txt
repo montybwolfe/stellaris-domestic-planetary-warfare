@@ -23,14 +23,14 @@ domwar_status_authorised = {
 # State of Fear and Seeds of Dissent (1.1). Each is applied with a multiplier (domwar_apply_atrocity, domwar_refresh_dissent):
 # the values below are for one unit. See docs/PLAN_1.1.md in the development repository.
 
-# Empire. +1 stability on every world for each 1,000 Pops taken (G, at most 10), for 720 days.
+# Empire. +1 stability on every world for each 400 Pops taken (G, at most 10), for 720 days.
 domwar_state_of_fear = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_domwar_state_of_fear.dds"
 	icon_frame = 1
 	planet_stability_add = 1
 }
 
-# Empire. Each dissent unit, up to 40: stability, and Egalitarian and Pacifist attraction.
+# Empire. Each dissent unit (one for each 100 Pops taken), up to 40: stability, and Egalitarian and Pacifist attraction.
 domwar_seeds_of_dissent = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
 	icon_frame = 3
@@ -52,6 +52,22 @@ domwar_open_dissent = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
 	icon_frame = 3
 	planet_stability_add = -0.25
+}
+
+# Planet (1.1.1). Local Dissent: applied by domwar_refresh_local_dissent. One unit per point of the empire's local dissent
+# (10 for each major atrocity, 2.5 for each minor one, each from two years after it, at most 40), times how dissenting this
+# world is (nothing up to 15% Egalitarian and Pacifist Pops, 1 at 40%, 1.7 at 70%) and what information control leaves.
+domwar_local_dissent = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+	icon_frame = 3
+	planet_stability_add = -1
+}
+
+# Empire (1.1.1). Brewing Resentment: no effect of its own. It runs until the last Local Dissent still to come arrives,
+# two years after the latest atrocity.
+domwar_brewing_resentment = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+	icon_frame = 2
 }
 
 # Appalled by Atrocities (Progressive and Prosperity factions) and the information-control faction lines are stepped:

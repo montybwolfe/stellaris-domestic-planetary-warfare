@@ -65,23 +65,25 @@ Empires that grow bio-ships can't research missiles, so they can use Conventiona
 
 With the policy at Unrestricted, your Colossus can use the World Cracker, Global Pacifier, Neutron Sweep, Toxifier, or Devolution Beam on an authorised colony. An empire that has taken Become the Crisis or Galactic Hyperthermia can't, because vanilla would count the worlds towards its Menace. The Divine Enforcer, Deluge Machine and Planet Smelter, which vanilla already lets you fire on your own colonies, and a Behemoth's Maw work as they do in vanilla, at any policy setting, but now cost Opinion, Trust and Threat like the others. Your Stellar Cannon can fire on a system if every colony in it is yours and authorised, none of them is your capital, and no other empire has a fleet there. Each strike removes the authorisation from every colony it hits. Authorise them again before the next one.
 
-<p align="center"><img src="docs/images/stellar_cannon.jpg" width="527" alt="The message after the Stellar Cannon fires on your own system"></p>
+<p align="center"><img src="docs/images/stellar_cannon.jpg" width="509" alt="The message after the Stellar Cannon fires on your own system"></p>
 
 *A Stellar Cannon strike on your own system.*
 
 ## State of Fear
 
-Turning your guns on your own people works, for a while. When a bombardment or strike kills at least 1,000 of your Pops, every world you own gains **State of Fear**: +1 stability for each 1,000 dead, up to +10, for 2 years. A smaller atrocity can't extend a bigger State of Fear, and a message tells you which one you got.
+Turning your guns on your own people works, for a while. When a bombardment or strike kills at least 1,000 of your Pops, every world you own gains **State of Fear**: +1 stability for each 400 dead, up to +10, for 2 years. A smaller atrocity can't extend a bigger State of Fear, and a message tells you which one you got.
 
 <p align="center"><img src="docs/images/flavour_state_of_fear.jpg" width="680" alt="State of Fear in the empire's modifiers, with its tooltip"></p>
 
 *State of Fear among the empire's modifiers.*
 
-The memory lasts far longer than the fear. Each atrocity also adds to **Seeds of Dissent**, empire-wide, for every 1,000 dead (counting at most 10,000 per atrocity):
+The memory lasts far longer than the fear. Each atrocity also adds to **Seeds of Dissent**, empire-wide, for every 100 dead:
 
-- -0.25 stability on every world, growing into **Open Dissent** past 40,000 dead, up to -20 in all.
+- -0.25 stability on every world, growing into **Open Dissent** past 4,000 dead, up to -20 in all at 8,000.
 - +2.5% Egalitarian and Pacifist attraction, up to +100%.
 - -1.25% approval for the Progressive and Prosperity factions (**Appalled by Atrocities**), up to -50%.
+
+The fear doesn't last, and the worlds that hate you most remember first. Two years after each atrocity, every world where many Pops are Egalitarian or Pacifist gains **Local Dissent**: -10 stability for each major atrocity (one remembered for 30 years or more) and -2.5 for each minor one, up to -40, for as long as the memory lasts. A world where they are 15% of the Pops or fewer feels none of it, one at 40% feels it in full, and one at 70% 1.7 times over. Until the last of it arrives, **Brewing Resentment** among the empire's modifiers warns you it is coming. Burn a core world and the dissenting half of your empire can be in open revolt within a few years.
 
 The worse the act, the longer it is remembered:
 
@@ -93,7 +95,7 @@ The worse the act, the longer it is remembered:
 
 The Progressive and Prosperity factions also dislike the policy itself, which shows in their list of demands: -10 approval at Limited, -20 at Unrestricted.
 
-Information control dulls the dissent: Information Quarantine and Thought Enforcement by 25% each, Enhanced Surveillance and a Police State by 15%, and the Surveillance tenet and State Censorship by 10%, to half at most. Each shows as its own line under the dissent, and in its own tooltip.
+Information control dulls all of it, Local Dissent included: Information Quarantine and Thought Enforcement by 25% each, Enhanced Surveillance and a Police State by 15%, and the Surveillance tenet and State Censorship by 10%, to half at most. Each shows as its own line under Seeds of Dissent and Open Dissent, and in its own tooltip.
 
 Whatever you do, the dissent costs more stability over its lifetime than the fear ever gives, even at the full halving. Fear can pull a world back from revolt today. The bill comes later.
 
