@@ -68,3 +68,14 @@ defined_text = {
 	}
 	default = domwar_empty
 }
+
+# Country scope. The State Censorship modifiers' line on how much they dull Seeds of Dissent, for an empire that uses or can
+# use the mod (as the edicts' and civic's triggered lines); empty for any other.
+defined_text = {
+	name = domwar_censorship_dissent
+	text = {
+		trigger = { domwar_shows_dissent_control = yes }
+		localization_key = domwar_censorship_dissent_line
+	}
+	default = domwar_empty
+}

@@ -20,7 +20,7 @@ To install it by hand instead, download a release from [Releases](https://github
 
 ## Using it
 
-1. Your empire must be Fanatic or Absolute Authoritarian, and not Pacifist. Hive minds and machine intelligences have no ethics, so they can't use it. Nomadic Empires can't either, until they settle.
+1. Your empire must be Fanatic or Absolute Authoritarian, and not Pacifist. Hive minds and machine intelligences have no ethics, so they can't use it. Nomadic Empires don't see it at all until they settle.
 2. Change the new **Domestic Warfare** policy, under Military, from Outlawed to Limited or Unrestricted. Limited allows Conventional Bombardment. Unrestricted adds Nuclear and Antimatter Bombardment and superweapon strikes.
 3. Enact the **Authorize Domestic Strikes** decision on the colony you want to strike. It costs 50 Influence and marks the colony as a target. **Revoke Strike Authorization** cancels it. Your capital can never be authorised.
 4. Move a military fleet into orbit of the colony and set its bombardment stance to **Domestic**. The stance does nothing on its own, and a fleet using it never bombards any other planet, even in a war.
@@ -138,7 +138,7 @@ Domestic bombardments need no DLC, and the superweapons need their usual DLC. Li
 
 The mod overrides the Colossus and Stellar Cannon targeting rules, a few bombardment checks, and the Fanatic and Absolute Authoritarian ethics. If another mod changes the same rules or ethics, load order decides which version the game uses. A clash can only affect superweapon strikes on your own colonies, those bombardment checks, and those two ethics: you lose either the other mod's changes to them or the policy line in their list of unlocks. Otherwise, load order doesn't matter. Modders can find the full list of replaced files in [how it works](docs/BEHAVIOR.md#for-modders-replaced-vanilla-files).
 
-To show the factions' dislike of the policy and how much information control dulls the dissent, the mod also replaces the Progressive and Prosperity factions' demand lists, the Information Quarantine and Enhanced Surveillance edicts, the Police State civic, the Surveillance tenet, the three Rules of War resolutions, and three vanilla texts. If another mod wins them, only those lines go missing: State of Fear and the dissent still work. Faction overhaul mods that replace the Progressive or Prosperity demand lists conflict with this mod: whichever loads last wins.
+To show the factions' dislike of the policy and how much information control dulls the dissent, the mod also replaces the Progressive and Prosperity factions' demand lists, the Information Quarantine, Thought Enforcement and Enhanced Surveillance edicts, the Police State civic, the Surveillance tenet, the three Rules of War resolutions, and two vanilla texts. If another mod wins them, only those lines go missing: State of Fear and the dissent still work. Faction overhaul mods that replace the Progressive or Prosperity demand lists conflict with this mod: whichever loads last wins.
 
 Nuclear and Antimatter Bombardment check for vanilla's Nuclear Missiles and Antimatter Missiles technologies. A tech overhaul mod that removes or renames those technologies leaves the decisions greyed out.
 

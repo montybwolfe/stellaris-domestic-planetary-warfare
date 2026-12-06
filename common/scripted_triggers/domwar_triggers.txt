@@ -14,6 +14,12 @@ domwar_is_eligible_country = {
 	is_gestalt = no
 }
 
+# Country scope. The Authoritarian ethics show their Domestic Warfare line (zz_domwar_ethics.txt), except to a Nomadic
+# Empire, which doesn't get the policy (as vanilla's Xenophobe ethics show nomads their arkship line instead of the starbase one).
+domwar_shows_ethic_unlock = {
+	is_nomadic = no
+}
+
 # Country scope. Eligible, and the Domestic Warfare policy is at Limited or Unrestricted.
 domwar_bombardment_permitted = {
 	domwar_is_eligible_country = yes

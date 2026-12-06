@@ -15,7 +15,7 @@ Player-controlled empires with Fanatic or Absolute Authoritarian ethics that are
 - Lowering the policy to Outlawed, or losing the ethics, ends every domestic bombardment and clears every authorisation.
 - Lowering it to Limited ends Nuclear and Antimatter Bombardments. Authorisations stay.
 - Pacifist empires can't set Limited or Unrestricted. An empire that turns Pacifist is treated like one that loses the ethics.
-- Nomadic Empires can't set Limited or Unrestricted either: their Pops live on arkships, not on worlds. An empire that settles qualifies from then on.
+- Nomadic Empires don't see the policy at all: their Pops live on arkships, not on worlds. It appears once the empire settles. The Authoritarian ethics' line about it doesn't show to them either. This is how vanilla treats the policies nomads can't use (Appropriation, Border Policy).
 - Limited and Unrestricted are in breach of the Galactic Community's Rules of War resolutions (Independent Tribunals, Last Resort Doctrine, and Demobilization Initiative).
 - The Progressive and Prosperity factions list the policy among their demands: "No Domestic Warfare", -10 approval at Limited and -20 at Unrestricted.
 
@@ -180,12 +180,14 @@ To let superweapons target your own colonies and make a domestic bombardment cou
 - the five Colossus targeting triggers (`can_destroy_planet_with_PLANET_KILLER_*`),
 - the Stellar Cannon's `dyson_shoot` action (`common/scripted_actions/04_dyson_gun.txt`),
 - the Colossus result popups (`planet_destruction` events 101, 102, 210, 301, 401, 701, 801, and 901) and their texts,
-- the Fanatic and Absolute Authoritarian ethics (`common/ethics/zz_domwar_ethics.txt`), with one added tag so the policy shows in their list of unlocks,
+- the Fanatic and Absolute Authoritarian ethics (`common/ethics/zz_domwar_ethics.txt`), with one added line naming the policy (not shown to Nomadic Empires),
 - the `can_resettle_colony` game rule, the refugee triggers and `refugee_pop_effect`, and two small triggers that check for bombardment (`is_planet_eligible_for_treasure_planet`, `has_90_happiness_golden_leader`),
 - the `can_orbital_bombard` game rule (one added line), so a fleet on the Domestic stance never bombards anything itself,
 - the Progressive and Prosperity demand lists (`common/inline_scripts/pop_faction_types/demands/progressive.txt` and `prosperity.txt`), with two demands added,
 - the Rules of War resolutions (`common/resolutions/zz_domwar_resolutions.txt`), with the policy added to their breach checks,
-- the Information Quarantine and Enhanced Surveillance edicts, the Police State civic and the Surveillance tenet (`zz_domwar_edicts.txt`, `zz_domwar_civics.txt`, `zz_domwar_tenets.txt`), each with one added tooltip line,
-- three texts, restated with one line added (`localisation/english/replace/domwar_vanilla_l_english.yml`): `edict_thought_enforcement_effect`, `state_censorship_desc` and `cyber_state_censorship_desc`.
+- the Information Quarantine, Thought Enforcement and Enhanced Surveillance edicts, the Police State civic and the Surveillance tenet (`zz_domwar_edicts.txt`, `zz_domwar_civics.txt`, `zz_domwar_tenets.txt`), each with one added tooltip line,
+- two texts, restated with one line added (`localisation/english/replace/domwar_vanilla_l_english.yml`): `state_censorship_desc` and `cyber_state_censorship_desc`.
+
+The added tooltip lines show only to empires that use or can use the mod.
 
 Each is a copy of vanilla 4.6.1 with one marked branch added. A mod that changes the same pieces can win or lose them depending on load order. Domestic bombardments, State of Fear and the dissent keep working either way. Only superweapon strikes on your own colonies, those bombardment checks, the factions' dislike of the policy, the Rules of War breach, and the information-control tooltip lines are affected.

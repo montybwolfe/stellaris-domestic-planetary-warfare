@@ -3,7 +3,6 @@
 # The only changes are the marked domwar lines. Everything else is vanilla.
 
 civic_police_state = {
-	custom_tooltip_with_modifiers = domwar_dulls_dissent_civic_tt # domwar: shows how much this dulls Seeds of Dissent
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
 		authority = { NOT = { value = auth_corporate } }
@@ -28,6 +27,11 @@ civic_police_state = {
 		enforcer_jobs_bonus_workforce_mult = 0.10
 		add_attunement_the_instrument_of_desire = @civic_attunement1
 	}
+	triggered_country_modifier = { # domwar: shows how much this dulls Seeds of Dissent
+		potential = { domwar_shows_dissent_control = yes }
+		custom_tooltip = domwar_dulls_dissent_15_tt
+	}
+
 	random_weight = { base = @civic_default_random_weight }
 	ai_weight = {
 		base = @ai_civic_default_base_weight

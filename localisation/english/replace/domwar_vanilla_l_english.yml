@@ -1,7 +1,6 @@
 ﻿l_english:
- # Vanilla strings restated unchanged, each with one line added: how much the source dulls Seeds of Dissent.
- # nemesis_espionage_l_english.yml
- edict_thought_enforcement_effect:1 "Encryption: §G+1§!\nHappiness: §R-10%§!\nGoverning Ethics Attraction: §G+25%§!\n$job_telepath_plural$ provide §G-30§! Crime\n$domwar_dulls_dissent_25_tt$"
+ # Vanilla strings restated unchanged, each with one line added: how much the source dulls Seeds of Dissent,
+ # shown only to an empire that uses or can use the mod (domwar_censorship_dissent in common/scripted_loc).
  # machine_age_situations_1_l_english.yml
- state_censorship_desc:0 "Harsh treatment of dissidents has fostered discontent.\n\n$domwar_dulls_dissent_10_tt$"
- cyber_state_censorship_desc:0 "Banning a popular drama has sparked outrage against government overreach.\n\n$domwar_dulls_dissent_10_tt$"
+ state_censorship_desc:0 "Harsh treatment of dissidents has fostered discontent.[Root.domwar_censorship_dissent]"
+ cyber_state_censorship_desc:0 "Banning a popular drama has sparked outrage against government overreach.[Root.domwar_censorship_dissent]"

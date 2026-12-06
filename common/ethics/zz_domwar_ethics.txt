@@ -23,8 +23,12 @@ ethic_absolute_authoritarian = {
 		ETHIC_ALLOWS_STRATIFIED_SOCIETY
 		ETHIC_ALLOWS_SLAVERY
 		ETHIC_ONLY_AUTOCRACY
-		DOMWAR_ETHIC_ALLOWS_DOMESTIC_WARFARE # domwar: unlock line for the Domestic Warfare policy
 	}
+	triggered_country_modifier = { # domwar: unlock line for the Domestic Warfare policy
+		potential = { domwar_shows_ethic_unlock = yes }
+		custom_tooltip = DOMWAR_ETHIC_ALLOWS_DOMESTIC_WARFARE
+	}
+
 
 	random_weight = {
 		base = 0 # Absolute ethics aren't randomized
@@ -51,8 +55,12 @@ ethic_fanatic_authoritarian = {
 		ETHIC_ALLOWS_STRATIFIED_SOCIETY
 		ETHIC_ALLOWS_SLAVERY
 		ETHIC_ONLY_AUTOCRACY
-		DOMWAR_ETHIC_ALLOWS_DOMESTIC_WARFARE # domwar: unlock line for the Domestic Warfare policy
 	}
+	triggered_country_modifier = { # domwar: unlock line for the Domestic Warfare policy
+		potential = { domwar_shows_ethic_unlock = yes }
+		custom_tooltip = DOMWAR_ETHIC_ALLOWS_DOMESTIC_WARFARE
+	}
+
 
 	random_weight = {
 		base = 150

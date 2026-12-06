@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 (2026-12-06)
+
+- **Nomadic Empires** no longer see the Domestic Warfare policy at all, as vanilla hides Appropriation and Border Policy from them, rather than a greyed-out one. It appears once the empire settles.
+- The Authoritarian ethics' line about the policy is back to its 1.1.1 wording and no longer shows to Nomadic Empires.
+- The information-control lines on Thought Enforcement, the Police State civic and State Censorship now show only to empires that use or can use the mod, as the other edicts' and the tenet's already did.
+
 ## 1.1.2 (2026-12-06)
 
 - **Nomadic Empires** can no longer set Domestic Warfare to Limited or Unrestricted: their Pops live on arkships, not on worlds. An empire that settles qualifies from then on. The Authoritarian ethic tooltip and the policy's tooltip say so.
